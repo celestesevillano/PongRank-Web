@@ -8,8 +8,8 @@ import {
   type StatisticsPeriod,
 } from "@/utils/statistics";
 
-const CYAN = "#0E8FAE";
-const LOSS = "#C8403F";
+const BRAND = "#2457A7";
+const LOSS = "#C23B36";
 const PLOT_HEIGHT = 120;
 const INSET = 8;
 const MAX_DOTS = 32;
@@ -35,7 +35,7 @@ export function RatingChart({
   return (
     <section
       aria-labelledby="rating-chart-title"
-      className="flex flex-col gap-2 rounded-2xl border border-[#D7E2EE] bg-[#E9EFF6] p-4"
+      className="flex flex-col gap-2 rounded-2xl border border-line bg-sunken p-4"
     >
       <div className="flex items-center gap-2">
         <TrendingUp aria-hidden className="size-5.5 text-accent" />
@@ -50,7 +50,7 @@ export function RatingChart({
             type="button"
             aria-pressed={item === period}
             onClick={() => onPeriodChange(item)}
-            className={`min-h-11 flex-1 rounded-full border p-1 font-semibold transition active:opacity-75 ${item === period ? "border-brand bg-primary text-ink" : "border-[#D7E2EE] text-[#55697C] hover:border-muted"}`}
+            className={`min-h-11 flex-1 rounded-full border p-1 font-semibold transition active:opacity-75 ${item === period ? "border-brand bg-primary text-ink" : "border-line text-muted hover:border-muted"}`}
           >
             {item}
           </button>
@@ -58,14 +58,14 @@ export function RatingChart({
       </div>
       {points.length > 0 && <RatingPlot key={period} points={points} />}
       {incomplete ? (
-        <p className="py-2 text-sm text-[#55697C]">
+        <p className="py-2 text-sm text-muted">
           {points.length > 0
             ? "Se muestra el historial de rating que se pudo reconstruir."
             : "Aún no está disponible el historial de rating de este periodo."}
         </p>
       ) : (
         points.length === 0 && (
-          <p className="py-2 text-sm text-[#55697C]">
+          <p className="py-2 text-sm text-muted">
             Sin partidas confirmadas en este periodo.
           </p>
         )
@@ -145,7 +145,7 @@ function RatingPlot({ points }: { points: RatingPoint[] }) {
       <div className="flex items-stretch gap-2">
         <div
           aria-hidden
-          className="flex flex-col justify-between py-0.5 text-xs text-[#55697C] tabular-nums"
+          className="flex flex-col justify-between py-0.5 text-xs text-muted tabular-nums"
         >
           {labels.map((label) => (
             <span key={label}>{label}</span>
@@ -166,8 +166,8 @@ function RatingPlot({ points }: { points: RatingPoint[] }) {
             >
               <defs>
                 <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor={CYAN} stopOpacity={0.32} />
-                  <stop offset="1" stopColor={CYAN} stopOpacity={0.02} />
+                  <stop offset="0" stopColor={BRAND} stopOpacity={0.32} />
+                  <stop offset="1" stopColor={BRAND} stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               {labels.map((label) => (
@@ -177,7 +177,7 @@ function RatingPlot({ points }: { points: RatingPoint[] }) {
                   x2={width}
                   y1={toY(label)}
                   y2={toY(label)}
-                  stroke="#BECEDE"
+                  stroke="#C6CDD8"
                   strokeDasharray="4 4"
                 />
               ))}
@@ -189,7 +189,7 @@ function RatingPlot({ points }: { points: RatingPoint[] }) {
                   />
                   <path
                     d={path}
-                    stroke={CYAN}
+                    stroke={BRAND}
                     strokeWidth={2.5}
                     strokeLinejoin="round"
                     fill="none"
@@ -198,14 +198,14 @@ function RatingPlot({ points }: { points: RatingPoint[] }) {
               )}
               {points.length <= MAX_DOTS &&
                 coords.map(({ x, y }, i) => (
-                  <circle key={points[i].id} cx={x} cy={y} r={3} fill={CYAN} />
+                  <circle key={points[i].id} cx={x} cy={y} r={3} fill={BRAND} />
                 ))}
               <line
                 x1={selected.x}
                 x2={selected.x}
                 y1={selected.y}
                 y2={baseline}
-                stroke={CYAN}
+                stroke={BRAND}
                 strokeOpacity={0.55}
                 strokeDasharray="3 3"
               />
@@ -214,7 +214,7 @@ function RatingPlot({ points }: { points: RatingPoint[] }) {
                 cy={selected.y}
                 r={6}
                 fill="#000"
-                stroke={CYAN}
+                stroke={BRAND}
                 strokeWidth={2}
               />
               <circle cx={selected.x} cy={selected.y} r={2.5} fill="#fff" />
@@ -223,12 +223,12 @@ function RatingPlot({ points }: { points: RatingPoint[] }) {
         </div>
       </div>
       {first.date !== last.date && (
-        <div className="flex justify-between pl-10 text-xs text-[#55697C] tabular-nums">
+        <div className="flex justify-between pl-10 text-xs text-muted tabular-nums">
           <span>{shortDate.format(first.date)}</span>
           <span>{shortDate.format(last.date)}</span>
         </div>
       )}
-      <div className="flex items-center rounded-[14px] border border-[#A8DFEB] bg-[#E0F4F9]">
+      <div className="flex items-center rounded-[14px] border border-accent-line bg-accent-soft">
         <PointButton
           direction="previous"
           disabled={index === 0}
@@ -238,12 +238,12 @@ function RatingPlot({ points }: { points: RatingPoint[] }) {
           aria-live="polite"
           className="flex flex-1 flex-col items-center py-1"
         >
-          <span className="text-xs text-[#55697C]">
+          <span className="text-xs text-muted">
             {shortDate.format(point.date)}
           </span>
           <span className="text-sm font-bold tabular-nums">
             {Math.round(point.rating)}{" "}
-            <span style={{ color: point.delta < 0 ? LOSS : CYAN }}>
+            <span style={{ color: point.delta < 0 ? LOSS : BRAND }}>
               {signedRating(point.delta)} pts
             </span>
           </span>

@@ -5,7 +5,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'text' | 'danger' | 'ghost
    en todo hace que nada destaque. */
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'btn-shine relative overflow-hidden border-transparent bg-brand text-white shadow-[0_1px_2px_rgb(9_85_143/0.28)] hover:bg-brand-strong active:bg-brand-strong active:translate-y-px disabled:bg-sunken disabled:text-faint disabled:shadow-none',
+    'btn-shine relative overflow-hidden border-transparent bg-brand text-white shadow-[0_1px_2px_rgb(28_68_130/0.24)] hover:bg-brand-strong active:bg-brand-strong active:translate-y-px disabled:bg-sunken disabled:text-faint disabled:shadow-none',
   secondary:
     'border-line bg-card text-ink hover:border-line-strong hover:bg-sunken active:bg-line active:translate-y-px disabled:border-line disabled:bg-sunken disabled:text-faint',
   danger:
@@ -16,4 +16,4 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 export const buttonClasses = (variant: ButtonVariant, className = '') =>
-  `inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-5 text-[15px] font-semibold transition duration-150 disabled:cursor-not-allowed ${VARIANTS[variant]} ${className}`;
+  `btn-arrow inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-5 text-[15px] font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-200 active:scale-[0.985] disabled:cursor-not-allowed disabled:active:scale-100 aria-busy:cursor-wait ${VARIANTS[variant]} ${className}`;

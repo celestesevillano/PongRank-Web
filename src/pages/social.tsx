@@ -119,7 +119,7 @@ function CommunitiesSegment({ query }: { query: string }) {
           <div className="flex flex-col gap-3">
             {filtered.map((community) => (
               <Link key={community.id} to={`/social/community/${community.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:bg-sunken">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#D3EDF4] text-sm font-black text-accent">{community.name.slice(0, 2).toUpperCase()}</span>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-line text-sm font-black text-accent">{community.name.slice(0, 2).toUpperCase()}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-bold">{community.name}</span>
                   <span className="block text-xs text-muted">{community.memberCount} {community.memberCount === 1 ? 'miembro' : 'miembros'} · {COMMUNITY_TYPE_LABELS[community.communityType] ?? 'Comunidad'}</span>
@@ -187,11 +187,11 @@ function ClubsSegment() {
           <div className="flex flex-col gap-3">
             {list.map((club) => (
               <Link key={club.id} to={`/social/club/${club.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:bg-sunken">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#FBDCDA] text-sm font-black text-brand">{club.name.slice(0, 2).toUpperCase()}</span>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-loss-line text-sm font-black text-brand">{club.name.slice(0, 2).toUpperCase()}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-bold">{club.name}</span>
                   <span className="block truncate text-xs text-muted">{club.address}</span>
-                  <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-[#A8DFEB] px-2 py-0.5 text-[11px] font-bold text-accent"><Shield className="size-3" /> Administrador</span>
+                  <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-accent-line px-2 py-0.5 text-[11px] font-bold text-accent"><Shield className="size-3" /> Administrador</span>
                 </span>
                 <ChevronRight className="size-4 text-muted" />
               </Link>

@@ -11,9 +11,9 @@ export const PAID_PLANS: { plan: PaidPlan; price: string; description: string; r
 ];
 
 export const PLAN_ART: Record<PaidPlan, { image: string; accent: string; background: string }> = {
-  BASIC: { image: '/illustrations/home/pongrank-plan-basic.webp', accent: '#0E8FAE', background: '#E0F4F9' },
-  PRO: { image: '/illustrations/home/pongrank-plan-pro.webp', accent: '#FF8796', background: '#28141B' },
-  ENTERPRISE: { image: '/illustrations/home/pongrank-plan-enterprise.webp', accent: '#B58224', background: '#2A2016' },
+  BASIC: { image: '/illustrations/home/pongrank-plan-basic.webp', accent: '#2457A7', background: '#EAF1FC' },
+  PRO: { image: '/illustrations/home/pongrank-plan-pro.webp', accent: '#1C4482', background: '#EAF1FC' },
+  ENTERPRISE: { image: '/illustrations/home/pongrank-plan-enterprise.webp', accent: '#8F661A', background: '#FAF1DD' },
 };
 
 export const HomeArt = {

@@ -31,19 +31,19 @@ export default function AdminPage() {
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
       <header>
         <h1 className="text-[34px] font-extrabold tracking-[-0.025em]">Administración</h1>
-        <p className="text-sm text-[#55697C]">Revisa las solicitudes de clubes y jugadores federados</p>
+        <p className="text-sm text-muted">Revisa las solicitudes de clubes y jugadores federados</p>
       </header>
 
       <div className="grid gap-2 sm:grid-cols-2">
-        <button type="button" onClick={() => setTab('clubs')} className="rounded-2xl border border-[#A8DFEB] bg-[#E0F4F9] p-4 text-left">
-          <Building2 className="size-5 text-[#0E8FAE]" />
+        <button type="button" onClick={() => setTab('clubs')} className="rounded-2xl border border-accent-line bg-accent-soft p-4 text-left">
+          <Building2 className="size-5 text-accent" />
           <p className="mt-2 text-4xl font-black tabular-nums">{clubs.data?.totalElements ?? '—'}</p>
-          <p className="text-sm text-[#55697C]">Clubes pendientes</p>
+          <p className="text-sm text-muted">Clubes pendientes</p>
         </button>
-        <button type="button" onClick={() => setTab('federated')} className="rounded-2xl border border-[#E3CD9A] bg-[#FBF2DE] p-4 text-left">
-          <BadgeCheck className="size-5 text-[#B58224]" />
+        <button type="button" onClick={() => setTab('federated')} className="rounded-2xl border border-gold-line bg-gold-soft p-4 text-left">
+          <BadgeCheck className="size-5 text-gold" />
           <p className="mt-2 text-4xl font-black tabular-nums">{federated.data?.totalElements ?? '—'}</p>
-          <p className="text-sm text-[#55697C]">Federados pendientes</p>
+          <p className="text-sm text-muted">Federados pendientes</p>
         </button>
       </div>
 

@@ -32,7 +32,7 @@ export function SelectField<T extends string>({
           id={id}
           value={value}
           onChange={(event) => onChange(event.target.value as T)}
-          className="min-h-11 w-full appearance-none rounded-md border border-line bg-card pr-9 pl-3.5 text-[15px] font-medium text-ink transition outline-none hover:border-line-strong focus:border-brand focus:ring-[3px] focus:ring-brand/15"
+          className="min-h-11 w-full appearance-none rounded-md border border-line bg-card pr-9 pl-3.5 text-[15px] font-medium text-ink transition-[border-color,box-shadow] duration-200 outline-none hover:border-line-strong focus:border-brand focus:ring-[3px] focus:ring-brand/15"
         >
           {options.map((option) => (
             <option key={option.value} value={option.value}>

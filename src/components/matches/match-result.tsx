@@ -7,7 +7,7 @@ export function MatchResult({ title, message, art, score, sets, reverse = false,
   return (
     <div
       className={`rounded-lg border py-2 shadow-card ${
-        gold ? 'border-[#E3CD9A] bg-gold-soft' : 'border-line bg-card'
+        gold ? 'border-gold-line bg-gold-soft' : 'border-line bg-card'
       }`}
     >
       <MatchState title={title} message={message} art={art}>

@@ -12,77 +12,82 @@
 
 @theme {
   /* ── Lienzo y superficies ── */
-  --color-canvas: #f4f7fb;
+  --color-canvas: #f7f8fa;
   --color-card: #ffffff;
-  --color-sunken: #e9eff6;
-  --color-line: #d7e2ee;
-  --color-line-strong: #becede;
+  --color-sunken: #edeff4;
+  --color-line: #dfe3ea;
+  --color-line-strong: #c6cdd8;
 
   /* ── Texto ── */
-  --color-ink: #0c1d2b;
-  --color-muted: #55697c;
-  --color-faint: #8396a8;
+  --color-ink: #20252b;
+  --color-muted: #5b6472;
+  --color-faint: #656e7c;
 
-  /* ── Azul de mesa: acción primaria y marca ── */
-  --color-brand: #0c6bb3;
-  --color-brand-strong: #09558f;
-  --color-brand-soft: #e4eff9;
-  --color-brand-line: #b4d4ec;
+  /* ── Azul principal: accion, marca y enlaces ── */
+  --color-brand: #2457a7;
+  --color-brand-strong: #1c4482;
+  --color-brand-soft: #eaf1fc;
+  --color-brand-line: #c3d7f2;
 
-  /* ── Celeste: datos deportivos, foco, enlaces ── */
-  --color-accent: #0e8fae;
-  --color-accent-strong: #0a7490;
-  --color-accent-soft: #e0f4f9;
-  --color-accent-line: #a8dfeb;
-
-  /* ── Naranja pelota: en vivo, atención. Nunca un botón grande ── */
-  --color-ball: #f2700f;
-  --color-ball-soft: #fff0e3;
-  --color-ball-line: #ffd0a8;
+  /* ── El acento apunta al mismo azul a proposito: un solo color de
+        marca, en vez de dos familias compitiendo. Los nombres se
+        conservan para no tocar las 19 pantallas que ya los usan. ── */
+  --color-accent: #2457a7;
+  --color-accent-strong: #1c4482;
+  --color-accent-soft: #eaf1fc;
+  --color-accent-line: #c3d7f2;
 
   /* ── Rojo del caucho: la cara roja de la paleta, por regla de la ITTF.
-        Es la marca y el acento editorial. Nunca un boton de accion ── */
-  --color-rubber: #d8372d;
-  --color-rubber-strong: #a92a21;
-  --color-rubber-soft: #fdeae8;
-  --color-rubber-line: #f6c6c1;
+        Acento puntual. Nunca un boton de accion ── */
+  --color-rubber: #c8372e;
+  --color-rubber-strong: #9e2a23;
+  --color-rubber-soft: #fcebe9;
+  --color-rubber-line: #f1c5c0;
+
+  /* ── Naranja pelota: solo la pelota dibujada, nada mas ── */
+  --color-ball: #e8690d;
+  --color-ball-soft: #fdf0e6;
+  --color-ball-line: #f7cfab;
 
   /* ── Estados ── */
-  --color-win: #0e8a5f;
-  --color-win-soft: #e2f5ec;
-  --color-loss: #c8403f;
-  --color-loss-soft: #fdeceb;
+  --color-win: #0d7a55;
+  --color-win-soft: #e4f4ed;
+  --color-win-line: #b9dfcf;
+  --color-loss: #c23b36;
+  --color-loss-soft: #fbeceb;
+  --color-loss-line: #f1c5c0;
 
   /* ── Podio ── */
-  --color-gold: #b58224;
-  --color-gold-soft: #fbf2de;
-  --color-silver: #7c8a99;
-  --color-silver-soft: #eef1f5;
-  --color-bronze: #a66a37;
-  --color-bronze-soft: #f8eee5;
+  --color-gold: #8f661a;
+  --color-gold-soft: #faf1dd;
+  --color-gold-line: #e0cb9b;
+  --color-silver: #66717f;
+  --color-silver-soft: #eef0f4;
+  --color-bronze: #96602f;
+  --color-bronze-soft: #f7eee6;
 
-  /* ── Compatibilidad: nombres que el código ya usaba ── */
+  /* ── Compatibilidad: nombres que el codigo ya usaba ── */
   --color-surface: #ffffff;
-  --color-primary: #0c6bb3;
-  --color-brand-dark: #09558f;
-  --color-graphite: #e9eff6;
-  --color-success: #0e8a5f;
+  --color-primary: #2457a7;
+  --color-brand-dark: #1c4482;
+  --color-graphite: #edeff4;
+  --color-success: #0d7a55;
 
-  /* ── Tipografía ── */
+  /* ── Tipografia ── */
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Archivo", "Inter", system-ui, -apple-system, sans-serif;
 
-  /* ── Formas: nada de burbujas, geometría firme ── */
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* ── Formas: bordes suaves, sin llegar a burbuja ── */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-xl: 20px;
   --radius-2xl: 24px;
 
-  /* ── Elevación: dos niveles y ninguno más ── */
-  --shadow-card: 0 1px 2px rgb(12 29 43 / 0.04), 0 2px 8px rgb(12 29 43 / 0.04);
-  --shadow-lift: 0 2px 4px rgb(12 29 43 / 0.06), 0 8px 24px rgb(12 29 43 / 0.08);
-  --shadow-overlay: 0 8px 16px rgb(12 29 43 / 0.08), 0 24px 56px rgb(12 29 43 / 0.16);
+  /* ── Elevacion: discreta, dos niveles y ninguno mas ── */
+  --shadow-card: 0 1px 2px rgb(32 37 43 / 0.05), 0 1px 3px rgb(32 37 43 / 0.04);
+  --shadow-lift: 0 2px 4px rgb(32 37 43 / 0.06), 0 6px 16px rgb(32 37 43 / 0.08);
+  --shadow-overlay: 0 8px 16px rgb(32 37 43 / 0.08), 0 24px 56px rgb(32 37 43 / 0.16);
 }
 
 html,
@@ -111,146 +116,91 @@ h3,
 }
 
 /* ───────────────────────────────────────────────────────────────
-   La mesa: trama de fondo para cabeceras y portadas
+   La mesa: trama de fondo para cabeceras y portadas.
+   Estatica y muy tenue: marca el terreno, no compite con el texto.
    ─────────────────────────────────────────────────────────────── */
 
 .table-lines {
   background-image:
-    linear-gradient(to right, rgb(12 107 179 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(12 107 179 / 0.07) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgb(36 87 167 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(36 87 167 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 .table-net {
   background-image: repeating-linear-gradient(
     to right,
-    rgb(12 29 43 / 0.16) 0 1px,
+    rgb(32 37 43 / 0.16) 0 1px,
     transparent 1px 5px
   );
 }
 
-/* Franja azul de mesa, para portadas de sección */
+/* Franja azul de mesa, para portadas de seccion */
 .table-felt {
   background:
-    radial-gradient(120% 90% at 18% 0%, rgb(255 255 255 / 0.18) 0%, transparent 55%),
-    linear-gradient(160deg, #0f74bf 0%, #0a5590 58%, #0a4474 100%);
-}
-
-/* ───────────────────────────────────────────────────────────────
-   Micro-interacciones
-   ─────────────────────────────────────────────────────────────── */
-
-.nav-pill {
-  animation: nav-pop 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-
-@keyframes nav-pop {
-  from { transform: scale(0.82); opacity: 0.5; }
-}
-
-.fade-in {
-  animation: fade-in 180ms ease-out;
-}
-
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(4px); }
-}
-
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(14px); }
-}
-
-/* La pelota que late junto a «en vivo» */
-.live-dot {
-  animation: live-pulse 1400ms ease-in-out infinite;
-}
-
-@keyframes live-pulse {
-  0%,
-  100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.82); }
+    radial-gradient(118% 88% at 16% 0%, rgb(255 255 255 / 0.14) 0%, transparent 56%),
+    linear-gradient(162deg, #2a62b8 0%, #24579f 56%, #1b4176 100%);
 }
 
 /* ───────────────────────────────────────────────────────────────
    Movimiento
 
-   Tres reglas: entra una vez y se queda quieto, responde al cursor,
-   y nada late sin motivo. Todo lo de aqui se apaga entero cuando el
-   sistema pide menos movimiento.
+   Cuatro reglas: entra una vez y se queda, responde al cursor donde
+   hay cursor, nada late sin parar y nada destella. Solo se animan
+   transform y opacity. Todo se apaga cuando el sistema pide menos
+   movimiento.
    ─────────────────────────────────────────────────────────────── */
 
-/* Entrada al asomar en pantalla, ligada al desplazamiento.
+/* Entrada al asomar en pantalla.
 
-   Va al reves de lo habitual a proposito: el estado normal es visible, y
-   la animacion solo existe dentro del @supports. Asi, en un navegador sin
-   animaciones de scroll, o si algo falla, el contenido se ve igual; nunca
-   depende de JavaScript para aparecer. Un reveal que se queda a medias
-   deja la pagina en blanco, y eso no puede pasar en una demo.
-
-   La cascada de una fila se consigue retrasando el tramo, no con un
-   retardo de reloj: reveal-2 empieza cuando reveal-1 va por la mitad. */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation-name: reveal;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: view();
-    animation-range: entry 8% entry 72%;
-  }
-
-  .reveal-2 { animation-range: entry 14% entry 80%; }
-  .reveal-3 { animation-range: entry 20% entry 88%; }
-  .reveal-4 { animation-range: entry 26% entry 96%; }
-
-  @keyframes reveal {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: none; }
-  }
+   El estado oculto solo existe cuando el script ha confirmado que va a
+   poder revelarlo: marca .js-reveal en <html> antes del primer pintado.
+   Si el script no corre, o el observador no llega a dispararse, no hay
+   nada que ocultar y la pagina se ve entera. Un bloque que se queda
+   invisible es mucho peor que un bloque que no se anima. */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(14px);
 }
 
-/* Se levanta bajo el cursor */
+.js-reveal .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 460ms cubic-bezier(0.2, 0.8, 0.25, 1) var(--d, 0ms),
+    transform 460ms cubic-bezier(0.2, 0.8, 0.25, 1) var(--d, 0ms);
+}
+
+/* Se levanta bajo el cursor. Solo en lo que de verdad se puede pulsar:
+   una tarjeta que se eleva sin llevar a ninguna parte engana. */
 .lift {
   transition:
-    transform 200ms cubic-bezier(0.2, 0.8, 0.25, 1),
-    box-shadow 200ms ease,
-    border-color 200ms ease;
+    transform 180ms cubic-bezier(0.2, 0.8, 0.25, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
 }
 
-.lift:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lift);
-  border-color: var(--color-line-strong);
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--color-line-strong);
+  }
 }
 
-/* Fotografia que se acerca despacio. El recorte lo pone el contenedor. */
-.zoom img {
-  transition: transform 820ms cubic-bezier(0.2, 0.8, 0.25, 1);
+/* Fotografia que se acerca apenas, y solo donde hay cursor: en una
+   pantalla tactil el :hover se queda pegado tras el toque. */
+@media (hover: hover) {
+  .zoom img {
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+
+  .zoom:hover img {
+    transform: scale(1.02);
+  }
 }
 
-.zoom:hover img {
-  transform: scale(1.045);
-}
-
-/* Reflejo que cruza una vez el boton primario */
-.btn-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 34%;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.24), transparent);
-  transform: translateX(-130%) skewX(-18deg);
-  pointer-events: none;
-}
-
-.btn-shine:hover::after {
-  animation: shine 760ms ease-out;
-}
-
-@keyframes shine {
-  to { transform: translateX(420%) skewX(-18deg); }
-}
-
-/* Subrayado rojo que se dibuja solo, para una palabra del titular */
+/* Subrayado rojo que se dibuja una vez bajo una palabra del titular */
 .draw-line {
   position: relative;
 }
@@ -259,16 +209,28 @@ h3,
   content: "";
   position: absolute;
   inset: auto 0 -0.1em 0;
-  height: 0.1em;
+  height: 0.085em;
   border-radius: 999px;
   background: var(--color-rubber);
   transform: scaleX(0);
   transform-origin: left;
-  animation: draw-line 820ms cubic-bezier(0.2, 0.8, 0.25, 1) 560ms forwards;
+  animation: draw-line 520ms cubic-bezier(0.2, 0.8, 0.25, 1) 380ms forwards;
 }
 
 @keyframes draw-line {
   to { transform: scaleX(1); }
+}
+
+/* La flecha de un boton se adelanta 2 px. Nada mas: el boton no se
+   mueve de sitio ni cambia de tamano al pasar por encima. */
+@media (hover: hover) {
+  .btn-arrow svg:last-child {
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+
+  .btn-arrow:hover svg:last-child {
+    transform: translateX(2px);
+  }
 }
 
 /* Enlace de seccion: el subrayado entra desde la izquierda */
@@ -281,7 +243,7 @@ h3,
   background: var(--color-rubber);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 
 .link-sweep:hover::after,
@@ -289,16 +251,78 @@ h3,
   transform: scaleX(1);
 }
 
+/* Pastilla de navegacion y entradas cortas */
+.nav-pill {
+  animation: nav-pop 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes nav-pop {
+  from { transform: scale(0.86); opacity: 0.5; }
+}
+
+.fade-in {
+  animation: fade-in 180ms ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
 /* La pestana recien elegida */
 .tab-in {
-  animation: tab-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  animation: tab-in 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 @keyframes tab-in {
-  from { transform: scale(0.94); opacity: 0.55; }
+  from { transform: scale(0.96); opacity: 0.6; }
 }
 
-/* La cifra entra desde abajo */
+/* Panel que se despliega: menu movil y hojas */
+.sheet-in {
+  animation: sheet-in 200ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ── Devueltas ──────────────────────────────────────────────────
+   Estas tres se habian quitado y vuelven tal como estaban. */
+
+/* Reflejo que cruza una vez el boton primario */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after,
+.btn-shine:focus-visible::after {
+  animation: shine 760ms ease-out;
+}
+
+@keyframes shine {
+  to { transform: translateX(420%) skewX(-18deg); }
+}
+
+/* La trama de la mesa se desplaza: un minuto por casilla */
+.table-drift {
+  animation: table-drift 60s linear infinite;
+}
+
+@keyframes table-drift {
+  to { background-position: 56px 56px; }
+}
+
+/* La cifra entra desde abajo al montarse */
 .count-in {
   animation: count-in 540ms cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
 }
@@ -307,30 +331,265 @@ h3,
   from { opacity: 0; transform: translateY(7px); }
 }
 
-/* La trama de la mesa se desplaza, casi imperceptible: un minuto por casilla */
-.table-drift {
-  animation: table-drift 60s linear infinite;
+/* ── Nuevas ─────────────────────────────────────────────────────
+
+   Todas siguen la misma regla de siempre: lo que se oculta para
+   animarse solo se oculta cuando el script ha confirmado que podra
+   mostrarlo (.js-reveal), nunca antes. */
+
+/* Trazo de SVG que se dibuja. El camino declara pathLength="100",
+   asi que el recorrido es el mismo sea cual sea su longitud real. */
+.js-reveal .draw-stroke {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
 }
 
-@keyframes table-drift {
-  to { background-position: 48px 48px; }
+.js-reveal .draw-stroke.is-in {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms cubic-bezier(0.25, 0.7, 0.3, 1) var(--d, 0ms);
+}
+
+/* Riel que une una serie de pasos: crece de izquierda a derecha, y en
+   vertical cuando la serie se apila en movil. */
+.js-reveal .rail {
+  transform: scaleX(0);
+}
+
+.js-reveal .rail.is-in {
+  transform: scaleX(1);
+  transition: transform 900ms cubic-bezier(0.25, 0.7, 0.3, 1) 120ms;
+}
+
+.js-reveal .rail-y {
+  transform: scaleY(0);
+}
+
+.js-reveal .rail-y.is-in {
+  transform: scaleY(1);
+  transition: transform 900ms cubic-bezier(0.25, 0.7, 0.3, 1) 120ms;
+}
+
+/* La pelota aterriza al final de su trayectoria, con un anillo que se
+   abre una sola vez. Nada se repite.
+
+   transform-box: en SVG el origen de las transformaciones es la esquina
+   del lienzo, no el centro de la figura: sin esto la pelota se escala
+   hacia fuera del dibujo. */
+.land,
+.land-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.js-reveal .land {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.js-reveal .land.is-in {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 260ms ease-out var(--d, 900ms),
+    transform 420ms cubic-bezier(0.2, 1.5, 0.4, 1) var(--d, 900ms);
+}
+
+.js-reveal .land-ring.is-in {
+  animation: land-ring 760ms ease-out var(--d, 900ms) 1 backwards;
+}
+
+@keyframes land-ring {
+  from { opacity: 0.55; transform: scale(0.3); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+
+/* Icono que entra girando un poco y responde al cursor sobre su fila */
+.js-reveal .icon-in {
+  opacity: 0;
+  transform: scale(0.72) rotate(-12deg);
+}
+
+.js-reveal .icon-in.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 360ms ease-out var(--d, 0ms),
+    transform 460ms cubic-bezier(0.2, 1.3, 0.4, 1) var(--d, 0ms);
+}
+
+@media (hover: hover) {
+  .icon-hover {
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.25, 1), color 180ms ease;
+  }
+
+  .group:hover .icon-hover {
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+
+/* La cabecera se compacta al empezar a bajar. Va ligada al scroll, sin
+   JavaScript y sin re-render por fotograma. */
+@supports (animation-timeline: scroll(root)) {
+  .head-shrink,
+  .head-pad {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+    animation-range: 0 140px;
+  }
+
+  .head-shrink {
+    animation-name: head-shrink;
+  }
+
+  .head-pad {
+    animation-name: head-pad;
+  }
+
+  @keyframes head-shrink {
+    to {
+      background-color: rgb(255 255 255 / 0.94);
+      box-shadow: 0 1px 2px rgb(32 37 43 / 0.05), 0 6px 18px rgb(32 37 43 / 0.07);
+    }
+  }
+
+  @keyframes head-pad {
+    to { padding-block: 0.4rem; }
+  }
+}
+
+/* Indicador de pestana que se desplaza en lugar de saltar */
+.tab-rail {
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.8, 0.25, 1),
+    width 240ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+/* Aviso: entra y sale. La salida necesita un estado propio porque el
+   nodo deja de existir en cuanto React lo quita. */
+.toast-in {
+  animation: toast-in 220ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.toast-out {
+  animation: toast-out 200ms ease-in forwards;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(16px) scale(0.98); }
+}
+
+@keyframes toast-out {
+  to { opacity: 0; transform: translateX(16px) scale(0.98); }
+}
+
+/* Dialogos y hojas */
+.pop-in {
+  animation: pop-in 220ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+}
+
+dialog::backdrop {
+  animation: fade-backdrop 220ms ease-out;
+}
+
+@keyframes fade-backdrop {
+  from { opacity: 0; }
+}
+
+/* Acordeon: alto automatico sin medir nada en JavaScript */
+.acc {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.acc[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.acc > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* El desplazamiento suave de las anclas solo donde se acepta movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* La cabecera fija no debe tapar el titulo al saltar a un ancla */
+html {
+  scroll-padding-top: 5.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nav-pill,
   .fade-in,
-  .live-dot,
   .tab-in,
-  .count-in,
+  .btn-arrow svg:last-child,
+  .btn-arrow:hover svg:last-child,
+  .sheet-in,
+  .draw-line::after,
+  .link-sweep::after,
+  .btn-shine::after,
   .btn-shine:hover::after,
-  .table-drift {
+  .table-drift,
+  .count-in,
+  .tab-rail,
+  .head-shrink,
+  .head-pad,
+  .toast-in,
+  .toast-out,
+  .pop-in,
+  .acc,
+  dialog::backdrop,
+  .icon-hover,
+  .group:hover .icon-hover {
+    animation: none;
+    transition: none;
+  }
+
+  /* Lo que se dibuja o aterriza se muestra ya terminado */
+  .js-reveal .draw-stroke,
+  .js-reveal .draw-stroke.is-in {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .js-reveal .rail,
+  .js-reveal .rail.is-in,
+  .js-reveal .rail-y,
+  .js-reveal .rail-y.is-in,
+  .js-reveal .icon-in,
+  .js-reveal .icon-in.is-in,
+  .js-reveal .land,
+  .js-reveal .land.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
     animation: none;
   }
 
-  .reveal {
-    animation: none;
+  .js-reveal .land-ring,
+  .js-reveal .land-ring.is-in {
+    display: none;
+  }
+
+  .draw-line::after {
+    transform: scaleX(1);
+  }
+
+  .js-reveal .reveal,
+  .js-reveal .reveal.is-in {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 
   .lift,

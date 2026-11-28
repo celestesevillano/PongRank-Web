@@ -52,7 +52,7 @@ export function AuthLayout({ title, subtitle, backTo, progress, children }: Auth
           height={1500}
           className="size-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07385f]/95 via-[#0a4474]/62 to-[#0c6bb3]/28" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-strong/95 via-brand-strong/55 to-brand/25" />
 
         <figure className="absolute inset-x-0 bottom-0 p-12">
           <blockquote className="display max-w-md text-[26px] leading-[1.25] font-bold tracking-[-0.02em] text-white">

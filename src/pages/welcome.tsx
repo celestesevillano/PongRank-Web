@@ -3,26 +3,43 @@ import {
   Bot,
   ChartNoAxesCombined,
   Check,
+  CheckCheck,
+  ClipboardList,
   MapPin,
   Shield,
+  Send,
   ShieldCheck,
+  Swords,
+  TrendingUp,
   Trophy,
+  type LucideIcon,
 } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 
 import { Lockup, Wordmark } from '@/components/brand/logo';
+import { SectionMenu, type SectionLink } from '@/components/common/section-menu';
 import { ButtonLink } from '@/components/ui/button-link';
 import { PAID_PLANS, PLAN_LABEL, planBenefits } from '@/lib/plans';
-import { useActiveSection } from '@/lib/reveal';
+import { useActiveSection, useReveal } from '@/lib/reveal';
 import { paths } from '@/routes/paths';
 import type { MembershipPlan } from '@/types/api';
 import './welcome.css';
 
-const STEPS: { n: string; title: string; text: string }[] = [
-  { n: '01', title: 'Entra a tu comunidad', text: 'Tu universidad, tu club o el parque donde juegas. El ranking que importa es el de tu mesa.' },
-  { n: '02', title: 'Encuentra rival parejo', text: 'Partidas abiertas cerca de ti, ordenadas por cercanía de nivel. No por quién publicó primero.' },
-  { n: '03', title: 'Juega y lleva el marcador', text: 'El marcador va en los dos teléfonos a la vez. Punto que suma uno, lo ve el otro.' },
-  { n: '04', title: 'Los dos confirman', text: 'Hasta que tu rival no confirma el resultado, no toca el ranking de nadie.' },
+const STEPS: { n: string; title: string; text: string; Icon: LucideIcon }[] = [
+  { n: '01', Icon: MapPin, title: 'Entra a tu comunidad', text: 'Tu universidad, tu club o el parque donde juegas. El ranking que importa es el de tu mesa.' },
+  { n: '02', Icon: Swords, title: 'Encuentra rival parejo', text: 'Partidas abiertas cerca de ti, ordenadas por cercanía de nivel. No por quién publicó primero.' },
+  { n: '03', Icon: ClipboardList, title: 'Juega y lleva el marcador', text: 'El marcador va en los dos teléfonos a la vez. Punto que suma uno, lo ve el otro.' },
+  { n: '04', Icon: CheckCheck, title: 'Los dos confirman', text: 'Hasta que tu rival no confirma el resultado, no toca el ranking de nadie.' },
+];
+
+/* El recorrido que ya hace la aplicacion, contado en tres pasos. Es una
+   representacion ilustrativa y va rotulada como tal: no sale de datos de
+   nadie ni refleja actividad en curso. */
+const FLOW: { Icon: LucideIcon; title: string; note: string }[] = [
+  { Icon: Send, title: 'Uno reporta', note: 'El marcador, set por set.' },
+  { Icon: CheckCheck, title: 'El rival confirma', note: 'O lo disputa, con motivo.' },
+  { Icon: TrendingUp, title: 'Se recalcula el rating', note: 'Solo entonces se mueve.' },
 ];
 
 const PLAN_CARDS: { plan: MembershipPlan; price: string; note: string; recommended?: boolean }[] = [
@@ -35,47 +52,79 @@ const PLAN_CARDS: { plan: MembershipPlan; price: string; note: string; recommend
   })),
 ];
 
+/* Los mismos destinos de siempre, en un solo sitio: los lee la barra de
+   escritorio y los lee el menu movil. */
+const SECTION_LINKS: readonly SectionLink[] = [
+  { id: 'como', label: 'Cómo funciona' },
+  { id: 'confianza', label: 'Resultados' },
+  { id: 'coach', label: 'Coach' },
+  { id: 'planes', label: 'Planes' },
+];
+
 /* Fuera del componente: el gancho recibe la misma referencia en cada
-   render y no vuelve a montar el observador. */
-const SECTIONS = ['como', 'confianza', 'coach', 'planes'] as const;
+   render y no vuelve a medir de mas. */
+const SECTIONS = SECTION_LINKS.map(({ id }) => id);
+
+/** Retardo en cascada para un grupo de hermanos que entran al asomar. */
+const paso = (i: number) => ({ '--d': `${i * 60}ms` }) as CSSProperties;
+
+/** Retardo suelto, en milisegundos, para coordinar con otra animacion. */
+const botar = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export default function WelcomePage() {
+  useReveal();
   const section = useActiveSection(SECTIONS);
-  const navLink = (id: string) =>
-    `link-sweep relative transition ${section === id ? 'text-ink' : 'hover:text-ink'}`;
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
       <span aria-hidden className="scroll-rail" />
 
-      <header className="sticky top-0 z-20 border-b border-line bg-canvas/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-          <Lockup size={21} />
+      {/* La cabecera se asienta al empezar a bajar: fondo mas solido,
+          sombra y menos alto. Va ligada al scroll, sin JavaScript. */}
+      <header className="head-shrink sticky top-0 z-20 border-b border-line bg-canvas/85 backdrop-blur-md">
+        <div className="head-pad mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-8">
+          <Lockup size={19} />
+
           <nav
             aria-label="Secciones"
-            className="hidden items-center gap-7 text-[14px] font-medium text-muted md:flex"
+            className="hidden items-center gap-7 text-[14px] font-medium whitespace-nowrap text-muted lg:flex"
           >
-            <a href="#como" aria-current={section === 'como' ? 'true' : undefined} className={navLink('como')}>
-              Cómo funciona
-            </a>
-            <a href="#confianza" aria-current={section === 'confianza' ? 'true' : undefined} className={navLink('confianza')}>
-              Resultados
-            </a>
-            <a href="#coach" aria-current={section === 'coach' ? 'true' : undefined} className={navLink('coach')}>
-              Coach
-            </a>
-            <a href="#planes" aria-current={section === 'planes' ? 'true' : undefined} className={navLink('planes')}>
-              Planes
-            </a>
+            {SECTION_LINKS.map(({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={section === id ? 'true' : undefined}
+                className={`link-sweep relative transition-colors duration-200 ${
+                  section === id ? 'text-ink' : 'hover:text-ink'
+                }`}
+              >
+                {label}
+              </a>
+            ))}
           </nav>
-          <div className="flex items-center gap-1">
+
+          <div className="flex items-center gap-0.5 sm:gap-1">
+            {/* Mientras hay menu, «Entrar» vive dentro de el: en la barra
+                estrecha no cabe junto al boton principal, y repetirlo en los
+                dos sitios dejaria una linea divisoria vacia. El destino se
+                conserva en ambos casos. */}
             <Link
               to={paths.login}
-              className="inline-flex min-h-11 items-center rounded-md px-3 text-[14px] font-semibold text-muted transition hover:bg-sunken hover:text-ink"
+              className="hidden min-h-11 items-center rounded-md px-3 text-[14px] font-semibold whitespace-nowrap text-muted transition-colors duration-200 hover:bg-sunken hover:text-ink lg:inline-flex"
             >
               Entrar
             </Link>
-            <ButtonLink to={paths.register}>Crear cuenta</ButtonLink>
+            <ButtonLink to={paths.register} className="px-3.5 text-[14px] whitespace-nowrap sm:px-5 sm:text-[15px]">
+              Crear cuenta
+            </ButtonLink>
+            <SectionMenu links={SECTION_LINKS} active={section}>
+              <Link
+                to={paths.login}
+                className="flex min-h-11 items-center rounded-md px-3 text-[15px] font-semibold text-muted transition-colors duration-200 hover:bg-sunken hover:text-ink"
+              >
+                Entrar
+              </Link>
+            </SectionMenu>
           </div>
         </div>
       </header>
@@ -90,24 +139,27 @@ export default function WelcomePage() {
                 Tenis de mesa amateur
               </span>
 
-              <h1 className="mt-5 text-[40px] leading-[1.04] font-extrabold tracking-[-0.03em] sm:text-[54px]">
+              <h1 className="mt-5 text-[34px] leading-[1.06] font-extrabold tracking-[-0.03em] text-balance sm:text-[44px] lg:text-[52px]">
                 Tu nivel real,
                 <br />
                 <span className="draw-line inline-block text-brand">partida a partida</span>
               </h1>
 
-              <p className="mt-5 text-[17px] leading-relaxed text-muted">
+              <p className="mt-5 max-w-[46ch] text-[16px] leading-relaxed text-muted sm:text-[17px]">
                 Juegas todas las semanas y no sabes cuánto has mejorado. PongRank registra
                 cada partida, la confirman los dos jugadores y tu rating se mueve solo cuando
                 el resultado es cierto.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-2.5">
-                <ButtonLink to={paths.register} className="px-6">
+              <div className="mt-7 flex w-full flex-wrap items-center gap-2.5">
+                <ButtonLink
+                  to={paths.register}
+                  className="min-h-12 px-7 text-[16px] shadow-[0_1px_2px_rgb(28_68_130/0.24),0_6px_16px_rgb(28_68_130/0.18)]"
+                >
                   Empezar gratis
                   <ArrowRight aria-hidden className="size-4" />
                 </ButtonLink>
-                <ButtonLink to={paths.login} variant="secondary">
+                <ButtonLink to={paths.login} variant="secondary" className="min-h-12">
                   Ya tengo cuenta
                 </ButtonLink>
               </div>
@@ -116,6 +168,64 @@ export default function WelcomePage() {
                 <ShieldCheck aria-hidden className="size-4 text-win" />
                 Sin tarjeta. El plan gratuito no caduca.
               </p>
+
+              {/* Trayectoria de la pelota: se dibuja una vez, la pelota
+                  aterriza al final y el anillo se abre y desaparece. Va en
+                  el hueco libre bajo la llamada, en flujo normal, asi que
+                  no tapa nada. Solo en pantalla ancha, donde ese hueco
+                  existe de verdad. */}
+              <svg
+                aria-hidden
+                viewBox="0 0 420 104"
+                className="mt-10 hidden h-[104px] w-full max-w-[420px] lg:block"
+              >
+                {/* la mesa */}
+                <line
+                  x1="2"
+                  y1="96"
+                  x2="418"
+                  y2="96"
+                  className="stroke-line-strong"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="210"
+                  y1="70"
+                  x2="210"
+                  y2="96"
+                  className="stroke-line"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 4"
+                />
+                {/* el vuelo */}
+                <path
+                  data-reveal
+                  pathLength={100}
+                  d="M14 90 C 92 6, 244 4, 338 52"
+                  className="draw-stroke fill-none stroke-brand-line"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                {/* el bote */}
+                <circle
+                  data-reveal
+                  cx="338"
+                  cy="52"
+                  r="9"
+                  style={botar(840)}
+                  className="land-ring fill-none stroke-ball"
+                  strokeWidth="2"
+                />
+                <circle
+                  data-reveal
+                  cx="338"
+                  cy="52"
+                  r="7"
+                  style={botar(840)}
+                  className="land fill-ball"
+                />
+              </svg>
             </div>
 
             {/* La foto, con el marcador encima: lo que la app hace, no un adorno */}
@@ -126,27 +236,28 @@ export default function WelcomePage() {
                   alt="Una mesa de tenis de mesa montada en una sala de techo alto"
                   width={1920}
                   height={1080}
-                  className="hero-photo aspect-[16/10] w-full object-cover"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="hero-photo aspect-[5/4] w-full object-cover object-center sm:aspect-[16/10]"
                 />
               </figure>
 
-              <div className="score-chip absolute -bottom-5 left-4 flex items-stretch gap-px overflow-hidden rounded-lg border border-line bg-card shadow-lift sm:left-6">
-                <div className="px-4 py-2.5">
-                  <p className="text-[11px] font-semibold text-muted">Andrea</p>
-                  <p className="tnum text-[26px] leading-none font-extrabold text-ink">11</p>
+              <figure className="score-chip absolute -bottom-5 left-4 overflow-hidden rounded-lg border border-line bg-card shadow-lift sm:left-6">
+                <figcaption className="border-b border-line px-4 py-1.5 text-[10px] font-bold tracking-[0.09em] text-faint uppercase">
+                  Ejemplo de marcador
+                </figcaption>
+                <div className="flex items-stretch gap-px">
+                  <div className="px-4 py-2.5">
+                    <p className="text-[11px] font-semibold text-muted">Andrea</p>
+                    <p className="tnum text-[26px] leading-none font-extrabold text-ink">11</p>
+                  </div>
+                  <div aria-hidden className="table-net w-px self-stretch" />
+                  <div className="px-4 py-2.5">
+                    <p className="text-[11px] font-semibold text-muted">Celeste</p>
+                    <p className="tnum text-[26px] leading-none font-extrabold text-faint">9</p>
+                  </div>
                 </div>
-                <div aria-hidden className="table-net w-px self-stretch" />
-                <div className="px-4 py-2.5">
-                  <p className="text-[11px] font-semibold text-muted">Celeste</p>
-                  <p className="tnum text-[26px] leading-none font-extrabold text-faint">9</p>
-                </div>
-                <div className="flex items-center gap-1.5 border-l border-line px-3.5">
-                  <span aria-hidden className="live-dot ball-mark size-2 rounded-full bg-ball" />
-                  <span className="text-[11px] font-bold tracking-wide text-muted uppercase">
-                    En vivo
-                  </span>
-                </div>
-              </div>
+              </figure>
             </div>
           </div>
         </section>
@@ -154,7 +265,7 @@ export default function WelcomePage() {
         {/* ───────── Cómo funciona ───────── */}
         <section id="como" className="scroll-mt-20 border-b border-line bg-card">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-            <div className="reveal max-w-2xl">
+            <div data-reveal className="reveal max-w-2xl">
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Cómo funciona
               </p>
@@ -163,26 +274,49 @@ export default function WelcomePage() {
               </h2>
             </div>
 
-            <ol className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map(({ n, title, text }, i) => (
-                <li
-                  key={n}
-                  className={`reveal reveal-${i + 1} relative border-t-2 border-line pt-4`}
-                >
-                  <span className="absolute -top-px left-0 h-0.5 w-12 bg-rubber" aria-hidden />
-                  <p className="tnum text-[13px] font-bold text-brand">{n}</p>
-                  <h3 className="mt-1.5 text-[17px] font-bold">{title}</h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{text}</p>
-                </li>
-              ))}
-            </ol>
+            {/* Los cuatro pasos van unidos por un riel que se dibuja al
+                entrar en pantalla: horizontal cuando caben en fila, y
+                vertical en movil, donde se apilan. */}
+            <div className="relative mt-11">
+              <span
+                aria-hidden
+                data-reveal
+                className="rail absolute top-[22px] right-6 left-6 hidden h-px origin-left bg-line lg:block"
+              />
+              <span
+                aria-hidden
+                data-reveal
+                className="rail-y absolute top-6 bottom-6 left-[22px] w-px origin-top bg-line sm:hidden"
+              />
+
+              <ol className="relative grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+                {STEPS.map(({ n, title, text, Icon }, i) => (
+                  <li key={n} data-reveal style={paso(i)} className="group reveal flex gap-4 lg:block">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-brand-line bg-brand-soft">
+                      <Icon
+                        aria-hidden
+                        data-reveal
+                        style={paso(i + 1)}
+                        className="icon-in icon-hover size-5 text-brand-strong"
+                        strokeWidth={2.2}
+                      />
+                    </span>
+                    <div className="min-w-0 lg:mt-4">
+                      <span className="tnum text-[13px] font-bold text-rubber">{n}</span>
+                      <h3 className="mt-0.5 text-[17px] font-bold">{title}</h3>
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
 
         {/* ───────── Doble confirmación: el argumento central ───────── */}
         <section id="confianza" className="scroll-mt-20 border-b border-line">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
-            <figure className="zoom reveal overflow-hidden rounded-xl border border-line shadow-card">
+            <figure data-reveal className="zoom reveal overflow-hidden rounded-xl border border-line shadow-card">
               <img
                 src="/photos/detalle-paleta.webp"
                 alt="Una paleta negra y una pelota blanca sobre la superficie azul de la mesa"
@@ -193,7 +327,7 @@ export default function WelcomePage() {
               />
             </figure>
 
-            <div className="reveal reveal-2">
+            <div data-reveal style={paso(1)} className="reveal">
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Resultados que nadie puede inflar
               </p>
@@ -222,6 +356,44 @@ export default function WelcomePage() {
                   </div>
                 ))}
               </dl>
+
+              {/* El recorrido, dibujado. Lleva el rotulo «Ejemplo» porque
+                  es una ilustracion del flujo, no una partida real. */}
+              <figure
+                data-reveal
+                style={paso(2)}
+                className="reveal mt-8 rounded-lg border border-line bg-card p-5 shadow-card"
+              >
+                <figcaption className="flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-[0.08em] text-faint uppercase">
+                  <span className="rounded-full border border-line px-2 py-0.5">Ejemplo</span>
+                  El recorrido de un resultado
+                </figcaption>
+
+                <ol className="relative mt-5 grid gap-5 sm:grid-cols-3">
+                  <span
+                    aria-hidden
+                    data-reveal
+                    className="rail absolute top-[18px] right-12 left-12 hidden h-px origin-left bg-line sm:block"
+                  />
+                  {FLOW.map(({ Icon, title, note }, i) => (
+                    <li key={title} className="relative flex gap-3 sm:block">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full border border-brand-line bg-brand-soft">
+                        <Icon
+                          aria-hidden
+                          data-reveal
+                          style={paso(i + 1)}
+                          className="icon-in size-4 text-brand-strong"
+                          strokeWidth={2.2}
+                        />
+                      </span>
+                      <div className="min-w-0 sm:mt-3">
+                        <p className="text-[14px] font-bold">{title}</p>
+                        <p className="mt-0.5 text-[13px] leading-snug text-muted">{note}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </figure>
             </div>
           </div>
         </section>
@@ -229,7 +401,7 @@ export default function WelcomePage() {
         {/* ───────── Comunidades ───────── */}
         <section className="border-b border-line bg-card">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16">
-            <div className="reveal order-2 lg:order-1">
+            <div data-reveal className="reveal order-2 lg:order-1">
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Comunidades y clubes
               </p>
@@ -259,8 +431,9 @@ export default function WelcomePage() {
             </div>
 
             <figure
-             
-              className="zoom reveal reveal-2 order-1 overflow-hidden rounded-xl border border-line shadow-card lg:order-2"
+              data-reveal
+              style={paso(1)}
+              className="zoom reveal order-1 overflow-hidden rounded-xl border border-line shadow-card lg:order-2"
             >
               <img
                 src="/photos/comunidad.webp"
@@ -275,9 +448,10 @@ export default function WelcomePage() {
         </section>
 
         {/* ───────── Coach: la banda oscura que corta el ritmo ───────── */}
-        <section id="coach" className="table-felt scroll-mt-20 text-white">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
-            <div className="reveal">
+        <section id="coach" className="table-felt relative isolate scroll-mt-20 overflow-hidden text-white">
+          <span aria-hidden className="table-lines table-drift absolute inset-0 opacity-30" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
+            <div data-reveal className="reveal">
               <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[12px] font-bold tracking-[0.08em] uppercase">
                 <Bot aria-hidden className="size-3.5" />
                 Planes Pro y Enterprise
@@ -291,34 +465,56 @@ export default function WelcomePage() {
                 golpe, y te corrige mientras entrenas.
               </p>
 
-              <ul className="mt-7 flex flex-col gap-3 text-[15px]">
+              {/* Los tres pasos van encadenados por un riel vertical que se
+                  dibuja al entrar. El texto es el mismo: son funciones que
+                  el producto ya tiene, no una demostracion. */}
+              <ol className="relative mt-8 flex flex-col gap-5 text-[15px]">
+                <span
+                  aria-hidden
+                  data-reveal
+                  className="rail-y absolute top-5 bottom-5 left-[19px] w-px origin-top bg-white/25"
+                />
                 {[
                   { Icon: Bot, t: 'Corrección hablada, en el momento' },
                   { Icon: ChartNoAxesCombined, t: 'Cada sesión queda en tu historial' },
                   { Icon: ShieldCheck, t: 'El video no sale de tu teléfono' },
-                ].map(({ Icon, t }) => (
-                  <li key={t} className="flex items-center gap-3">
-                    <Icon aria-hidden className="size-4 shrink-0 text-white/70" />
+                ].map(({ Icon, t }, i) => (
+                  <li key={t} className="group relative flex items-center gap-3.5">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/15">
+                      <Icon
+                        aria-hidden
+                        data-reveal
+                        style={paso(i + 1)}
+                        className="icon-in icon-hover size-4 text-white"
+                        strokeWidth={2.2}
+                      />
+                    </span>
                     {t}
                   </li>
                 ))}
-              </ul>
+              </ol>
 
               <p className="mt-6 text-[13px] text-white/60">Disponible en la app móvil.</p>
             </div>
 
+            {/* Marco sobre la fotografia real. No se dibuja nada encima:
+                simular una deteccion corporal seria enseñar algo que la
+                captura no demuestra. */}
             <figure
-             
-              className="zoom reveal reveal-2 overflow-hidden rounded-xl shadow-overlay ring-1 ring-white/15"
+              data-reveal
+              style={paso(1)}
+              className="reveal rounded-2xl border border-white/20 bg-white/10 p-2 shadow-overlay"
             >
-              <img
-                src="/photos/accion.webp"
-                alt="Un jugador golpeando la pelota junto a la mesa"
-                width={1200}
-                height={900}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
-              />
+              <span className="zoom block overflow-hidden rounded-xl">
+                <img
+                  src="/photos/accion.webp"
+                  alt="Un jugador golpeando la pelota junto a la mesa"
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </span>
             </figure>
           </div>
         </section>
@@ -326,7 +522,7 @@ export default function WelcomePage() {
         {/* ───────── Planes ───────── */}
         <section id="planes" className="scroll-mt-20 border-b border-line">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-            <div className="reveal max-w-2xl">
+            <div data-reveal className="reveal max-w-2xl">
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Planes
               </p>
@@ -343,31 +539,41 @@ export default function WelcomePage() {
               {PLAN_CARDS.map(({ plan, price, note, recommended }, i) => (
                 <article
                   key={plan}
-                  className={`lift reveal reveal-${i + 1} relative flex flex-col rounded-lg border bg-card p-5 ${
+                  data-reveal
+                  style={paso(i)}
+                  className={`lift group reveal relative flex h-full flex-col rounded-lg bg-card p-5 ${
                     recommended
-                      ? 'border-brand shadow-lift ring-1 ring-brand/20'
-                      : 'border-line shadow-card'
+                      ? 'border-2 border-brand shadow-lift lg:-mt-2 lg:pb-7'
+                      : 'border border-line shadow-card'
                   }`}
                 >
-                  {recommended && (
-                    <span className="absolute -top-2.5 left-5 rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white">
-                      Recomendado
-                    </span>
-                  )}
+                  <div className="flex min-h-6 items-center justify-between gap-2">
+                    <h3 className="text-[18px] font-bold">{PLAN_LABEL[plan]}</h3>
+                    {recommended && (
+                      <span className="rounded-full border border-brand-line bg-brand-soft px-2 py-0.5 text-[10px] font-bold tracking-[0.06em] text-brand-strong uppercase">
+                        Recomendado
+                      </span>
+                    )}
+                  </div>
 
-                  <h3 className="text-[18px] font-bold">{PLAN_LABEL[plan]}</h3>
-                  <p className="tnum mt-1 text-[26px] leading-none font-extrabold">
+                  <p className="tnum mt-2 text-[27px] leading-none font-extrabold">
                     {price}
                     {plan !== 'FREEMIUM' && (
                       <span className="text-[13px] font-semibold text-faint"> /mes</span>
                     )}
                   </p>
-                  <p className="mt-1.5 text-[13px] text-muted">{note}</p>
+                  {/* Altura fija en la nota para que la linea divisoria
+                      caiga a la misma altura en las cuatro tarjetas */}
+                  <p className="mt-2 min-h-9 text-[13px] leading-snug text-muted">{note}</p>
 
-                  <ul className="mt-5 flex flex-col gap-2.5 border-t border-line pt-5 text-[14px]">
+                  <ul className="mt-4 flex flex-col gap-2.5 border-t border-line pt-4 text-[14px]">
                     {planBenefits(plan).map(({ title }) => (
                       <li key={title} className="flex items-start gap-2">
-                        <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-win" strokeWidth={3} />
+                        <Check
+                          aria-hidden
+                          className="icon-hover mt-0.5 size-3.5 shrink-0 text-win"
+                          strokeWidth={3}
+                        />
                         <span className="text-muted">{title}</span>
                       </li>
                     ))}
@@ -388,10 +594,10 @@ export default function WelcomePage() {
             loading="lazy"
             className="absolute inset-0 -z-10 size-full object-cover"
           />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[#0a4474]/88" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[#1B4176]/88" />
 
           <div
-           
+            data-reveal
             className="reveal mx-auto flex max-w-3xl flex-col items-center gap-6 px-5 py-20 text-center text-white sm:py-24"
           >
             <h2 className="text-[32px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[42px]">
@@ -403,17 +609,48 @@ export default function WelcomePage() {
             <ButtonLink
               to={paths.register}
               variant="secondary"
-              className="border-transparent bg-white px-7 text-brand-strong hover:bg-white/90"
+              className="min-h-12 border-transparent bg-white px-7 text-[16px] text-brand-strong hover:bg-white/90"
             >
               Crear mi cuenta
               <ArrowRight aria-hidden className="size-4" />
             </ButtonLink>
+
+            {/* La mesa, dibujada bajo la llamada: la linea de fondo y la
+                red se trazan al entrar. Decorativo y de una sola pasada. */}
+            <svg aria-hidden viewBox="0 0 300 30" className="mt-2 h-8 w-full max-w-[300px]">
+              <path
+                data-reveal
+                pathLength={100}
+                d="M8 24 H292"
+                className="draw-stroke fill-none stroke-white/45"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                data-reveal
+                pathLength={100}
+                style={paso(4)}
+                d="M150 8 V24"
+                className="draw-stroke fill-none stroke-white/35"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeDasharray="0"
+              />
+              <circle
+                data-reveal
+                cx="104"
+                cy="18"
+                r="4.5"
+                style={botar(760)}
+                className="land fill-ball"
+              />
+            </svg>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-line bg-card">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-8 text-[13px] text-muted sm:flex-row sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-10 text-[13px] text-muted sm:flex-row sm:px-8">
           <Wordmark size={17} />
           <p>Proyecto del curso CS 2031 · Desarrollo Basado en Plataformas · UTEC</p>
         </div>

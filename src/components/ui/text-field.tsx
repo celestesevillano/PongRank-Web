@@ -21,7 +21,7 @@ export function TextField({ label, error, hint, className = '', ...rest }: TextF
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`min-h-11 rounded-md border bg-card px-3.5 text-[15px] text-ink transition outline-none placeholder:text-faint focus:ring-[3px] ${
+        className={`min-h-11 rounded-md border bg-card px-3.5 text-[15px] text-ink transition-[border-color,box-shadow,background-color] duration-200 outline-none placeholder:text-faint focus:ring-[3px] ${
           error
             ? 'border-loss focus:border-loss focus:ring-loss/15'
             : 'border-line hover:border-line-strong focus:border-brand focus:ring-brand/15'
