@@ -276,7 +276,7 @@ export function RallyGame({ onClose }: Props) {
       aria-labelledby={titleId}
       aria-describedby={descId}
       onClose={onClose}
-      className="pop-in m-auto w-[min(94vw,26rem)] max-h-[96dvh] overflow-y-auto rounded-2xl border border-line bg-surface p-4 text-ink shadow-overlay backdrop:bg-ink/55 sm:p-5 [&:not([open])]:hidden"
+      className="pop-in m-auto w-[min(94vw,26rem)] max-h-[96dvh] overflow-y-auto rounded-2xl border border-line bg-surface p-4 text-ink shadow-overlay backdrop:bg-black/70 sm:p-5 [&:not([open])]:hidden"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -314,7 +314,7 @@ export function RallyGame({ onClose }: Props) {
         />
 
         {phase !== 'playing' && (
-          <div className="absolute inset-0 grid place-items-center bg-ink/60 p-4 text-center text-white">
+          <div className="absolute inset-0 grid place-items-center bg-black/60 p-4 text-center text-white">
             {phase === 'ready' && (
               <div>
                 <p className="text-[15px] font-bold">Cómo jugar</p>

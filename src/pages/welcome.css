@@ -1,72 +1,5 @@
-/* Movimiento propio de la portada.
-   Lo compartido con el resto de la app vive en index.css: aqui queda
-   solo lo que existe una vez, en esta pagina. */
-
-/* Barra de avance de lectura, 2 px en el rojo del caucho.
-   Va atada al desplazamiento del documento, sin JavaScript y sin bucle:
-   ni se repite ni late. Donde el navegador no entiende las animaciones
-   ligadas al scroll, no se dibuja. */
-.scroll-rail {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 40;
-  height: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: var(--color-rubber);
-  animation: scroll-rail linear;
-  animation-timeline: scroll(root);
-}
-
-@keyframes scroll-rail {
-  to { transform: scaleX(1); }
-}
-
-@supports not (animation-timeline: scroll(root)) {
-  .scroll-rail {
-    display: none;
-  }
-}
-
-/* Entrada del titular: 12 px y 460 ms, en cascada de 60 ms.
-   El ultimo elemento arranca a los 240 ms, asi que los botones estan
-   disponibles enseguida: la animacion no se interpone en la lectura. */
-.stagger > * {
-  animation: rise-in 460ms cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
-}
-
-.stagger > *:nth-child(1) { animation-delay: 0ms; }
-.stagger > *:nth-child(2) { animation-delay: 60ms; }
-.stagger > *:nth-child(3) { animation-delay: 120ms; }
-.stagger > *:nth-child(4) { animation-delay: 180ms; }
-.stagger > *:nth-child(5) { animation-delay: 240ms; }
-.stagger > *:nth-child(6) { animation-delay: 300ms; }
-
-/* La fotografia se asienta: entra un punto mas grande y se acomoda */
-.hero-photo {
-  animation: hero-photo 560ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
-}
-
-@keyframes hero-photo {
-  from { opacity: 0; transform: scale(1.03); }
-}
-
-/* El marcador de ejemplo llega despues de la fotografia */
-.score-chip {
-  animation: rise-in 460ms cubic-bezier(0.2, 0.8, 0.25, 1) 220ms backwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-rail {
-    display: none;
-  }
-
-  .stagger > *,
-  .hero-photo,
-  .score-chip {
-    animation: none;
-  }
-}
+/* Movimiento de las experiencias interactivas de la portada
+   (marcador de demostración y juego). Todo en transform y opacity. */
 
 /* ───────── Experiencias interactivas: marcador de demostracion ─────────
    Cada animacion dura menos de medio segundo y se dispara una sola vez al
@@ -104,70 +37,6 @@
   }
 }
 
-/* ───────── Mas movimiento: todo en transform y opacity ─────────
-   Los efectos ligados al scroll son mejora progresiva: donde el navegador
-   no entiende `animation-timeline`, la pagina queda quieta y completa. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* La fotografia de la portada se desplaza mas despacio que la pagina */
-    .parallax {
-      animation: parallax linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-
-    /* Los titulos de seccion se destapan al cruzar la pantalla */
-    .title-wipe {
-      animation: title-wipe linear both;
-      animation-timeline: view();
-      animation-range: entry 5% entry 55%;
-    }
-
-    /* Una pieza que entra girando un poco, ligada al avance */
-    .swing-in {
-      animation: swing-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-  }
-}
-
-@keyframes parallax {
-  from { transform: translateY(-26px) scale(1.03); }
-  to { transform: translateY(26px) scale(1.03); }
-}
-
-@keyframes title-wipe {
-  from { clip-path: inset(0 100% 0 0); opacity: 0.2; transform: translateX(-12px); }
-  to { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
-}
-
-@keyframes swing-in {
-  from { opacity: 0; transform: perspective(900px) rotateX(10deg) translateY(36px) scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-
-/* El marcador de ejemplo flota con calma */
-.float-y {
-  animation: rise-in 460ms cubic-bezier(0.2, 0.8, 0.25, 1) 220ms backwards, float-y 5.5s ease-in-out 900ms infinite;
-}
-
-@keyframes float-y {
-  50% { transform: translateY(-6px); }
-}
-
-/* Tarjetas que se inclinan hacia el puntero y se levantan */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tilt {
-    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.25, 1), box-shadow 240ms ease;
-  }
-
-  .tilt:hover {
-    transform: perspective(800px) rotateX(2.5deg) rotateY(-3deg) translateY(-6px);
-    box-shadow: var(--shadow-overlay);
-  }
-}
-
 /* El icono del juego rebota de vez en cuando para invitar a pulsar */
 .wiggle {
   animation: wiggle 3.6s ease-in-out 2.4s infinite;
@@ -180,46 +49,8 @@
   9% { transform: translateY(-2px) rotate(-4deg); }
 }
 
-/* Cinta de palabras que avanza despacio; se detiene al pasar el puntero */
-.ribbon-track {
-  display: flex;
-  width: max-content;
-  animation: ribbon 38s linear infinite;
-}
-
-.ribbon:hover .ribbon-track {
-  animation-play-state: paused;
-}
-
-@keyframes ribbon {
-  to { transform: translateX(-50%); }
-}
-
-/* Rebote de la pelota entre palabras de la cinta */
-.ribbon-ball {
-  animation: ribbon-ball 1.1s cubic-bezier(0.3, 0.1, 0.4, 1) infinite alternate;
-}
-
-@keyframes ribbon-ball {
-  from { transform: translateY(5px); }
-  to { transform: translateY(-5px); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .float-y,
-  .wiggle,
-  .ribbon-track,
-  .ribbon-ball {
+  .wiggle {
     animation: none;
-  }
-
-  .ribbon-track {
-    width: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .ribbon-copy {
-    display: none;
   }
 }
