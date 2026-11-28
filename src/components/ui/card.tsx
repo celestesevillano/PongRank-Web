@@ -17,7 +17,8 @@ const TICKS = {
 } as const;
 
 export function Card({ className = '', raised = false, tick, ...rest }: CardProps) {
-  const base = 'relative rounded-lg border border-line bg-card p-4';
+  const base =
+    'relative rounded-lg border border-line bg-card p-4 transition-colors duration-200 hover:border-line-strong';
   const lift = raised ? 'shadow-lift' : 'shadow-card';
   const mark = tick
     ? `overflow-hidden before:absolute before:inset-y-0 before:left-0 before:w-[3px] ${TICKS[tick]}`
