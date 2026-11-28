@@ -30,7 +30,9 @@ export function Wordmark({ size = 22, onDark = false, className = '' }: Wordmark
 
 type EmblemProps = { size?: number; className?: string };
 
-/** Paleta vista de frente y la pelota saliendo. Geométrico, plano, sin brillos. */
+/** Paleta vista de frente y la pelota saliendo. Geométrico, plano, sin brillos.
+    La goma va en rojo porque lo es: la ITTF obliga a que una cara de la
+    paleta sea roja y la otra negra. El azul se reserva para la interfaz. */
 export function Emblem({ size = 40, className = '' }: EmblemProps) {
   return (
     <svg
@@ -51,8 +53,8 @@ export function Emblem({ size = 40, className = '' }: EmblemProps) {
         className="text-ink/80"
       />
       {/* goma */}
-      <circle cx="22" cy="20" r="14" className="fill-brand" />
-      <circle cx="22" cy="20" r="14" className="stroke-brand-strong" strokeWidth="1.5" />
+      <circle cx="22" cy="20" r="14" className="fill-rubber" />
+      <circle cx="22" cy="20" r="14" className="stroke-rubber-strong" strokeWidth="1.5" />
       {/* reflejo sobrio, no un brillo de render */}
       <path
         d="M13 14.5a11 11 0 0 1 9-5"

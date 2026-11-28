@@ -5,7 +5,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'text' | 'danger' | 'ghost
    en todo hace que nada destaque. */
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'border-transparent bg-brand text-white shadow-[0_1px_2px_rgb(9_85_143/0.28)] hover:bg-brand-strong active:bg-brand-strong active:translate-y-px disabled:bg-sunken disabled:text-faint disabled:shadow-none',
+    'btn-shine relative overflow-hidden border-transparent bg-brand text-white shadow-[0_1px_2px_rgb(9_85_143/0.28)] hover:bg-brand-strong active:bg-brand-strong active:translate-y-px disabled:bg-sunken disabled:text-faint disabled:shadow-none',
   secondary:
     'border-line bg-card text-ink hover:border-line-strong hover:bg-sunken active:bg-line active:translate-y-px disabled:border-line disabled:bg-sunken disabled:text-faint',
   danger:

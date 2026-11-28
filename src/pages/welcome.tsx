@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom';
 import { Lockup, Wordmark } from '@/components/brand/logo';
 import { ButtonLink } from '@/components/ui/button-link';
 import { PAID_PLANS, PLAN_LABEL, planBenefits } from '@/lib/plans';
+import { useActiveSection } from '@/lib/reveal';
 import { paths } from '@/routes/paths';
 import type { MembershipPlan } from '@/types/api';
 import './welcome.css';
@@ -34,9 +35,19 @@ const PLAN_CARDS: { plan: MembershipPlan; price: string; note: string; recommend
   })),
 ];
 
+/* Fuera del componente: el gancho recibe la misma referencia en cada
+   render y no vuelve a montar el observador. */
+const SECTIONS = ['como', 'confianza', 'coach', 'planes'] as const;
+
 export default function WelcomePage() {
+  const section = useActiveSection(SECTIONS);
+  const navLink = (id: string) =>
+    `link-sweep relative transition ${section === id ? 'text-ink' : 'hover:text-ink'}`;
+
   return (
     <div className="min-h-screen bg-canvas text-ink">
+      <span aria-hidden className="scroll-rail" />
+
       <header className="sticky top-0 z-20 border-b border-line bg-canvas/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
           <Lockup size={21} />
@@ -44,10 +55,18 @@ export default function WelcomePage() {
             aria-label="Secciones"
             className="hidden items-center gap-7 text-[14px] font-medium text-muted md:flex"
           >
-            <a href="#como" className="transition hover:text-ink">Cómo funciona</a>
-            <a href="#confianza" className="transition hover:text-ink">Resultados</a>
-            <a href="#coach" className="transition hover:text-ink">Coach</a>
-            <a href="#planes" className="transition hover:text-ink">Planes</a>
+            <a href="#como" aria-current={section === 'como' ? 'true' : undefined} className={navLink('como')}>
+              Cómo funciona
+            </a>
+            <a href="#confianza" aria-current={section === 'confianza' ? 'true' : undefined} className={navLink('confianza')}>
+              Resultados
+            </a>
+            <a href="#coach" aria-current={section === 'coach' ? 'true' : undefined} className={navLink('coach')}>
+              Coach
+            </a>
+            <a href="#planes" aria-current={section === 'planes' ? 'true' : undefined} className={navLink('planes')}>
+              Planes
+            </a>
           </nav>
           <div className="flex items-center gap-1">
             <Link
@@ -63,7 +82,7 @@ export default function WelcomePage() {
 
       <main>
         {/* ───────── Portada ───────── */}
-        <section className="table-lines border-b border-line">
+        <section className="table-lines table-drift border-b border-line">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
             <div className="stagger flex max-w-xl flex-col items-start">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent-line bg-accent-soft px-3 py-1 text-[12px] font-bold tracking-[0.08em] text-accent-strong uppercase">
@@ -74,7 +93,7 @@ export default function WelcomePage() {
               <h1 className="mt-5 text-[40px] leading-[1.04] font-extrabold tracking-[-0.03em] sm:text-[54px]">
                 Tu nivel real,
                 <br />
-                <span className="text-brand">partida a partida</span>
+                <span className="draw-line inline-block text-brand">partida a partida</span>
               </h1>
 
               <p className="mt-5 text-[17px] leading-relaxed text-muted">
@@ -107,11 +126,11 @@ export default function WelcomePage() {
                   alt="Una mesa de tenis de mesa montada en una sala de techo alto"
                   width={1920}
                   height={1080}
-                  className="aspect-[16/10] w-full object-cover"
+                  className="hero-photo aspect-[16/10] w-full object-cover"
                 />
               </figure>
 
-              <div className="absolute -bottom-5 left-4 flex items-stretch gap-px overflow-hidden rounded-lg border border-line bg-card shadow-lift sm:left-6">
+              <div className="score-chip absolute -bottom-5 left-4 flex items-stretch gap-px overflow-hidden rounded-lg border border-line bg-card shadow-lift sm:left-6">
                 <div className="px-4 py-2.5">
                   <p className="text-[11px] font-semibold text-muted">Andrea</p>
                   <p className="tnum text-[26px] leading-none font-extrabold text-ink">11</p>
@@ -135,7 +154,7 @@ export default function WelcomePage() {
         {/* ───────── Cómo funciona ───────── */}
         <section id="como" className="scroll-mt-20 border-b border-line bg-card">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-            <div className="max-w-2xl">
+            <div className="reveal max-w-2xl">
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Cómo funciona
               </p>
@@ -145,9 +164,12 @@ export default function WelcomePage() {
             </div>
 
             <ol className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map(({ n, title, text }) => (
-                <li key={n} className="relative border-t-2 border-line pt-4">
-                  <span className="tnum absolute -top-px left-0 h-0.5 w-10 bg-brand" aria-hidden />
+              {STEPS.map(({ n, title, text }, i) => (
+                <li
+                  key={n}
+                  className={`reveal reveal-${i + 1} relative border-t-2 border-line pt-4`}
+                >
+                  <span className="absolute -top-px left-0 h-0.5 w-12 bg-rubber" aria-hidden />
                   <p className="tnum text-[13px] font-bold text-brand">{n}</p>
                   <h3 className="mt-1.5 text-[17px] font-bold">{title}</h3>
                   <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{text}</p>
@@ -160,7 +182,7 @@ export default function WelcomePage() {
         {/* ───────── Doble confirmación: el argumento central ───────── */}
         <section id="confianza" className="scroll-mt-20 border-b border-line">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
-            <figure className="overflow-hidden rounded-xl border border-line shadow-card">
+            <figure className="zoom reveal overflow-hidden rounded-xl border border-line shadow-card">
               <img
                 src="/photos/detalle-paleta.webp"
                 alt="Una paleta negra y una pelota blanca sobre la superficie azul de la mesa"
@@ -171,7 +193,7 @@ export default function WelcomePage() {
               />
             </figure>
 
-            <div>
+            <div className="reveal reveal-2">
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Resultados que nadie puede inflar
               </p>
@@ -207,7 +229,7 @@ export default function WelcomePage() {
         {/* ───────── Comunidades ───────── */}
         <section className="border-b border-line bg-card">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16">
-            <div className="order-2 lg:order-1">
+            <div className="reveal order-2 lg:order-1">
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Comunidades y clubes
               </p>
@@ -236,7 +258,10 @@ export default function WelcomePage() {
               </ul>
             </div>
 
-            <figure className="order-1 overflow-hidden rounded-xl border border-line shadow-card lg:order-2">
+            <figure
+             
+              className="zoom reveal reveal-2 order-1 overflow-hidden rounded-xl border border-line shadow-card lg:order-2"
+            >
               <img
                 src="/photos/comunidad.webp"
                 alt="Dos personas jugando tenis de mesa en una mesa azul al aire libre"
@@ -252,7 +277,7 @@ export default function WelcomePage() {
         {/* ───────── Coach: la banda oscura que corta el ritmo ───────── */}
         <section id="coach" className="table-felt scroll-mt-20 text-white">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
-            <div>
+            <div className="reveal">
               <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[12px] font-bold tracking-[0.08em] uppercase">
                 <Bot aria-hidden className="size-3.5" />
                 Planes Pro y Enterprise
@@ -282,7 +307,10 @@ export default function WelcomePage() {
               <p className="mt-6 text-[13px] text-white/60">Disponible en la app móvil.</p>
             </div>
 
-            <figure className="overflow-hidden rounded-xl shadow-overlay ring-1 ring-white/15">
+            <figure
+             
+              className="zoom reveal reveal-2 overflow-hidden rounded-xl shadow-overlay ring-1 ring-white/15"
+            >
               <img
                 src="/photos/accion.webp"
                 alt="Un jugador golpeando la pelota junto a la mesa"
@@ -298,7 +326,7 @@ export default function WelcomePage() {
         {/* ───────── Planes ───────── */}
         <section id="planes" className="scroll-mt-20 border-b border-line">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-            <div className="max-w-2xl">
+            <div className="reveal max-w-2xl">
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Planes
               </p>
@@ -312,10 +340,10 @@ export default function WelcomePage() {
             </div>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {PLAN_CARDS.map(({ plan, price, note, recommended }) => (
+              {PLAN_CARDS.map(({ plan, price, note, recommended }, i) => (
                 <article
                   key={plan}
-                  className={`lift relative flex flex-col rounded-lg border bg-card p-5 ${
+                  className={`lift reveal reveal-${i + 1} relative flex flex-col rounded-lg border bg-card p-5 ${
                     recommended
                       ? 'border-brand shadow-lift ring-1 ring-brand/20'
                       : 'border-line shadow-card'
@@ -362,7 +390,10 @@ export default function WelcomePage() {
           />
           <div aria-hidden className="absolute inset-0 -z-10 bg-[#0a4474]/88" />
 
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-5 py-20 text-center text-white sm:py-24">
+          <div
+           
+            className="reveal mx-auto flex max-w-3xl flex-col items-center gap-6 px-5 py-20 text-center text-white sm:py-24"
+          >
             <h2 className="text-[32px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[42px]">
               La próxima partida que juegues puede quedar registrada
             </h2>

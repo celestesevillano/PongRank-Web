@@ -44,7 +44,9 @@ export function PageBanner({
         prominent ? 'py-7 sm:py-9' : 'py-5 sm:py-6'
       }`}
     >
-      <span aria-hidden className="table-lines absolute inset-0 opacity-45" />
+      <span aria-hidden className="table-lines table-drift absolute inset-0 opacity-45" />
+      {/* La misma marca roja del emblema, para que cada seccion la lleve */}
+      <span aria-hidden className="absolute top-0 left-0 h-[3px] w-16 bg-rubber" />
 
       {Icon && (
         <Icon

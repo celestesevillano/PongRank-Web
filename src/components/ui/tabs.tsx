@@ -27,7 +27,7 @@ export function Tabs<T extends string>({ tabs, active, onChange, fill = false }:
               fill ? 'flex-1' : ''
             } ${
               selected
-                ? 'bg-card text-ink shadow-card'
+                ? 'tab-in bg-card text-ink shadow-card'
                 : 'text-muted hover:bg-card/60 hover:text-ink'
             }`}
           >
