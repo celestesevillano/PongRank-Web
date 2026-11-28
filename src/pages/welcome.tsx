@@ -12,14 +12,21 @@ import {
   Swords,
   TrendingUp,
   Trophy,
+  Gamepad2,
   type LucideIcon,
 } from 'lucide-react';
-import type { CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 
 import { Lockup, Wordmark } from '@/components/brand/logo';
 import { SectionMenu, type SectionLink } from '@/components/common/section-menu';
+import { BallLayer } from '@/components/play/ball-layer';
+import { RallyGame } from '@/components/play/rally-game';
+import { ScoreDemo } from '@/components/play/score-demo';
+import { StepsRally } from '@/components/play/steps-rally';
+import { buttonClasses } from '@/components/ui/button-styles';
 import { ButtonLink } from '@/components/ui/button-link';
+import { centerOf, flyBall } from '@/lib/ball-flight';
 import { PAID_PLANS, PLAN_LABEL, planBenefits } from '@/lib/plans';
 import { useActiveSection, useReveal } from '@/lib/reveal';
 import { paths } from '@/routes/paths';
@@ -74,10 +81,23 @@ const botar = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 export default function WelcomePage() {
   useReveal();
   const section = useActiveSection(SECTIONS);
+  const [jugando, setJugando] = useState(false);
+  const botonJuego = useRef<HTMLButtonElement>(null);
+
+  const abrirJuego = () => {
+    const boton = botonJuego.current;
+    if (boton) flyBall(centerOf(boton), { x: window.innerWidth / 2, y: window.innerHeight / 2 }, 420);
+    setJugando(true);
+  };
+  const cerrarJuego = () => {
+    setJugando(false);
+    botonJuego.current?.focus();
+  };
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
       <span aria-hidden className="scroll-rail" />
+      <BallLayer />
 
       {/* La cabecera se asienta al empezar a bajar: fondo mas solido,
           sombra y menos alto. Va ligada al scroll, sin JavaScript. */}
@@ -164,6 +184,25 @@ export default function WelcomePage() {
                 </ButtonLink>
               </div>
 
+              <div className="mt-2.5 flex w-full flex-wrap items-center gap-x-1 gap-y-1">
+                <button
+                  ref={botonJuego}
+                  type="button"
+                  onClick={abrirJuego}
+                  aria-haspopup="dialog"
+                  className={buttonClasses('text', 'px-3')}
+                >
+                  <Gamepad2 aria-hidden className="wiggle size-4" />
+                  Juega un punto
+                </button>
+                <a
+                  href="#demo"
+                  className="inline-flex min-h-11 items-center rounded-md px-3 text-[15px] font-semibold text-accent hover:text-accent-strong hover:underline"
+                >
+                  Prueba el marcador
+                </a>
+              </div>
+
               <p className="mt-4 flex items-center gap-1.5 text-[13px] text-faint">
                 <ShieldCheck aria-hidden className="size-4 text-win" />
                 Sin tarjeta. El plan gratuito no caduca.
@@ -238,11 +277,11 @@ export default function WelcomePage() {
                   height={1080}
                   fetchPriority="high"
                   decoding="async"
-                  className="hero-photo aspect-[5/4] w-full object-cover object-center sm:aspect-[16/10]"
+                  className="hero-photo parallax aspect-[5/4] w-full object-cover object-center sm:aspect-[16/10]"
                 />
               </figure>
 
-              <figure className="score-chip absolute -bottom-5 left-4 overflow-hidden rounded-lg border border-line bg-card shadow-lift sm:left-6">
+              <figure className="score-chip float-y absolute -bottom-5 left-4 overflow-hidden rounded-lg border border-line bg-card shadow-lift sm:left-6">
                 <figcaption className="border-b border-line px-4 py-1.5 text-[10px] font-bold tracking-[0.09em] text-faint uppercase">
                   Ejemplo de marcador
                 </figcaption>
@@ -262,6 +301,22 @@ export default function WelcomePage() {
           </div>
         </section>
 
+        {/* Cinta decorativa: palabras del producto con una pelota que bota */}
+        <div aria-hidden className="ribbon overflow-hidden border-b border-line bg-brand py-3 text-white">
+          <div className="ribbon-track">
+            {[0, 1].map((copia) => (
+              <div key={copia} className={`flex shrink-0 items-center gap-8 pr-8 ${copia ? 'ribbon-copy' : ''}`}>
+                {['Rating real', 'Partidas confirmadas', 'Clubes y torneos', 'Coach con cámara', 'Tu comunidad', 'Marcador compartido'].map((t) => (
+                  <span key={t} className="flex items-center gap-8 text-[13px] font-bold tracking-[0.1em] whitespace-nowrap uppercase">
+                    {t}
+                    <span className="ribbon-ball size-2.5 rounded-full bg-ball" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* ───────── Cómo funciona ───────── */}
         <section id="como" className="scroll-mt-20 border-b border-line bg-card">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
@@ -269,7 +324,7 @@ export default function WelcomePage() {
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Cómo funciona
               </p>
-              <h2 className="mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
+              <h2 className="title-wipe mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
                 Cuatro pasos, y la partida queda registrada
               </h2>
             </div>
@@ -277,7 +332,7 @@ export default function WelcomePage() {
             {/* Los cuatro pasos van unidos por un riel que se dibuja al
                 entrar en pantalla: horizontal cuando caben en fila, y
                 vertical en movil, donde se apilan. */}
-            <div className="relative mt-11">
+            <StepsRally className="relative mt-11">
               <span
                 aria-hidden
                 data-reveal
@@ -291,8 +346,8 @@ export default function WelcomePage() {
 
               <ol className="relative grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
                 {STEPS.map(({ n, title, text, Icon }, i) => (
-                  <li key={n} data-reveal style={paso(i)} className="group reveal flex gap-4 lg:block">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-brand-line bg-brand-soft">
+                  <li key={n} data-reveal style={paso(i)} className="group reveal tilt flex gap-4 lg:block">
+                    <span data-step-icon className="grid size-11 shrink-0 place-items-center rounded-full border border-brand-line bg-brand-soft">
                       <Icon
                         aria-hidden
                         data-reveal
@@ -309,6 +364,27 @@ export default function WelcomePage() {
                   </li>
                 ))}
               </ol>
+            </StepsRally>
+          </div>
+        </section>
+
+        {/* ───────── Demostracion del marcador ───────── */}
+        <section id="demo" className="scroll-mt-20 border-b border-line">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+            <div data-reveal className="reveal max-w-xl">
+              <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
+                Marcador
+              </p>
+              <h2 className="title-wipe mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
+                Prueba cómo llevar el marcador de una partida
+              </h2>
+              <p className="mt-4 text-[16px] leading-relaxed text-muted">
+                Suma puntos a cada jugador, mira quién saca y deshaz si te equivocas. Es un
+                ejemplo con jugadores ilustrativos: no necesitas cuenta y no se guarda nada.
+              </p>
+            </div>
+            <div data-reveal style={paso(1)} className="reveal">
+              <ScoreDemo />
             </div>
           </div>
         </section>
@@ -331,7 +407,7 @@ export default function WelcomePage() {
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Resultados que nadie puede inflar
               </p>
-              <h2 className="mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
+              <h2 className="title-wipe mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
                 Un ranking solo vale lo que valen sus resultados
               </h2>
               <p className="mt-4 text-[16px] leading-relaxed text-muted">
@@ -405,7 +481,7 @@ export default function WelcomePage() {
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Comunidades y clubes
               </p>
-              <h2 className="mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
+              <h2 className="title-wipe mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
                 El ranking de tu mesa, no el del mundo
               </h2>
               <p className="mt-4 text-[16px] leading-relaxed text-muted">
@@ -526,7 +602,7 @@ export default function WelcomePage() {
               <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
                 Planes
               </p>
-              <h2 className="mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
+              <h2 className="title-wipe mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
                 Empieza gratis y sube solo si lo necesitas
               </h2>
               <p className="mt-3 text-[15px] text-muted">
@@ -541,7 +617,7 @@ export default function WelcomePage() {
                   key={plan}
                   data-reveal
                   style={paso(i)}
-                  className={`lift group reveal relative flex h-full flex-col rounded-lg bg-card p-5 ${
+                  className={`lift tilt group reveal relative flex h-full flex-col rounded-lg bg-card p-5 ${
                     recommended
                       ? 'border-2 border-brand shadow-lift lg:-mt-2 lg:pb-7'
                       : 'border border-line shadow-card'
@@ -648,6 +724,8 @@ export default function WelcomePage() {
           </div>
         </section>
       </main>
+
+      {jugando && <RallyGame onClose={cerrarJuego} />}
 
       <footer className="border-t border-line bg-card">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-10 text-[13px] text-muted sm:flex-row sm:px-8">
