@@ -4,7 +4,8 @@ import type { Player } from '@/lib/landing-sim';
 export const SECTION_LINKS: readonly SectionLink[] = [
   { id: 'rival', label: 'Buscar rival' },
   { id: 'partida', label: 'Partidas' },
-  { id: 'social', label: 'Comunidades' },
+  { id: 'social', label: 'Comunidades y clubes' },
+  { id: 'torneo', label: 'Torneos' },
   { id: 'coach', label: 'Coach' },
   { id: 'planes', label: 'Planes' },
 ];
@@ -40,7 +41,20 @@ export const BRACKET_PLAYERS: readonly string[] = [
   'Diego R.', 'Camila P.', 'Mateo G.', 'Valeria M.', 'Joaquín T.', 'Ana V.', 'Andrés L.', 'Sofía Q.',
 ];
 
-export const JOIN_REQUESTS: readonly string[] = ['Lucía F.', 'Renzo S.', 'Bruno C.'];
+/** Clubes de ejemplo: nombres inventados. */
+export const CLUBS: readonly { name: string; zone: string; members: number }[] = [
+  { name: 'Club Miraflores TT', zone: 'Miraflores', members: 34 },
+  { name: 'Spin Club San Borja', zone: 'San Borja', members: 58 },
+  { name: 'Barranco Ping', zone: 'Barranco', members: 22 },
+  { name: 'Surco TT Academy', zone: 'Surco', members: 47 },
+  { name: 'La Molina Table Tennis', zone: 'La Molina', members: 31 },
+  { name: 'Lince Racket Club', zone: 'Lince', members: 19 },
+];
+
+/** Cruces que se juegan solos en la llave: [ronda, cruce, lado ganador]. */
+export const BRACKET_SCRIPT: readonly (readonly [number, number, 0 | 1])[] = [
+  [0, 0, 0], [0, 1, 1], [0, 2, 0], [0, 3, 1], [1, 0, 1], [1, 1, 0], [2, 0, 0],
+];
 
 export const FAQ: readonly { q: string; a: string }[] = [
   {
@@ -66,6 +80,8 @@ export type PlanRow = {
   tier: 0 | 1 | 2 | 3;
   name: string;
   tagline: string;
+  /** Cuántas comunidades o clubes puedes seguir, dicho de frente. */
+  spaces: string;
   features: readonly { label: string; included: boolean }[];
   recommended?: boolean;
 };
@@ -77,32 +93,36 @@ export const PLAN_ROWS: readonly PlanRow[] = [
   {
     tier: 0,
     name: 'Free',
+    spaces: '2',
     tagline: 'Para empezar',
     features: [
-      yes('2 espacios'), yes('Partidas con doble confirmación'), yes('Ranking y buscador de rivales'),
+      yes('Partidas con doble confirmación'), yes('Ranking y buscador de rivales'),
       no('Estadísticas'), no('Coach virtual'), no('Registrar un club'),
     ],
   },
   {
     tier: 1,
     name: 'Básico',
+    spaces: '4',
     tagline: 'Para jugar más',
     features: [
-      yes('4 espacios'), yes('Partidas con doble confirmación'), yes('Estadísticas'),
+      yes('Partidas con doble confirmación'), yes('Estadísticas'),
       no('Coach virtual'), no('Registrar un club'),
     ],
   },
   {
     tier: 2,
     name: 'Pro',
+    spaces: '6',
     tagline: 'Para mejorar tu juego',
     recommended: true,
-    features: [yes('6 espacios'), yes('Estadísticas'), yes('Coach virtual'), no('Registrar un club')],
+    features: [yes('Estadísticas'), yes('Coach virtual'), no('Registrar un club')],
   },
   {
     tier: 3,
     name: 'Enterprise',
+    spaces: '6',
     tagline: 'Para organizadores',
-    features: [yes('Tu club y 6 espacios'), yes('Estadísticas'), yes('Coach virtual'), yes('Torneos con llave y avisos')],
+    features: [yes('Registras y administras tu club'), yes('Estadísticas'), yes('Coach virtual'), yes('Torneos con llave y avisos')],
   },
 ];

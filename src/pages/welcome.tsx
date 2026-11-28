@@ -5,15 +5,17 @@ import { Link } from 'react-router-dom';
 import { CoachDemo } from '@/components/landing/coach-demo';
 import { FaqSection } from '@/components/landing/faq-section';
 import { HeroSection } from '@/components/landing/hero-section';
+import { LandingArt } from '@/components/landing/landing-art';
 import { LandingHeader } from '@/components/landing/landing-header';
 import { MatchFlow } from '@/components/landing/match-flow';
 import { PlansSection } from '@/components/landing/plans-section';
 import { RivalFinder } from '@/components/landing/rival-finder';
-import { SocialTabs } from '@/components/landing/social-tabs';
+import { CommunitiesClubs } from '@/components/landing/communities-clubs';
+import { ScoreLive } from '@/components/landing/score-live';
+import { TournamentSection } from '@/components/landing/tournament-section';
 import { PLAYERS } from '@/components/landing/landing-data';
 import { BallLayer } from '@/components/play/ball-layer';
 import { RallyGame } from '@/components/play/rally-game';
-import { ScoreDemo } from '@/components/play/score-demo';
 import { centerOf, flyBall } from '@/lib/ball-flight';
 import { rivalsInRange } from '@/lib/landing-sim';
 import { paths } from '@/routes/paths';
@@ -59,18 +61,20 @@ export default function WelcomePage() {
         <section id="marcador">
           <div className="wrap">
             <div className="eyebrow">Marcador</div>
-            <h2>Prueba cómo llevar el marcador de una partida.</h2>
+            <h2>Así se lleva el marcador de una partida.</h2>
             <p className="lede">
-              Suma puntos a cada jugador, mira quién saca y deshaz si te equivocas. Es un ejemplo con
-              jugadores ilustrativos: no necesitas cuenta y no se guarda nada.
+              Se suma punto a punto, siempre se ve quién saca y el set se cierra a 11 con diferencia de 2.
+              Es un ejemplo con jugadores ilustrativos: se juega solo y no se guarda nada.
             </p>
-            <div style={{ marginTop: 36, maxWidth: 720 }}>
-              <ScoreDemo />
+            <div className="score-row">
+              <ScoreLive />
+              <LandingArt name="landing/landing-hero.webp" className="score-art" />
             </div>
           </div>
         </section>
 
-        <SocialTabs />
+        <CommunitiesClubs />
+        <TournamentSection />
         <CoachDemo />
         <PlansSection />
         <FaqSection />
@@ -88,6 +92,7 @@ export default function WelcomePage() {
               </Link>
               <Link to={paths.login} className="btn ghost">Ya tengo cuenta</Link>
             </div>
+            <LandingArt name="landing/landing-cierre.webp" className="final-art" />
           </div>
         </section>
       </main>

@@ -50,20 +50,6 @@ export function rivalsInRange(
     .sort((a, b) => Math.abs(a.rating - rating) - Math.abs(b.rating - rating));
 }
 
-/* ───────── Planes ───────── */
-
-export type PlanTier = 0 | 1 | 2 | 3;
-export type SpaceCap = 2 | 4 | 6;
-export type PlanNeeds = { stats: boolean; coach: boolean; club: boolean; spaces: SpaceCap };
-
-/** 0 Free, 1 Básico, 2 Pro, 3 Enterprise: el plan más bajo que cubre lo que marcas. */
-export function recommendedPlan({ stats, coach, club, spaces }: PlanNeeds): PlanTier {
-  if (club) return 3;
-  if (coach || spaces > 4) return 2;
-  if (stats || spaces > 2) return 1;
-  return 0;
-}
-
 /* ───────── Torneo ───────── */
 
 /** Cada ronda es una fila; la última tiene un solo valor: el campeón. */
@@ -89,6 +75,17 @@ export function decide(bracket: Bracket, round: number, match: number, side: 0 |
   if (!canDecide(bracket, round, match)) return bracket;
   const winner = bracket[round][match * 2 + side];
   return bracket.map((row, r) => (r === round + 1 ? row.map((v, m) => (m === match ? winner : v)) : row));
+}
+
+/** Llave después de jugar los primeros `count` cruces del guion. */
+export function bracketAfter(
+  players: readonly string[],
+  script: readonly (readonly [number, number, 0 | 1])[],
+  count: number,
+): Bracket {
+  return script
+    .slice(0, count)
+    .reduce((bracket, [round, match, side]) => decide(bracket, round, match, side), newBracket(players));
 }
 
 export function champion(bracket: Bracket): string | null {

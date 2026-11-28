@@ -34,7 +34,7 @@ export const HeroSection = forwardRef<HTMLButtonElement, Props>(function HeroSec
               <Gamepad2 aria-hidden className="wiggle size-4" />
               Juega un punto
             </button>
-            <a href="#marcador" className={landingButtonClasses('text', 'px-3')}>Prueba el marcador</a>
+            <a href="#marcador" className={landingButtonClasses('text', 'px-3')}>Ver el marcador</a>
           </div>
           <div className="trio">
             <div><Users aria-hidden className="i" />Compite en tu comunidad</div>

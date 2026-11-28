@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import { useId, useState } from 'react';
 
+import { LandingArt } from '@/components/landing/landing-art';
 import { FAQ } from '@/components/landing/landing-data';
 
 export function FaqSection() {
@@ -10,8 +11,13 @@ export function FaqSection() {
   return (
     <section id="faq" className="alt">
       <div className="wrap">
-        <div className="eyebrow">Antes de empezar</div>
-        <h2>Preguntas frecuentes</h2>
+        <div className="sec-head">
+          <div>
+            <div className="eyebrow">Antes de empezar</div>
+            <h2>Preguntas frecuentes</h2>
+          </div>
+          <LandingArt name="pongi-pongmigos-buzon.webp" />
+        </div>
         <div className="faq">
           {FAQ.map(({ q, a }, index) => {
             const isOpen = open === index;

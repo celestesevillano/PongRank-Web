@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { prefersReducedMotion } from '@/lib/motion';
 
 /** Número que sube o baja hasta `target` con una curva suave. Sin movimiento si el sistema lo pide. */
 export function useCountUp(target: number, durationMs = 600): number {

@@ -9,6 +9,7 @@ import {
   rivalsInRange,
   type RivalGroup,
 } from '@/lib/landing-sim';
+import { LandingArt } from '@/components/landing/landing-art';
 
 const TABS: { id: RivalGroup; label: string }[] = [
   { id: 'comunidad', label: 'Comunidad' },
@@ -40,12 +41,17 @@ export function RivalFinder({ rating, onRating }: Props) {
   return (
     <section id="rival">
       <div className="wrap">
-        <div className="eyebrow">Paso 1 · Tu nivel</div>
-        <h2>Mueve el control y mira quién juega a tu nivel.</h2>
-        <p className="lede">
-          Elige tu rating. Te mostramos solo a quienes están dentro de ±{RIVAL_RANGE} puntos, para que cada
-          partida sea pareja.
-        </p>
+        <div className="sec-head">
+          <div>
+            <div className="eyebrow">Paso 1 · Tu nivel</div>
+          <h2>Mueve el control y mira quién juega a tu nivel.</h2>
+          <p className="lede">
+            Elige tu rating. Te mostramos solo a quienes están dentro de ±{RIVAL_RANGE} puntos, para que cada
+            partida sea pareja.
+          </p>
+          </div>
+          <LandingArt name="pongi-pongmigos-busqueda.webp" />
+        </div>
 
         <div className="split">
           <div className="panel" style={{ textAlign: 'center' }}>

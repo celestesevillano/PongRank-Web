@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
+  bracketAfter,
   canDecide,
   champion,
   decide,
@@ -9,7 +10,6 @@ import {
   levelLabel,
   newBracket,
   ratingDelta,
-  recommendedPlan,
   rivalsInRange,
   type Player,
 } from '../src/lib/landing-sim.ts';
@@ -50,16 +50,6 @@ test('un grupo sin nadie en el rango devuelve vacío', () => {
   assert.deepEqual(rivalsInRange([player('A', 2200, 'amigos')], 1000, 'amigos'), []);
 });
 
-test('el plan recomendado es el más bajo que cubre lo marcado', () => {
-  const base = { stats: false, coach: false, club: false, spaces: 2 } as const;
-  assert.equal(recommendedPlan(base), 0);
-  assert.equal(recommendedPlan({ ...base, stats: true }), 1);
-  assert.equal(recommendedPlan({ ...base, spaces: 4 }), 1);
-  assert.equal(recommendedPlan({ ...base, spaces: 6 }), 2);
-  assert.equal(recommendedPlan({ ...base, coach: true }), 2);
-  assert.equal(recommendedPlan({ ...base, coach: true, club: true }), 3);
-});
-
 test('la llave de 8 jugadores tiene 4, 2 y 1 cruces', () => {
   const llave = newBracket(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']);
   assert.deepEqual(llave.map((r) => r.length), [8, 4, 2, 1]);
@@ -90,4 +80,14 @@ test('el coach distingue poca, buena y mucha flexión', () => {
   assert.equal(kneeFeedback(90).tone, 'low');
   assert.equal(kneeFeedback(115).tone, 'ok');
   assert.equal(kneeFeedback(160).tone, 'high');
+});
+
+test('el guion de la llave avanza cruce por cruce hasta un campeón', () => {
+  const jugadores = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+  const guion = [
+    [0, 0, 0], [0, 1, 1], [0, 2, 0], [0, 3, 1], [1, 0, 1], [1, 1, 0], [2, 0, 0],
+  ] as const;
+  assert.equal(champion(bracketAfter(jugadores, guion, 0)), null);
+  assert.deepEqual(bracketAfter(jugadores, guion, 4)[1], ['a', 'd', 'e', 'h']);
+  assert.equal(champion(bracketAfter(jugadores, guion, guion.length)), 'd');
 });

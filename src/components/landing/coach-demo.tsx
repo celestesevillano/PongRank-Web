@@ -2,6 +2,7 @@ import { Lock } from 'lucide-react';
 import { useState } from 'react';
 
 import { hipRotation, kneeFeedback, legGeometry, torsoLabel } from '@/lib/landing-sim';
+import { LandingArt } from '@/components/landing/landing-art';
 
 export function CoachDemo() {
   const [angle, setAngle] = useState(115);
@@ -11,12 +12,17 @@ export function CoachDemo() {
   return (
     <section id="coach" className="alt">
       <div className="wrap">
-        <div className="eyebrow">Coach virtual</div>
-        <h2>Mide tu postura con la cámara del celular.</h2>
-        <p className="lede">
-          El Coach analiza tu flexión de rodilla, la rotación de cadera y la posición del torso mientras
-          juegas. Mueve el control para ver cómo responde.
-        </p>
+        <div className="sec-head">
+          <div>
+            <div className="eyebrow">Coach virtual</div>
+          <h2>Mide tu postura con la cámara del celular.</h2>
+          <p className="lede">
+            El Coach analiza tu flexión de rodilla, la rotación de cadera y la posición del torso mientras
+            juegas. Mueve el control para ver cómo responde.
+          </p>
+          </div>
+          <LandingArt name="landing/landing-coach.webp" />
+        </div>
 
         <div className="coachgrid">
           <div className="vis">
