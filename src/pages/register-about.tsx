@@ -72,7 +72,7 @@ export default function RegisterAboutPage() {
               <CalendarDays aria-hidden className="size-4" /> Tienes {age} años
             </p>
           ) : (
-            submitted && dateError && <p className="text-[13px] font-medium text-loss">{dateError}</p>
+            submitted && dateError && <p className="text-[13px] text-brand">{dateError}</p>
           )}
         </fieldset>
 
@@ -81,7 +81,7 @@ export default function RegisterAboutPage() {
             Sexo <span className="text-brand">*</span> <span className="text-[13px] font-normal text-muted">· obligatorio</span>
           </legend>
           <ChipGroup label="Sexo" value={gender ?? ('' as Gender)} options={GENDER_OPTIONS} onChange={setGender} />
-          {submitted && gender === null && <p className="text-[13px] font-medium text-loss">Elige una opción.</p>}
+          {submitted && gender === null && <p className="text-[13px] text-brand">Elige una opción.</p>}
         </fieldset>
 
         <Button type="submit" disabled={!canSubmit}>
@@ -106,7 +106,7 @@ function DateSelect({ label, value, options, onChange }: DateSelectProps) {
         id={id}
         value={value ?? ''}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="min-h-11 rounded-xl border border-line bg-surface px-3 text-ink outline-none focus:border-accent"
+        className="min-h-11 rounded-xl border border-line bg-surface px-3 text-white outline-none focus:border-accent"
       >
         <option value="" disabled>
           {label}

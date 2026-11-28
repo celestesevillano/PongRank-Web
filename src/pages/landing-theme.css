@@ -1,0 +1,475 @@
+/* ───────────────────────────────────────────────────────────────
+   Landing · tema claro propio
+
+   Este archivo solo afecta a la portada (`.landing`). El resto de la
+   app conserva su tema oscuro de index.css. Aquí viven:
+   · los tokens de la landing (azul de mesa, celeste, radios, fuentes),
+     que sobrescriben los de la app solo dentro de `.landing`;
+   · las utilidades de movimiento y de mesa que usa la portada.
+   ─────────────────────────────────────────────────────────────── */
+
+.landing {
+  --color-brand: #2457a7;
+  --color-brand-dark: #1c4482;
+  --color-primary: #2457a7;
+  --color-accent: #2457a7;
+  --color-line: #dfe3ea;
+  --color-muted: #5b6472;
+  --color-faint: #656e7c;
+  --color-success: #0d7a55;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* El lienzo claro cubre también el fondo del documento (rebote y overscroll) */
+html:has(.landing),
+body:has(.landing),
+#root:has(.landing) {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.landing h1,
+.landing h2,
+.landing h3,
+.landing .display {
+  font-family: var(--font-display);
+  letter-spacing: -0.021em;
+  text-wrap: balance;
+}
+
+/* Las cifras deportivas siempre alineadas en columna */
+.landing .tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.landing :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.landing ::selection {
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
+}
+
+.landing * {
+  scrollbar-color: var(--color-line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   La mesa: trama de fondo para cabeceras y portadas.
+   Estatica y muy tenue: marca el terreno, no compite con el texto.
+   ─────────────────────────────────────────────────────────────── */
+
+.table-lines {
+  background-image:
+    linear-gradient(to right, rgb(36 87 167 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(36 87 167 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.table-net {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgb(32 37 43 / 0.16) 0 1px,
+    transparent 1px 5px
+  );
+}
+
+/* Franja azul de mesa, para portadas de seccion */
+.table-felt {
+  background:
+    radial-gradient(118% 88% at 16% 0%, rgb(255 255 255 / 0.14) 0%, transparent 56%),
+    linear-gradient(162deg, #2a62b8 0%, #24579f 56%, #1b4176 100%);
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Movimiento
+
+   Cuatro reglas: entra una vez y se queda, responde al cursor donde
+   hay cursor, nada late sin parar y nada destella. Solo se animan
+   transform y opacity. Todo se apaga cuando el sistema pide menos
+   movimiento.
+   ─────────────────────────────────────────────────────────────── */
+
+/* Entrada al asomar en pantalla.
+
+   El estado oculto solo existe cuando el script ha confirmado que va a
+   poder revelarlo: marca .js-reveal en <html> antes del primer pintado.
+   Si el script no corre, o el observador no llega a dispararse, no hay
+   nada que ocultar y la pagina se ve entera. Un bloque que se queda
+   invisible es mucho peor que un bloque que no se anima. */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.js-reveal .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 460ms cubic-bezier(0.2, 0.8, 0.25, 1) var(--d, 0ms),
+    transform 460ms cubic-bezier(0.2, 0.8, 0.25, 1) var(--d, 0ms);
+}
+
+/* Se levanta bajo el cursor. Solo en lo que de verdad se puede pulsar:
+   una tarjeta que se eleva sin llevar a ninguna parte engana. */
+.lift {
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.25, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--color-line-strong);
+  }
+}
+
+/* Fotografia que se acerca apenas, y solo donde hay cursor: en una
+   pantalla tactil el :hover se queda pegado tras el toque. */
+@media (hover: hover) {
+  .zoom img {
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+
+  .zoom:hover img {
+    transform: scale(1.02);
+  }
+}
+
+/* Subrayado rojo que se dibuja una vez bajo una palabra del titular */
+.draw-line {
+  position: relative;
+}
+
+.draw-line::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.1em 0;
+  height: 0.085em;
+  border-radius: 999px;
+  background: var(--color-rubber);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: draw-line 520ms cubic-bezier(0.2, 0.8, 0.25, 1) 380ms forwards;
+}
+
+@keyframes draw-line {
+  to { transform: scaleX(1); }
+}
+
+/* La flecha de un boton se adelanta 2 px. Nada mas: el boton no se
+   mueve de sitio ni cambia de tamano al pasar por encima. */
+@media (hover: hover) {
+  .btn-arrow svg:last-child {
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+
+  .btn-arrow:hover svg:last-child {
+    transform: translateX(2px);
+  }
+}
+
+/* Enlace de seccion: el subrayado entra desde la izquierda */
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -7px 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-rubber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.link-sweep:hover::after,
+.link-sweep[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Panel que se despliega: menu movil y hojas */
+.sheet-in {
+  animation: sheet-in 200ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ── Devueltas ──────────────────────────────────────────────────
+   Estas tres se habian quitado y vuelven tal como estaban. */
+
+/* Reflejo que cruza una vez el boton primario */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after,
+.btn-shine:focus-visible::after {
+  animation: shine 760ms ease-out;
+}
+
+@keyframes shine {
+  to { transform: translateX(420%) skewX(-18deg); }
+}
+
+/* La trama de la mesa se desplaza: un minuto por casilla */
+.table-drift {
+  animation: table-drift 60s linear infinite;
+}
+
+@keyframes table-drift {
+  to { background-position: 56px 56px; }
+}
+
+/* La cifra entra desde abajo al montarse */
+.count-in {
+  animation: count-in 540ms cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+
+@keyframes count-in {
+  from { opacity: 0; transform: translateY(7px); }
+}
+
+/* ── Nuevas ─────────────────────────────────────────────────────
+
+   Todas siguen la misma regla de siempre: lo que se oculta para
+   animarse solo se oculta cuando el script ha confirmado que podra
+   mostrarlo (.js-reveal), nunca antes. */
+
+/* Trazo de SVG que se dibuja. El camino declara pathLength="100",
+   asi que el recorrido es el mismo sea cual sea su longitud real. */
+.js-reveal .draw-stroke {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.js-reveal .draw-stroke.is-in {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms cubic-bezier(0.25, 0.7, 0.3, 1) var(--d, 0ms);
+}
+
+/* Riel que une una serie de pasos: crece de izquierda a derecha, y en
+   vertical cuando la serie se apila en movil. */
+.js-reveal .rail {
+  transform: scaleX(0);
+}
+
+.js-reveal .rail.is-in {
+  transform: scaleX(1);
+  transition: transform 900ms cubic-bezier(0.25, 0.7, 0.3, 1) 120ms;
+}
+
+.js-reveal .rail-y {
+  transform: scaleY(0);
+}
+
+.js-reveal .rail-y.is-in {
+  transform: scaleY(1);
+  transition: transform 900ms cubic-bezier(0.25, 0.7, 0.3, 1) 120ms;
+}
+
+/* La pelota aterriza al final de su trayectoria, con un anillo que se
+   abre una sola vez. Nada se repite.
+
+   transform-box: en SVG el origen de las transformaciones es la esquina
+   del lienzo, no el centro de la figura: sin esto la pelota se escala
+   hacia fuera del dibujo. */
+.land,
+.land-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.js-reveal .land {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.js-reveal .land.is-in {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 260ms ease-out var(--d, 900ms),
+    transform 420ms cubic-bezier(0.2, 1.5, 0.4, 1) var(--d, 900ms);
+}
+
+.js-reveal .land-ring.is-in {
+  animation: land-ring 760ms ease-out var(--d, 900ms) 1 backwards;
+}
+
+@keyframes land-ring {
+  from { opacity: 0.55; transform: scale(0.3); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+
+/* Icono que entra girando un poco y responde al cursor sobre su fila */
+.js-reveal .icon-in {
+  opacity: 0;
+  transform: scale(0.72) rotate(-12deg);
+}
+
+.js-reveal .icon-in.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 360ms ease-out var(--d, 0ms),
+    transform 460ms cubic-bezier(0.2, 1.3, 0.4, 1) var(--d, 0ms);
+}
+
+@media (hover: hover) {
+  .icon-hover {
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.25, 1), color 180ms ease;
+  }
+
+  .group:hover .icon-hover {
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+
+/* La cabecera se compacta al empezar a bajar. Va ligada al scroll, sin
+   JavaScript y sin re-render por fotograma. */
+@supports (animation-timeline: scroll(root)) {
+  .head-shrink,
+  .head-pad {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+    animation-range: 0 140px;
+  }
+
+  .head-shrink {
+    animation-name: head-shrink;
+  }
+
+  .head-pad {
+    animation-name: head-pad;
+  }
+
+  @keyframes head-shrink {
+    to {
+      background-color: rgb(255 255 255 / 0.94);
+      box-shadow: 0 1px 2px rgb(32 37 43 / 0.05), 0 6px 18px rgb(32 37 43 / 0.07);
+    }
+  }
+
+  @keyframes head-pad {
+    to { padding-block: 0.4rem; }
+  }
+}
+
+/* Dialogos y hojas */
+.pop-in {
+  animation: pop-in 220ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+}
+
+/* El desplazamiento suave de las anclas solo donde se acepta movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* La cabecera fija no debe tapar el titulo al saltar a un ancla */
+html:has(.landing) {
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-arrow svg:last-child,
+  .btn-arrow:hover svg:last-child,
+  .sheet-in,
+  .draw-line::after,
+  .link-sweep::after,
+  .btn-shine::after,
+  .btn-shine:hover::after,
+  .table-drift,
+  .count-in,
+  .head-shrink,
+  .head-pad,
+  .pop-in,
+  .icon-hover,
+  .group:hover .icon-hover {
+    animation: none;
+    transition: none;
+  }
+
+  /* Lo que se dibuja o aterriza se muestra ya terminado */
+  .js-reveal .draw-stroke,
+  .js-reveal .draw-stroke.is-in {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .js-reveal .rail,
+  .js-reveal .rail.is-in,
+  .js-reveal .rail-y,
+  .js-reveal .rail-y.is-in,
+  .js-reveal .icon-in,
+  .js-reveal .icon-in.is-in,
+  .js-reveal .land,
+  .js-reveal .land.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+
+  .js-reveal .land-ring,
+  .js-reveal .land-ring.is-in {
+    display: none;
+  }
+
+  .draw-line::after {
+    transform: scaleX(1);
+  }
+
+  .js-reveal .reveal,
+  .js-reveal .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .lift,
+  .lift:hover,
+  .zoom img,
+  .zoom:hover img {
+    transition: none;
+    transform: none;
+  }
+}

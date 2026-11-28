@@ -1,12 +1,14 @@
 import { Bot, ChartNoAxesColumnIncreasing, ChevronRight, Plus, RotateCw, Search, Trophy, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
+import { CardLighting } from '@/components/common/card-lighting';
 import { ShortcutBanner } from '@/components/home/shortcut-banner';
 import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 import { usePlan } from '@/context/plan';
 import { useSession } from '@/context/session';
 import { useFetch } from '@/hooks/use-fetch';
+import { BrandImages } from '@/lib/brand';
 import { HomeArt } from '@/lib/plans';
 import { paths } from '@/routes/paths';
 import { authService } from '@/services/auth.service';
@@ -16,6 +18,7 @@ import type { MatchResponse } from '@/types/api';
 import { isRetryable } from '@/utils/api-error';
 import { matchPerspective } from '@/utils/match-status';
 
+const CYAN = '#22D3EE';
 const RANKING_LOOKUP_SIZE = 100;
 const RECENT_MATCHES = 3;
 
@@ -76,28 +79,18 @@ export default function DashboardPage() {
 
       <div className={`grid items-stretch gap-6 ${hasActivity ? 'lg:grid-cols-[1.7fr_1fr]' : ''}`}>
         <div className="flex flex-col gap-6">
-          <section
-            aria-label="Tu rating"
-            className="table-felt relative overflow-hidden rounded-lg p-6 text-white shadow-card sm:p-8"
-          >
-            <span aria-hidden className="table-lines absolute inset-0 opacity-40" />
-            <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div className="min-w-0">
-                <p className="text-[12px] font-bold tracking-[0.09em] text-white/70 uppercase">
-                  Rating actual
-                </p>
-                <p className="tnum mt-1 text-[56px] leading-none font-extrabold sm:text-[68px]">
-                  {Math.round(currentRating)}
-                </p>
+          <section aria-label="Tu rating" className="relative overflow-hidden rounded-2xl border border-[#248997] bg-[#071C23] p-6 sm:p-8">
+            <CardLighting color={CYAN} court />
+            <img src={BrandImages.introBall} alt="" className="pointer-events-none absolute right-6 -bottom-2 size-20 opacity-70" />
+            <div className="relative flex flex-wrap items-start gap-4">
+              <div className="flex-1">
+                <p className="text-sm font-bold text-[#C2C4CA]">RATING ACTUAL</p>
+                <p className="text-6xl font-black tabular-nums sm:text-7xl">{Math.round(currentRating)}</p>
               </div>
               {standing.data?.position != null && (
-                <div className="min-w-0 shrink-0 border-t border-white/20 pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
-                  <p className="tnum text-[22px] leading-none font-extrabold">
-                    Puesto&nbsp;#{standing.data.position}
-                  </p>
-                  <p className="mt-1.5 line-clamp-2 text-[14px] text-white/70">
-                    {standing.data.name}
-                  </p>
+                <div className="max-w-[48%] p-2 sm:mr-24">
+                  <p className="text-lg font-extrabold text-[#C2C4CA] tabular-nums">Puesto #{standing.data.position}</p>
+                  <p className="line-clamp-2 text-sm text-[#B8BDC3]">{standing.data.name}</p>
                 </div>
               )}
             </div>
@@ -127,7 +120,7 @@ export default function DashboardPage() {
               </Link>
             </div>
             {recent.error ? (
-              <div className="flex flex-col items-start gap-2 rounded-[14px] border border-line bg-card p-3">
+              <div className="flex flex-col items-start gap-2 rounded-[14px] border border-line bg-black p-3">
                 <p className="text-[15px] text-muted">{recent.error.message}</p>
                 {isRetryable(recent.error) && (
                   <Button variant="secondary" icon={RotateCw} onClick={recent.refetch}>
@@ -156,20 +149,20 @@ function ActivityTile({ match, playerId }: { match: MatchResponse; playerId: num
   return (
     <Link
       to={paths.matchDetail(match.id)}
-      className={`flex min-h-12 items-center gap-2 rounded-[14px] border px-4 py-2 transition hover:brightness-125 ${won ? 'border-line bg-sunken' : 'border-loss-line bg-loss-soft'}`}
+      className={`flex min-h-12 items-center gap-2 rounded-[14px] border px-4 py-2 transition hover:brightness-125 ${won ? 'border-[#344047] bg-[#101519]' : 'border-[#71333C] bg-[#241419]'}`}
     >
-      <span className={`rounded-lg p-2 ${won ? 'bg-accent-line' : 'bg-loss-line'}`}>
-        <Icon aria-hidden className={`size-4.5 ${won ? 'text-accent' : 'text-loss'}`} />
+      <span className={`rounded-lg p-2 ${won ? 'bg-[#10333C]' : 'bg-[#472129]'}`}>
+        <Icon aria-hidden className={`size-4.5 ${won ? 'text-accent' : 'text-[#FF8990]'}`} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className={`block text-[15px] font-extrabold ${won ? 'text-accent' : 'text-loss'}`}>{won ? 'Victoria' : 'Derrota'}</span>
-        <span className="block truncate text-[13px] text-muted">
+        <span className={`block text-[15px] font-extrabold ${won ? 'text-accent' : 'text-[#FF8990]'}`}>{won ? 'Victoria' : 'Derrota'}</span>
+        <span className="block truncate text-[13px] text-[#B8BDC3]">
           {rival?.name ?? 'Rival'}
           {match.scoreSummary ? ` · ${match.scoreSummary}` : ''}
         </span>
       </span>
       {points !== null && (
-        <span className={`shrink-0 font-extrabold tabular-nums ${points < 0 ? 'text-loss' : 'text-accent'}`}>
+        <span className={`shrink-0 font-extrabold tabular-nums ${points < 0 ? 'text-[#FF8990]' : 'text-accent'}`}>
           {points > 0 ? '+' : ''}
           {points} pts
         </span>

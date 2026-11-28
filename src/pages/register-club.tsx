@@ -31,14 +31,14 @@ export default function RegisterClubPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-4">
-      <Link to="/social" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink"><ChevronLeft className="size-4" /> Volver</Link>
+      <Link to="/social" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-white"><ChevronLeft className="size-4" /> Volver</Link>
       <h1 className="text-2xl font-extrabold">Registrar club</h1>
       <img src="/illustrations/pongrank-clubes-social-equipo.webp" alt="" className="h-28 w-full rounded-2xl object-cover" />
       <form onSubmit={onSubmit} className="flex flex-col gap-3">
-        <label className="flex flex-col gap-1 text-sm font-semibold">Nombre<input value={name} onChange={(e) => setName(e.target.value)} className="min-h-11 rounded-xl border border-line bg-card px-3 outline-none focus:border-accent" /></label>
-        <label className="flex flex-col gap-1 text-sm font-semibold">Dirección<input value={address} onChange={(e) => setAddress(e.target.value)} className="min-h-11 rounded-xl border border-line bg-card px-3 outline-none focus:border-accent" /></label>
-        <label className="flex flex-col gap-1 text-sm font-semibold">Descripción<textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="rounded-xl border border-line bg-card px-3 py-2 outline-none focus:border-accent" /></label>
-        {error && <p className="text-sm font-medium text-loss">{error}</p>}
+        <label className="flex flex-col gap-1 text-sm font-semibold">Nombre<input value={name} onChange={(e) => setName(e.target.value)} className="min-h-11 rounded-xl border border-line bg-black px-3 outline-none focus:border-accent" /></label>
+        <label className="flex flex-col gap-1 text-sm font-semibold">Dirección<input value={address} onChange={(e) => setAddress(e.target.value)} className="min-h-11 rounded-xl border border-line bg-black px-3 outline-none focus:border-accent" /></label>
+        <label className="flex flex-col gap-1 text-sm font-semibold">Descripción<textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="rounded-xl border border-line bg-black px-3 py-2 outline-none focus:border-accent" /></label>
+        {error && <p className="text-sm text-brand">{error}</p>}
         <Button type="submit" loading={loading} disabled={name.trim().length < 3 || address.trim().length < 3}>Enviar registro</Button>
       </form>
       <p className="text-xs text-muted">El club nace en revisión. Un administrador lo aprueba y después aparece en la búsqueda.</p>

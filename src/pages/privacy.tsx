@@ -28,7 +28,7 @@ export default function PrivacyPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <Link to="/profile/settings" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink"><ChevronLeft className="size-4" /> Volver</Link>
+      <Link to="/profile/settings" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-white"><ChevronLeft className="size-4" /> Volver</Link>
       <h1 className="text-3xl font-extrabold">Privacidad</h1>
       <ScreenState {...visibility} onRetry={visibility.refetch}>
         {(data) => (
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
               <Button icon={Users} variant={data.visibility === 'EVERYONE' ? 'primary' : 'secondary'} loading={saving === 'EVERYONE'} disabled={saving !== null} onClick={() => choose('EVERYONE')}>Todos</Button>
               <Button icon={LockKeyhole} variant={data.visibility === 'ONLY_ME' ? 'primary' : 'secondary'} loading={saving === 'ONLY_ME'} disabled={saving !== null} onClick={() => choose('ONLY_ME')}>Solo yo</Button>
             </div>
-            {error && <p role="alert" className="text-sm font-medium text-loss">{error}</p>}
+            {error && <p role="alert" className="text-sm text-brand">{error}</p>}
           </Card>
         )}
       </ScreenState>

@@ -11,7 +11,7 @@ import { useFetch } from '@/hooks/use-fetch';
 import { communitiesService } from '@/services/communities.service';
 import { COMMUNITY_TYPE_LABELS } from '@/utils/community-types';
 
-const MEDALS = ['#8F661A', '#66717F', '#96602F'];
+const MEDALS = ['#FFD278', '#D4D8E0', '#EAA578'];
 
 export default function CommunityDetailPage() {
   const { id } = useParams();
@@ -34,10 +34,10 @@ export default function CommunityDetailPage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
       <div className="flex items-center justify-between">
-        <Link to="/social" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink"><ChevronLeft className="size-4" /> Volver</Link>
+        <Link to="/social" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-white"><ChevronLeft className="size-4" /> Volver</Link>
         <div className="flex gap-1">
-          {isAdmin && <button type="button" aria-label="Editar" onClick={() => { setName(detail.data?.name ?? ''); setDescription(detail.data?.description ?? ''); setPanel('edit'); }} className="rounded-full p-2 hover:bg-sunken"><Pencil className="size-5" /></button>}
-          {isAdmin && <button type="button" aria-label="Transferir" onClick={() => setPanel('transfer')} className="rounded-full p-2 hover:bg-sunken"><Share2 className="size-5" /></button>}
+          {isAdmin && <button type="button" aria-label="Editar" onClick={() => { setName(detail.data?.name ?? ''); setDescription(detail.data?.description ?? ''); setPanel('edit'); }} className="rounded-full p-2 hover:bg-white/10"><Pencil className="size-5" /></button>}
+          {isAdmin && <button type="button" aria-label="Transferir" onClick={() => setPanel('transfer')} className="rounded-full p-2 hover:bg-white/10"><Share2 className="size-5" /></button>}
         </div>
       </div>
 
@@ -48,13 +48,13 @@ export default function CommunityDetailPage() {
             <Card className="overflow-hidden p-0">
               <div className="relative">
                 <img src="/illustrations/pongrank-comunidad-portada.webp" alt="" className="h-36 w-full object-cover" />
-                <span className="absolute bottom-3 left-3 flex size-10 items-center justify-center rounded-lg bg-accent-line text-sm font-black">{data.name.slice(0, 2).toUpperCase()}</span>
+                <span className="absolute bottom-3 left-3 flex size-10 items-center justify-center rounded-lg bg-[#12323A] text-sm font-black">{data.name.slice(0, 2).toUpperCase()}</span>
               </div>
               <div className="flex flex-col gap-1 p-4">
                 <h1 className="text-2xl font-extrabold">{data.name}</h1>
                 <p className="text-sm text-muted">{data.memberCount} {data.memberCount === 1 ? 'miembro' : 'miembros'} · {COMMUNITY_TYPE_LABELS[data.communityType] ?? data.communityType}</p>
-                {isAdmin ? <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-accent-line px-2 py-0.5 text-xs font-bold text-accent"><Shield className="size-3.5" /> Administrador</span>
-                  : isMember && <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-win-line px-2 py-0.5 text-xs font-bold text-win"><Users className="size-3.5" /> Eres miembro</span>}
+                {isAdmin ? <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-[#24616A] px-2 py-0.5 text-xs font-bold text-accent"><Shield className="size-3.5" /> Administrador</span>
+                  : isMember && <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-[#1F6B3A] px-2 py-0.5 text-xs font-bold text-[#4ADE80]"><Users className="size-3.5" /> Eres miembro</span>}
               </div>
             </Card>
 
@@ -63,7 +63,7 @@ export default function CommunityDetailPage() {
               <p className="mt-1 text-muted">{data.description || 'Sin descripción.'}</p>
             </section>
 
-            <Card className="border-gold-line">
+            <Card className="border-[#8E703B]">
               <h2 className="mb-3 flex items-center gap-2 font-extrabold"><Trophy className="size-5 text-gold" /> Top 3 de la comunidad</h2>
               {top.length === 0 ? <p className="text-sm text-muted">Aún no hay ranking.</p> : top.map((entry, index) => (
                 <div key={entry.playerId} className="flex items-center gap-3 py-2">
@@ -83,7 +83,7 @@ export default function CommunityDetailPage() {
             <div className="flex flex-col gap-4 lg:sticky lg:top-24">
 
             {panel === 'members' && <section className="flex flex-col gap-2">{(members.data?.content ?? []).map((m) => <Card key={m.playerId} className="flex justify-between"><span className="font-bold">{m.playerName}</span><span className="text-xs text-muted">{m.role === 'COMMUNITY_ADMIN' ? 'Admin' : 'Miembro'}</span></Card>)}</section>}
-            {panel === 'edit' && <section className="flex flex-col gap-2"><input value={name} onChange={(e) => setName(e.target.value)} className="min-h-11 rounded-xl border border-line bg-card px-3" /><textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className="rounded-xl border border-line bg-card px-3 py-2" /><div className="flex gap-2"><Button onClick={async () => { await communitiesService.update(communityId, { name, description }); setPanel('none'); detail.refetch(); }}>Guardar</Button><Button variant="secondary" onClick={() => setPanel('none')}>Cancelar</Button></div></section>}
+            {panel === 'edit' && <section className="flex flex-col gap-2"><input value={name} onChange={(e) => setName(e.target.value)} className="min-h-11 rounded-xl border border-line bg-black px-3" /><textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className="rounded-xl border border-line bg-black px-3 py-2" /><div className="flex gap-2"><Button onClick={async () => { await communitiesService.update(communityId, { name, description }); setPanel('none'); detail.refetch(); }}>Guardar</Button><Button variant="secondary" onClick={() => setPanel('none')}>Cancelar</Button></div></section>}
             {panel === 'transfer' && <section className="flex flex-col gap-2"><h2 className="font-bold">Transferir administración</h2>{(members.data?.content ?? []).filter((m) => m.playerId !== player?.id).map((m) => <Button key={m.playerId} variant="secondary" onClick={async () => { await communitiesService.transfer(communityId, m.playerId); setPanel('none'); members.refetch(); }}>{m.playerName}</Button>)}</section>}
             </div>
           </div>

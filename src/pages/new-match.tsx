@@ -258,7 +258,7 @@ function SearchInput({ value, onChange }: { value: string; onChange: (value: str
       <label htmlFor={id} className="sr-only">
         Buscar jugador
       </label>
-      <input id={id} type="search" value={value} placeholder="Buscar jugador" onChange={(event) => onChange(event.target.value)} className="min-w-0 flex-1 bg-transparent py-3 text-ink outline-none placeholder:text-muted" />
+      <input id={id} type="search" value={value} placeholder="Buscar jugador" onChange={(event) => onChange(event.target.value)} className="min-w-0 flex-1 bg-transparent py-3 text-white outline-none placeholder:text-muted" />
     </div>
   );
 }
@@ -308,7 +308,7 @@ function Schedule({ value, now, onChange }: { value: Date | null; now: Date; onC
             min={minimum}
             value={value ? toLocalInput(value) : ''}
             onChange={(event) => onChange(event.target.value ? new Date(event.target.value) : null)}
-            className="min-h-11 rounded-xl border border-line bg-surface px-3 text-ink [color-scheme:dark] outline-none focus:border-accent"
+            className="min-h-11 rounded-xl border border-line bg-surface px-3 text-white [color-scheme:dark] outline-none focus:border-accent"
           />
         </div>
       ) : (

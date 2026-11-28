@@ -20,7 +20,7 @@ export function PaginationBar({ page, size, onPageChange, onSizeChange }: Pagina
         <select
           value={size}
           onChange={(event) => onSizeChange(Number(event.target.value))}
-          className="rounded-lg border border-line bg-card px-2 py-1 text-ink"
+          className="rounded-lg border border-line bg-black px-2 py-1 text-white"
         >
           {PAGE_SIZES.map((option) => (
             <option key={option} value={option}>

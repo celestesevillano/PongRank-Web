@@ -288,7 +288,7 @@ function MatchContent({ match, onChanged }: { match: MatchDetail; onChanged: () 
             disabled={busy}
             placeholder="Describe qué pasó"
             onChange={(event) => setReason(event.target.value)}
-            className="resize-none rounded-xl border border-line bg-surface px-3 py-2.5 text-ink outline-none placeholder:text-muted focus:border-accent"
+            className="resize-none rounded-xl border border-line bg-surface px-3 py-2.5 text-white outline-none placeholder:text-muted focus:border-accent"
           />
           <p className="self-end text-[13px] text-muted tabular-nums">
             {reason.length}/{MAX_REASON}
@@ -421,6 +421,7 @@ function Panel({ children, highlighted = false }: { children: ReactNode; highlig
   if (highlighted) {
     return (
       <div className="relative isolate flex flex-col gap-3 p-4">
+        <span aria-hidden className="pointer-events-none absolute top-0 left-1/2 -z-10 size-80 -translate-x-1/2 rounded-full blur-3xl" style={{ background: 'radial-gradient(closest-side, rgba(232,38,47,0.28), transparent)' }} />
         {children}
       </div>
     );

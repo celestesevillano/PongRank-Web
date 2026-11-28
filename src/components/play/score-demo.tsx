@@ -1,7 +1,7 @@
 import { Plus, RotateCcw, Undo2 } from 'lucide-react';
 import { useReducer } from 'react';
 
-import { Button } from '@/components/ui/button';
+import { LandingButton } from '@/components/landing/landing-button';
 import { demoReducer, initialDemo, isDeuce, serverFor, type Side } from '@/lib/demo-score';
 
 const NAMES: Record<Side, string> = { A: 'Jugador A', B: 'Jugador B' };
@@ -64,7 +64,7 @@ export function ScoreDemo() {
               <p className="text-[12px] text-faint">
                 Sets: <span className="tnum font-semibold text-muted">{side === 'A' ? now.sets.a : now.sets.b}</span>
               </p>
-              <Button
+              <LandingButton
                 onClick={() => dispatch({ type: 'point', side })}
                 disabled={now.winner !== null}
                 icon={Plus}
@@ -72,7 +72,7 @@ export function ScoreDemo() {
                 className="mt-3 w-full"
               >
                 Punto
-              </Button>
+              </LandingButton>
             </div>
           );
         })}
@@ -84,9 +84,9 @@ export function ScoreDemo() {
             <p className="text-[14px] font-semibold text-win">
               Set terminado · gana {NAMES[now.winner]} {Math.max(now.a, now.b)}–{Math.min(now.a, now.b)}
             </p>
-            <Button onClick={() => dispatch({ type: 'newSet' })} className="min-h-10">
+            <LandingButton onClick={() => dispatch({ type: 'newSet' })} className="min-h-10">
               Iniciar otro set
-            </Button>
+            </LandingButton>
           </div>
         ) : (
           <p className="px-1 py-2 text-[13px] leading-snug text-muted">
@@ -97,22 +97,22 @@ export function ScoreDemo() {
       </div>
 
       <div className="mt-2 flex flex-wrap gap-2">
-        <Button
+        <LandingButton
           variant="secondary"
           onClick={() => dispatch({ type: 'undo' })}
           disabled={past.length === 0}
           icon={Undo2}
         >
           Deshacer
-        </Button>
-        <Button
+        </LandingButton>
+        <LandingButton
           variant="secondary"
           onClick={() => dispatch({ type: 'reset' })}
           disabled={past.length === 0 && now.sets.a + now.sets.b === 0}
           icon={RotateCcw}
         >
           Reiniciar
-        </Button>
+        </LandingButton>
       </div>
 
       {/* Texto para lectores de pantalla: solo cambia cuando cambia el marcador */}
