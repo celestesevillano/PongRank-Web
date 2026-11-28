@@ -170,7 +170,7 @@ function CreateCommunityForm({ onCancel, onCreated }: CreateCommunityFormProps) 
       )}
       <AuthInput label="Descripción (opcional)" maxLength={500} value={description} onChange={(event) => setDescription(event.target.value)} />
       {error && (
-        <p role="alert" className="text-center text-[15px] font-medium text-loss">
+        <p role="alert" className="text-center text-[15px] text-brand">
           {error}
         </p>
       )}

@@ -1,7 +1,7 @@
 import { Pause, Play, RotateCcw, X } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
-import { Button } from '@/components/ui/button';
+import { LandingButton } from '@/components/landing/landing-button';
 import {
   BALL_R,
   CPU_Y,
@@ -324,13 +324,13 @@ export function RallyGame({ onClose }: Props) {
                   <li>Devuelve la pelota las veces que puedas.</li>
                   <li>P o Espacio pausan.</li>
                 </ul>
-                <Button onClick={start} icon={Play} className="mt-4">Empezar</Button>
+                <LandingButton onClick={start} icon={Play} className="mt-4">Empezar</LandingButton>
               </div>
             )}
             {phase === 'paused' && (
               <div>
                 <p className="text-[17px] font-bold">En pausa</p>
-                <Button onClick={start} icon={Play} className="mt-3">Continuar</Button>
+                <LandingButton onClick={start} icon={Play} className="mt-3">Continuar</LandingButton>
               </div>
             )}
             {phase === 'over' && (
@@ -340,7 +340,7 @@ export function RallyGame({ onClose }: Props) {
                 <p className="mt-1 text-[13px] text-white/90">
                   {returns === 1 ? 'devolución consecutiva' : 'devoluciones consecutivas'}
                 </p>
-                <Button onClick={restart} icon={RotateCcw} className="mt-4">Repetir</Button>
+                <LandingButton onClick={restart} icon={RotateCcw} className="mt-4">Repetir</LandingButton>
               </div>
             )}
           </div>
@@ -358,14 +358,14 @@ export function RallyGame({ onClose }: Props) {
 
       <div className="mt-3 flex flex-wrap gap-2">
         {jugando ? (
-          <Button variant="secondary" onClick={pause} icon={Pause}>Pausar</Button>
+          <LandingButton variant="secondary" onClick={pause} icon={Pause}>Pausar</LandingButton>
         ) : (
-          <Button variant="secondary" onClick={start} icon={Play}>
+          <LandingButton variant="secondary" onClick={start} icon={Play}>
             {phase === 'over' ? 'Jugar otra vez' : phase === 'paused' ? 'Continuar' : 'Iniciar'}
-          </Button>
+          </LandingButton>
         )}
-        <Button variant="secondary" onClick={restart} icon={RotateCcw}>Reiniciar</Button>
-        <Button variant="ghost" onClick={onClose} icon={X}>Salir</Button>
+        <LandingButton variant="secondary" onClick={restart} icon={RotateCcw}>Reiniciar</LandingButton>
+        <LandingButton variant="ghost" onClick={onClose} icon={X}>Salir</LandingButton>
       </div>
 
       {/* Solo cambios de estado, nunca fotogramas. */}

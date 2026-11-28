@@ -24,13 +24,13 @@ import { BallLayer } from '@/components/play/ball-layer';
 import { RallyGame } from '@/components/play/rally-game';
 import { ScoreDemo } from '@/components/play/score-demo';
 import { StepsRally } from '@/components/play/steps-rally';
-import { buttonClasses } from '@/components/ui/button-styles';
-import { ButtonLink } from '@/components/ui/button-link';
+import { landingButtonClasses, LandingButtonLink } from '@/components/landing/landing-button';
 import { centerOf, flyBall } from '@/lib/ball-flight';
 import { PAID_PLANS, PLAN_LABEL, planBenefits } from '@/lib/plans';
 import { useActiveSection, useReveal } from '@/lib/reveal';
 import { paths } from '@/routes/paths';
 import type { MembershipPlan } from '@/types/api';
+import './landing-theme.css';
 import './welcome.css';
 
 const STEPS: { n: string; title: string; text: string; Icon: LucideIcon }[] = [
@@ -95,7 +95,7 @@ export default function WelcomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="landing min-h-screen bg-canvas text-ink">
       <span aria-hidden className="scroll-rail" />
       <BallLayer />
 
@@ -134,9 +134,9 @@ export default function WelcomePage() {
             >
               Entrar
             </Link>
-            <ButtonLink to={paths.register} className="px-3.5 text-[14px] whitespace-nowrap sm:px-5 sm:text-[15px]">
+            <LandingButtonLink to={paths.register} className="px-3.5 text-[14px] whitespace-nowrap sm:px-5 sm:text-[15px]">
               Crear cuenta
-            </ButtonLink>
+            </LandingButtonLink>
             <SectionMenu links={SECTION_LINKS} active={section}>
               <Link
                 to={paths.login}
@@ -172,16 +172,16 @@ export default function WelcomePage() {
               </p>
 
               <div className="mt-7 flex w-full flex-wrap items-center gap-2.5">
-                <ButtonLink
+                <LandingButtonLink
                   to={paths.register}
                   className="min-h-12 px-7 text-[16px] shadow-[0_1px_2px_rgb(28_68_130/0.24),0_6px_16px_rgb(28_68_130/0.18)]"
                 >
                   Empezar gratis
                   <ArrowRight aria-hidden className="size-4" />
-                </ButtonLink>
-                <ButtonLink to={paths.login} variant="secondary" className="min-h-12">
+                </LandingButtonLink>
+                <LandingButtonLink to={paths.login} variant="secondary" className="min-h-12">
                   Ya tengo cuenta
-                </ButtonLink>
+                </LandingButtonLink>
               </div>
 
               <div className="mt-2.5 flex w-full flex-wrap items-center gap-x-1 gap-y-1">
@@ -190,7 +190,7 @@ export default function WelcomePage() {
                   type="button"
                   onClick={abrirJuego}
                   aria-haspopup="dialog"
-                  className={buttonClasses('text', 'px-3')}
+                  className={landingButtonClasses('text', 'px-3')}
                 >
                   <Gamepad2 aria-hidden className="wiggle size-4" />
                   Juega un punto
@@ -682,14 +682,14 @@ export default function WelcomePage() {
             <p className="max-w-xl text-[16px] text-white/80">
               Crea tu cuenta, únete a tu comunidad y reta a alguien de tu nivel esta semana.
             </p>
-            <ButtonLink
+            <LandingButtonLink
               to={paths.register}
               variant="secondary"
               className="min-h-12 border-transparent bg-white px-7 text-[16px] text-brand-strong hover:bg-white/90"
             >
               Crear mi cuenta
               <ArrowRight aria-hidden className="size-4" />
-            </ButtonLink>
+            </LandingButtonLink>
 
             {/* La mesa, dibujada bajo la llamada: la linea de fondo y la
                 red se trazan al entrar. Decorativo y de una sola pasada. */}

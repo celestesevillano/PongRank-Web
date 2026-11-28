@@ -43,7 +43,7 @@ export default function PublicPlayerPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <Link to="/social" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink"><ChevronLeft className="size-4" /> Volver</Link>
+      <Link to="/social" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-white"><ChevronLeft className="size-4" /> Volver</Link>
       <ScreenState {...profile} onRetry={profile.refetch} isEmpty={() => false}>
         {(data) => {
           const isOther = Boolean(player && player.id !== playerId);
@@ -67,7 +67,7 @@ export default function PublicPlayerPage() {
                 </div>
               </Card>
 
-              <div className="grid grid-cols-3 gap-2 overflow-hidden rounded-lg border border-line bg-line gap-px py-0 shadow-card [&>div]:bg-card [&>div]:py-4">
+              <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[#71333C] bg-[#27151A] py-5">
                 <Metric label="Rating PongRank" value={Math.round(data.ratingGlicko)} />
                 <Metric label="Partidas" value={history.data?.content.length} />
                 <Metric label="Victorias" value={history.data ? history.data.content.filter((m) => m.winnerId === playerId).length : undefined} />
@@ -79,7 +79,7 @@ export default function PublicPlayerPage() {
                     : relation.data?.sent ? <Button className="flex-1" loading={busy} icon={X} onClick={() => act(() => friendshipsService.cancel(relation.data!.sent!.id), 'Solicitud cancelada.')}>Cancelar solicitud</Button>
                     : relation.data?.received ? <Button className="flex-1" loading={busy} onClick={() => act(() => friendshipsService.accept(relation.data!.received!.id), 'Ya son Pongmigos.')}>Aceptar solicitud</Button>
                     : <Button className="flex-1" icon={UserPlus} loading={busy} onClick={() => act(() => friendshipsService.send(playerId), 'Solicitud enviada.')}>Agregar Pongmigo</Button>}
-                  <Link to="/matches/new" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-muted px-4 font-bold hover:bg-sunken"><Swords className="size-4" /> Retar</Link>
+                  <Link to="/matches/new" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-muted px-4 font-bold hover:bg-white/5"><Swords className="size-4" /> Retar</Link>
                 </div>
               )}
             </>
@@ -94,8 +94,8 @@ export default function PublicPlayerPage() {
 function Metric({ label, value }: { label: string; value?: number }) {
   return (
     <div className="flex flex-col items-center gap-1 px-1">
-      <span className="tnum text-[26px] leading-none font-extrabold text-ink">{value ?? '—'}</span>
-      <span className="text-center text-[12px] font-semibold tracking-wide text-muted uppercase">{label}</span>
+      <span className="text-3xl font-extrabold text-[#FFC3C8] tabular-nums">{value ?? '—'}</span>
+      <span className="text-center text-sm text-[#FFC3C8]">{label}</span>
     </div>
   );
 }

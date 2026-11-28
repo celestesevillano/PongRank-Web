@@ -106,7 +106,7 @@ export default function RegisterLevelPage() {
           />
           <div className="flex justify-between text-[13px] text-muted">
             <span>{INITIAL_LEVELS[0].label}</span>
-            <span className="font-bold text-ink">{selected.label}</span>
+            <span className="font-bold text-white">{selected.label}</span>
             <span>{INITIAL_LEVELS[INITIAL_LEVELS.length - 1].label}</span>
           </div>
         </div>
@@ -147,7 +147,7 @@ export default function RegisterLevelPage() {
 
         {error && (
           <div role="alert" className="flex flex-col items-center gap-2 text-center">
-            <p className="text-[15px] font-medium text-loss">{error.message}</p>
+            <p className="text-[15px] text-brand">{error.message}</p>
             {error.suggestLogin && (
               <Link to={paths.login} className="text-[15px] font-bold text-accent">
                 Ir a iniciar sesión

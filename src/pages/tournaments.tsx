@@ -13,7 +13,7 @@ export default function TournamentsPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <Link to="/matches" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink"><ChevronLeft className="size-4" /> Volver</Link>
+      <Link to="/matches" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-white"><ChevronLeft className="size-4" /> Volver</Link>
       <h1 className="text-2xl font-extrabold">Torneos</h1>
       {list.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-8">

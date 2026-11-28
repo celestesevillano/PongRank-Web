@@ -24,11 +24,11 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="pop-in m-auto w-full max-w-sm rounded-2xl border border-line bg-surface p-6 text-ink shadow-overlay backdrop:bg-ink/55 [&:not([open])]:hidden"
+      className="m-auto w-full max-w-sm rounded-3xl border border-line bg-surface p-6 text-white backdrop:bg-black/70"
     >
       <div className="mb-3 flex items-start justify-between gap-3">
         <h2 id={titleId} className="text-lg font-bold">{title}</h2>
-        <button type="button" onClick={onClose} aria-label="Cerrar" className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-sunken hover:text-ink">
+        <button type="button" onClick={onClose} aria-label="Cerrar" className="flex size-8 shrink-0 items-center justify-center rounded-full hover:bg-white/10">
           <X className="size-5" />
         </button>
       </div>

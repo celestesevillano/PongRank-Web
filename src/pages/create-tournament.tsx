@@ -52,19 +52,19 @@ export default function CreateTournamentPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
-      <button type="button" onClick={() => (step > 0 ? setStep(step - 1) : navigate(`/social/club/${clubId}`))} className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink"><ChevronLeft className="size-4" /> Volver</button>
+      <button type="button" onClick={() => (step > 0 ? setStep(step - 1) : navigate(`/social/club/${clubId}`))} className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-white"><ChevronLeft className="size-4" /> Volver</button>
       <p className="text-sm text-muted">Paso {step + 1} de 3</p>
       <h1 className="text-2xl font-extrabold">{TITLES[step]}</h1>
 
       {step === 0 && (
         <div className="flex flex-col gap-3">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nombre del torneo" className="min-h-11 rounded-xl border border-line bg-card px-3" />
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nombre del torneo" className="min-h-11 rounded-xl border border-line bg-black px-3" />
           <div className="flex gap-2">
             {FORMATS.map((item) => (
-              <button key={item} type="button" onClick={() => setFormat(item)} className={`min-h-11 flex-1 rounded-full border font-bold ${format === item ? 'border-primary bg-primary text-ink' : 'border-line'}`}>{item}</button>
+              <button key={item} type="button" onClick={() => setFormat(item)} className={`min-h-11 flex-1 rounded-full border font-bold ${format === item ? 'border-primary bg-primary text-white' : 'border-line'}`}>{item}</button>
             ))}
           </div>
-          <input type="datetime-local" value={date} onChange={(e) => setDate(e.target.value)} className="min-h-11 rounded-xl border border-line bg-card px-3" />
+          <input type="datetime-local" value={date} onChange={(e) => setDate(e.target.value)} className="min-h-11 rounded-xl border border-line bg-black px-3" />
           <Button disabled={!name.trim()} onClick={() => setStep(1)}>Continuar</Button>
         </div>
       )}
