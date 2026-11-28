@@ -51,9 +51,9 @@ export default function ProfilePage() {
   if (showPlan) {
     return (
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
-        <button type="button" onClick={() => setShowPlan(false)} className="self-start text-sm font-bold text-muted hover:text-white">← Volver</button>
+        <button type="button" onClick={() => setShowPlan(false)} className="self-start text-sm font-bold text-muted hover:text-ink">← Volver</button>
         <h1 className="text-3xl font-extrabold">Mi plan</h1>
-        <div className="relative overflow-hidden rounded-2xl border border-[#9D742F] bg-[#1A1408] p-6">
+        <div className="relative overflow-hidden rounded-2xl border border-[#E3CD9A] bg-[#FBF2DE] p-6">
           <img src="/illustrations/pongrank-plan-pro.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-full w-1/3 object-contain opacity-80" />
           <p className="text-xs font-bold text-gold">PLAN ACTUAL</p>
           <p className="text-2xl font-extrabold">{plan?.plan === 'ENTERPRISE' ? 'Enterprise' : plan?.plan === 'PRO' ? 'Pro' : 'Gratis'}</p>
@@ -78,16 +78,18 @@ export default function ProfilePage() {
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col gap-5">
-          <div className="relative isolate overflow-hidden rounded-3xl border border-line bg-surface p-8">
-            <span aria-hidden className="pointer-events-none absolute -top-16 -left-16 -z-10 size-72 rounded-full blur-3xl" style={{ background: 'radial-gradient(closest-side, rgba(34,211,238,0.25), transparent)' }} />
-            <span aria-hidden className="pointer-events-none absolute -right-16 -bottom-16 -z-10 size-72 rounded-full blur-3xl" style={{ background: 'radial-gradient(closest-side, rgba(232,38,47,0.28), transparent)' }} />
-            <img src="/brand/pongrank-paddle.webp" alt="" className="absolute top-6 right-8 h-14" />
-            <div className="flex size-28 items-center justify-center rounded-full border-2 border-accent bg-black/30 text-4xl font-black text-accent">{player!.name.slice(0, 2).toUpperCase()}</div>
-            <p className="mt-5 text-4xl font-black">{player!.name}</p>
-            <p className="mt-1 text-lg text-muted">@{(player as { username?: string | null }).username ?? player!.email.split('@')[0]}</p>
+          <div className="relative isolate overflow-hidden rounded-lg border border-line bg-card shadow-card">
+            <div aria-hidden className="table-felt h-24" />
+            <div className="px-6 pt-0 pb-6">
+              <div className="-mt-11 flex size-22 items-center justify-center rounded-full border-4 border-card bg-brand text-[26px] font-extrabold text-white shadow-card">
+                {player!.name.slice(0, 2).toUpperCase()}
+              </div>
+              <p className="mt-4 text-[26px] leading-tight font-extrabold">{player!.name}</p>
+              <p className="mt-0.5 text-[15px] text-muted">@{(player as { username?: string | null }).username ?? player!.email.split('@')[0]}</p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[#71333C] bg-[#27151A] py-6">
+          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-line bg-line shadow-card">
             <Metric label="Rating PongRank" value={Math.round(player!.ratingGlicko)} />
             <Metric label="Partidas" value={played} />
             <Metric label="Victorias" value={wins} />
@@ -141,9 +143,11 @@ export default function ProfilePage() {
 
 function Metric({ label, value }: { label: string; value?: number }) {
   return (
-    <div className="flex flex-col items-center gap-1 px-1">
-      <span className="text-4xl font-extrabold text-[#FFC3C8] tabular-nums">{value ?? '—'}</span>
-      <span className="text-center text-sm text-[#FFC3C8]">{label}</span>
+    <div className="flex flex-col items-center gap-1 bg-card px-1 py-5">
+      <span className="tnum text-[30px] leading-none font-extrabold text-ink">{value ?? '—'}</span>
+      <span className="text-center text-[12px] font-semibold tracking-wide text-muted uppercase">
+        {label}
+      </span>
     </div>
   );
 }

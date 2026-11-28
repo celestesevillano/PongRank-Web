@@ -36,7 +36,7 @@ export function Breadcrumbs() {
     <nav aria-label="Breadcrumb" className="border-b border-line">
       <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-4 py-2.5 text-sm text-muted">
         <li>
-          <Link to="/home" className="hover:text-white">Inicio</Link>
+          <Link to="/home" className="hover:text-ink">Inicio</Link>
         </li>
         {segments.map((segment, index) => {
           const to = `/${segments.slice(0, index + 1).join('/')}`;
@@ -49,9 +49,9 @@ export function Breadcrumbs() {
             <li key={to} className="flex items-center gap-1.5">
               <span aria-hidden>/</span>
               {isLast ? (
-                <span aria-current="page" className="text-white">{label}</span>
+                <span aria-current="page" className="text-ink">{label}</span>
               ) : (
-                <Link to={to} className="hover:text-white">{label}</Link>
+                <Link to={to} className="hover:text-ink">{label}</Link>
               )}
             </li>
           );

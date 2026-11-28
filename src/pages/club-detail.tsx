@@ -44,8 +44,8 @@ export default function ClubDetailPage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
       <div className="flex items-center justify-between">
-        <Link to="/social" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-white"><ChevronLeft className="size-4" /> Volver</Link>
-        {isAdmin && <button type="button" aria-label="Editar club" onClick={() => { setName(club.data?.name ?? ''); setAddress(club.data?.address ?? ''); setPanel('edit'); }} className="rounded-full p-2 text-white hover:bg-white/10"><Pencil className="size-5" /></button>}
+        <Link to="/social" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink"><ChevronLeft className="size-4" /> Volver</Link>
+        {isAdmin && <button type="button" aria-label="Editar club" onClick={() => { setName(club.data?.name ?? ''); setAddress(club.data?.address ?? ''); setPanel('edit'); }} className="rounded-full p-2 text-ink hover:bg-sunken"><Pencil className="size-5" /></button>}
       </div>
       <ScreenState {...club} onRetry={club.refetch} isEmpty={() => false}>
         {(data) => (
@@ -58,7 +58,7 @@ export default function ClubDetailPage() {
                 <p className="text-sm text-muted">{memberCount} {memberCount === 1 ? 'miembro' : 'miembros'} · Club</p>
                 <p className="flex items-center gap-1 text-sm text-muted"><MapPin className="size-4" /> {data.address}</p>
                 {data.admin?.name && <p className="text-sm text-muted">Creado por {data.admin.name}</p>}
-                {isAdmin && <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-[#24616A] px-2 py-0.5 text-xs font-bold text-accent"><Shield className="size-3.5" /> Administrador</span>}
+                {isAdmin && <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-[#A8DFEB] px-2 py-0.5 text-xs font-bold text-accent"><Shield className="size-3.5" /> Administrador</span>}
               </div>
             </Card>
 
@@ -85,9 +85,9 @@ export default function ClubDetailPage() {
             ))}</Panel>}
             {panel === 'notices' && <Panel title="Avisos">{(Array.isArray(announcements.data) ? announcements.data : []).length === 0 ? <p className="text-sm text-muted">Sin anuncios.</p> : announcements.data?.map((item) => <Card key={item.id}><p className="font-bold">{item.title}</p><p className="text-sm text-muted">{item.body}</p></Card>)}</Panel>}
             {panel === 'members' && <Panel title="Miembros">{(members.data ?? []).map((m) => <Card key={m.id} className="flex justify-between"><span className="font-bold">{m.player?.name}</span><span className="text-xs text-muted">{m.role === 'CLUB_ADMIN' ? 'Admin' : 'Miembro'}</span></Card>)}</Panel>}
-            {panel === 'tournaments' && <Panel title="Torneos">{(tournaments.data ?? []).length === 0 ? <p className="text-sm text-muted">Todavía no hay torneos.</p> : tournaments.data?.map((t: Tournament) => <Link key={t.id} to={`/matches/tournaments/${t.id}`}><Card className="flex flex-col gap-1 border-[#71313B]"><span className="inline-flex items-center gap-1 text-xs font-bold text-primary"><Trophy className="size-3.5" /> {tournamentStatusLabel(t)}</span><span className="text-lg font-extrabold">{t.name}</span>{t.startDate && <span className="text-xs text-muted">{formatTournamentDate(t.startDate)}</span>}<span className="flex items-center justify-end gap-1 text-sm font-bold text-accent">Ver torneo<ChevronRight className="size-4" /></span></Card></Link>)}</Panel>}
-            {panel === 'notice' && <Panel title="Nuevo aviso"><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Título" className="min-h-11 rounded-xl border border-line bg-black px-3" /><textarea value={body} onChange={(e) => setBody(e.target.value)} placeholder="Mensaje" rows={2} className="rounded-xl border border-line bg-black px-3 py-2" /><Button onClick={async () => { if (!title.trim() || !body.trim()) return; await clubsService.createAnnouncement(clubId, { title, body }); setTitle(''); setBody(''); setPanel('notices'); announcements.refetch(); }}>Publicar</Button></Panel>}
-            {panel === 'edit' && <Panel title="Editar club"><input value={name} onChange={(e) => setName(e.target.value)} className="min-h-11 rounded-xl border border-line bg-black px-3" /><input value={address} onChange={(e) => setAddress(e.target.value)} className="min-h-11 rounded-xl border border-line bg-black px-3" /><div className="flex gap-2"><Button onClick={async () => { await clubsService.update(clubId, { name, address }); setPanel('none'); club.refetch(); }}>Guardar</Button><Button variant="secondary" onClick={() => setPanel('none')}>Cancelar</Button></div></Panel>}
+            {panel === 'tournaments' && <Panel title="Torneos">{(tournaments.data ?? []).length === 0 ? <p className="text-sm text-muted">Todavía no hay torneos.</p> : tournaments.data?.map((t: Tournament) => <Link key={t.id} to={`/matches/tournaments/${t.id}`}><Card className="flex flex-col gap-1 border-[#F3C0BF]"><span className="inline-flex items-center gap-1 text-xs font-bold text-primary"><Trophy className="size-3.5" /> {tournamentStatusLabel(t)}</span><span className="text-lg font-extrabold">{t.name}</span>{t.startDate && <span className="text-xs text-muted">{formatTournamentDate(t.startDate)}</span>}<span className="flex items-center justify-end gap-1 text-sm font-bold text-accent">Ver torneo<ChevronRight className="size-4" /></span></Card></Link>)}</Panel>}
+            {panel === 'notice' && <Panel title="Nuevo aviso"><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Título" className="min-h-11 rounded-xl border border-line bg-card px-3" /><textarea value={body} onChange={(e) => setBody(e.target.value)} placeholder="Mensaje" rows={2} className="rounded-xl border border-line bg-card px-3 py-2" /><Button onClick={async () => { if (!title.trim() || !body.trim()) return; await clubsService.createAnnouncement(clubId, { title, body }); setTitle(''); setBody(''); setPanel('notices'); announcements.refetch(); }}>Publicar</Button></Panel>}
+            {panel === 'edit' && <Panel title="Editar club"><input value={name} onChange={(e) => setName(e.target.value)} className="min-h-11 rounded-xl border border-line bg-card px-3" /><input value={address} onChange={(e) => setAddress(e.target.value)} className="min-h-11 rounded-xl border border-line bg-card px-3" /><div className="flex gap-2"><Button onClick={async () => { await clubsService.update(clubId, { name, address }); setPanel('none'); club.refetch(); }}>Guardar</Button><Button variant="secondary" onClick={() => setPanel('none')}>Cancelar</Button></div></Panel>}
             {panel === 'transfer' && <Panel title="Transferir administración">{(members.data ?? []).filter((m) => m.player?.id !== player?.id).map((m) => <Button key={m.id} variant="secondary" onClick={async () => { await clubsService.transfer(clubId, m.player!.id); setPanel('none'); members.refetch(); }}>{m.player?.name}</Button>)}<Button variant="secondary" onClick={() => setPanel('none')}>Cancelar</Button></Panel>}
 
             </div>
@@ -101,10 +101,10 @@ export default function ClubDetailPage() {
 
 function Row({ Icon, label, subtitle, count, onClick, last }: { Icon: typeof Users; label: string; subtitle?: string; count?: number; onClick: () => void; last?: boolean }) {
   return (
-    <button type="button" onClick={onClick} className={`flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-white/5 ${last ? '' : 'border-b border-line'}`}>
+    <button type="button" onClick={onClick} className={`flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-sunken ${last ? '' : 'border-b border-line'}`}>
       <Icon className="size-5 text-accent" />
       <span className="flex-1"><span className="block font-bold">{label}</span>{subtitle && <span className="block text-xs text-muted">{subtitle}</span>}</span>
-      {!!count && <span className="rounded-full bg-primary px-2 text-xs font-bold text-white">{count}</span>}
+      {!!count && <span className="rounded-full bg-primary px-2 text-xs font-bold text-ink">{count}</span>}
       <ChevronRight className="size-4 text-muted" />
     </button>
   );

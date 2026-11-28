@@ -52,7 +52,7 @@ export function PlansSheet({ open, currentPlan, onClose }: PlansSheetProps) {
       aria-labelledby={titleId}
       onClose={close}
       onCancel={(event) => loading && event.preventDefault()}
-      className="mx-auto mt-auto mb-0 flex max-h-[90vh] w-full max-w-lg flex-col gap-3 rounded-t-3xl border border-line bg-surface p-4 text-white backdrop:bg-black/70 sm:my-auto sm:rounded-3xl [&:not([open])]:hidden"
+      className="mx-auto mt-auto mb-0 flex max-h-[90vh] w-full max-w-lg flex-col gap-3 rounded-t-3xl border border-line bg-surface p-4 text-ink backdrop:bg-black/70 sm:my-auto sm:rounded-3xl [&:not([open])]:hidden"
     >
       <span aria-hidden className="mx-auto h-1 w-10 rounded-full bg-line sm:hidden" />
       <div className="flex items-start gap-3">
@@ -68,7 +68,7 @@ export function PlansSheet({ open, currentPlan, onClose }: PlansSheetProps) {
             <p className="text-[13px] text-muted">Cada comunidad o club usa 1 espacio.</p>
           </div>
         )}
-        <button type="button" aria-label="Cerrar planes" disabled={loading} onClick={close} className="rounded-lg p-2 text-white transition hover:bg-white/5">
+        <button type="button" aria-label="Cerrar planes" disabled={loading} onClick={close} className="rounded-lg p-2 text-ink transition hover:bg-sunken">
           <X aria-hidden className="size-6" />
         </button>
       </div>
@@ -151,5 +151,5 @@ function Price({ price }: { price: string }) {
 }
 
 function RecommendedBadge() {
-  return <span className="rounded-md bg-primary px-2 py-0.5 text-[11px] font-bold text-white">Recomendado</span>;
+  return <span className="rounded-md bg-primary px-2 py-0.5 text-[11px] font-bold text-ink">Recomendado</span>;
 }

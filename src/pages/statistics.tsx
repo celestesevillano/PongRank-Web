@@ -15,7 +15,6 @@ import { Button } from "@/components/ui/button";
 import { usePlan } from "@/context/plan";
 import { useSession } from "@/context/session";
 import { useFetch } from "@/hooks/use-fetch";
-import { BrandImages } from "@/lib/brand";
 import { paths } from "@/routes/paths";
 import { authService } from "@/services/auth.service";
 import { matchesService } from "@/services/matches.service";
@@ -29,14 +28,10 @@ import {
   type StatisticsPeriod,
 } from "@/utils/statistics";
 
-const CYAN = "#22D3EE";
-const RED = "#E8262F";
-const AMBER = "#FFD278";
-
-const StatisticsArt = {
-  streak: "/illustrations/statistics/pongrank-current-streak.webp",
-  bestVictory: "/illustrations/statistics/pongrank-best-victory-banner.webp",
-} as const;
+const CYAN = "#0E8FAE";
+const RED = "#0C6BB3";
+const AMBER = "#B58224";
+const WIN = "#0E8A5F";
 
 export default function StatisticsPage() {
   const { player } = useSession();
@@ -102,7 +97,7 @@ function StatisticsView({
   const delta = selected?.delta;
   const DeltaIcon = delta != null && delta < 0 ? TrendingDown : TrendingUp;
   const deltaColor =
-    delta != null && delta < 0 ? "text-[#FF8990]" : "text-accent";
+    delta != null && delta < 0 ? "text-[#C8403F]" : "text-accent";
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
@@ -110,10 +105,10 @@ function StatisticsView({
 
       <section
         aria-label="Rating actual"
-        className="relative overflow-hidden rounded-2xl border border-[#248997] bg-[#071C23] p-4"
+        className="relative overflow-hidden rounded-2xl border border-[#A8DFEB] bg-[#E0F4F9] p-4"
       >
         <CardLighting color={CYAN} court />
-        <p className="relative text-xs font-bold tracking-wider text-[#B8BDC3]">
+        <p className="relative text-xs font-bold tracking-wider text-[#55697C]">
           RATING ACTUAL
         </p>
         <div className="relative flex flex-wrap items-center gap-4">
@@ -123,7 +118,7 @@ function StatisticsView({
           {delta != null && !history.error && (
             <p
               aria-label={`Variación en ${period.toLowerCase()}: ${signedRating(delta)} puntos`}
-              className={`fade-in flex items-center gap-1 rounded-2xl border border-[#215360] bg-[#09191F] px-2 py-1 text-[15px] font-extrabold tabular-nums ${deltaColor}`}
+              className={`fade-in flex items-center gap-1 rounded-2xl border border-[#A8DFEB] bg-[#E0F4F9] px-2 py-1 text-[15px] font-extrabold tabular-nums ${deltaColor}`}
             >
               <DeltaIcon aria-hidden className="size-4" />
               {signedRating(delta)} pts
@@ -150,21 +145,16 @@ function StatisticsView({
               />
             )}
             {insight && (
-              <section className="relative flex items-center gap-2 overflow-hidden rounded-2xl border border-[#24616A] bg-[#081A20] p-4">
+              <section className="relative flex items-center gap-2 overflow-hidden rounded-2xl border border-[#A8DFEB] bg-[#E0F4F9] p-4">
                 <CardLighting color={CYAN} court />
-                <span className="relative rounded-[10px] bg-[#10333C] p-2">
+                <span className="relative rounded-[10px] bg-[#D3EDF4] p-2">
                   <TrendingUp aria-hidden className="size-5.5 text-accent" />
                 </span>
-                <img
-                  src={BrandImages.introBall}
-                  alt=""
-                  className="pointer-events-none absolute right-1.5 bottom-2.5 size-10 opacity-80"
-                />
                 <div className="relative flex flex-1 flex-col gap-1 pr-7">
                   <h2 className="text-sm font-extrabold">
                     Tus últimos 30 días
                   </h2>
-                  <p className="text-sm text-[#B8BDC3] tabular-nums">
+                  <p className="text-sm text-[#55697C] tabular-nums">
                     {insight.wins === 0
                       ? `Jugaste ${insight.played} partidas sin victorias.`
                       : `Ganaste ${insight.wins} de tus ${insight.played} partidas.`}
@@ -206,13 +196,13 @@ function Hero() {
         >
           <defs>
             <radialGradient id={lightId} cx="76%" cy="42%" r="56%">
-              <stop offset="0" stopColor="#FF343F" stopOpacity={0.44} />
-              <stop offset="0.54" stopColor="#E51B36" stopOpacity={0.19} />
-              <stop offset="1" stopColor="#DC1F31" stopOpacity={0} />
+              <stop offset="0" stopColor="#0C6BB3" stopOpacity={0.44} />
+              <stop offset="0.54" stopColor="#0E8FAE" stopOpacity={0.19} />
+              <stop offset="1" stopColor="#0E8FAE" stopOpacity={0} />
             </radialGradient>
             <linearGradient id={trailId} x1="0%" y1="100%" x2="100%" y2="0%">
               <stop offset="0" stopColor={RED} stopOpacity={0} />
-              <stop offset="1" stopColor="#FF374A" stopOpacity={0.92} />
+              <stop offset="1" stopColor="#0C6BB3" stopOpacity={0.92} />
             </linearGradient>
           </defs>
           <rect width="180" height="116" fill={`url(#${lightId})`} />
@@ -229,25 +219,15 @@ function Hero() {
           />
           <path
             d="M53 99 L180 79 M45 108 L180 87 M91 93 L90 116 M107 91 L107 116 M122 88 L125 116 M138 86 L143 116 M155 83 L160 116 M170 81 L175 116"
-            stroke="#66838D"
+            stroke="#BECEDE"
             strokeOpacity={0.18}
             strokeWidth={0.8}
             fill="none"
           />
         </svg>
-        <img
-          src={BrandImages.introPaddle}
-          alt=""
-          className="absolute top-1 -right-px h-30.5 w-29 object-contain"
-        />
-        <img
-          src={BrandImages.introBall}
-          alt=""
-          className="absolute top-11 right-23.5 size-10 object-contain"
-        />
       </div>
       <div className="relative flex items-start">
-        <h1 className="text-[34px] leading-tight font-black italic">
+        <h1 className="text-[34px] leading-tight font-extrabold tracking-[-0.025em]">
           Estadísticas
         </h1>
         <svg
@@ -259,14 +239,14 @@ function Hero() {
         >
           <path
             d="M3 12 L8 2 M9 17 L20 9 M12 23 L23 21"
-            stroke="#FF3145"
+            stroke="#0C6BB3"
             strokeWidth={3.2}
             strokeLinecap="round"
             fill="none"
           />
         </svg>
       </div>
-      <p className="relative mt-1 text-sm font-medium text-[#C2C4CA]">
+      <p className="relative mt-1 text-sm font-medium text-[#55697C]">
         Tu rendimiento en la mesa
       </p>
     </header>
@@ -279,7 +259,7 @@ function Results({ wins, losses }: { wins: number; losses: number }) {
   return (
     <section
       aria-labelledby="results-title"
-      className="flex flex-col gap-2 rounded-2xl border border-[#344047] bg-[#101519] p-4"
+      className="flex flex-col gap-2 rounded-2xl border border-[#D7E2EE] bg-[#E9EFF6] p-4"
     >
       <div className="flex flex-wrap items-center gap-2">
         <ChartNoAxesColumnIncreasing
@@ -297,7 +277,7 @@ function Results({ wins, losses }: { wins: number; losses: number }) {
       </div>
       <div
         aria-hidden
-        className="my-1 flex h-2.5 overflow-hidden rounded-lg bg-[#344047]"
+        className="my-1 flex h-2.5 overflow-hidden rounded-lg bg-[#D7E2EE]"
       >
         {wins > 0 && (
           <span
@@ -312,11 +292,11 @@ function Results({ wins, losses }: { wins: number; losses: number }) {
           />
         )}
       </div>
-      <div className="flex flex-wrap justify-between gap-2 text-[13px] text-[#B8BDC3] tabular-nums">
+      <div className="flex flex-wrap justify-between gap-2 text-[13px] text-[#55697C] tabular-nums">
         <span className="text-accent">
           {wins} {wins === 1 ? "victoria" : "victorias"}
         </span>
-        <span className="text-[#FF8990]">
+        <span className="text-[#C8403F]">
           {losses} {losses === 1 ? "derrota" : "derrotas"}
         </span>
         <span>
@@ -330,11 +310,9 @@ function Results({ wins, losses }: { wins: number; losses: number }) {
 function HighlightBody({
   value,
   detail,
-  artwork,
 }: {
   value: string | number;
   detail?: string;
-  artwork: string;
 }) {
   return (
     <div className="relative flex min-h-18 flex-col justify-center gap-0.5 pr-13">
@@ -342,31 +320,25 @@ function HighlightBody({
         {value}
       </span>
       {detail && (
-        <span className="text-sm text-[#B8BDC3] tabular-nums">{detail}</span>
+        <span className="text-sm text-[#55697C] tabular-nums">{detail}</span>
       )}
-      <img
-        src={artwork}
-        alt=""
-        className="pointer-events-none absolute top-0 -right-3 size-18 object-contain"
-      />
     </div>
   );
 }
 
 function StreakCard({ streak }: { streak: number }) {
   return (
-    <section className="relative flex min-w-0 flex-col gap-1 overflow-hidden rounded-2xl border border-[#A03543] bg-[#231318] p-4">
-      <CardLighting color={RED} />
+    <section className="relative flex min-w-0 flex-col gap-1 overflow-hidden rounded-lg border border-[#B4E2CC] bg-[#E2F5EC] p-4 shadow-card">
+      <CardLighting color={WIN} />
       <h2 className="relative text-sm font-extrabold">Racha actual</h2>
       <HighlightBody
         value={streak}
         detail={
           streak === 1 ? "victoria consecutiva" : "victorias consecutivas"
         }
-        artwork={StatisticsArt.streak}
       />
       <p
-        className="relative mt-1 self-start rounded-lg bg-[#3B2914] p-2 text-xs font-bold"
+        className="relative mt-1 self-start rounded-lg bg-[#F5E6C6] p-2 text-xs font-bold"
         style={{ color: AMBER }}
       >
         {streakMessage(streak)}
@@ -377,14 +349,14 @@ function StreakCard({ streak }: { streak: number }) {
 
 function BestVictoryCard({ best }: { best: Statistics["best"] }) {
   const cardClass =
-    "relative flex min-w-0 flex-col gap-1 overflow-hidden rounded-2xl border border-[#927035] bg-[#161613] p-4";
+    "relative flex min-w-0 flex-col gap-1 overflow-hidden rounded-2xl border border-[#E3CD9A] bg-[#FBF2DE] p-4";
 
   if (!best) {
     return (
       <section className={cardClass}>
         <CardLighting color={AMBER} />
         <h2 className="relative text-sm font-extrabold">Mejor victoria</h2>
-        <p className="relative text-sm text-[#B8BDC3]">Aún sin victorias.</p>
+        <p className="relative text-sm text-[#55697C]">Aún sin victorias.</p>
       </section>
     );
   }
@@ -403,7 +375,6 @@ function BestVictoryCard({ best }: { best: Statistics["best"] }) {
       <HighlightBody
         value={best.opponent.name}
         detail={opponentRating}
-        artwork={StatisticsArt.bestVictory}
       />
       <span className="relative mt-auto text-xs font-bold text-accent">
         Ver partida

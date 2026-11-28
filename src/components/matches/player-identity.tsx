@@ -12,7 +12,7 @@ const initialsOf = (name: string) =>
 export function PlayerIdentity({ player, showRating = false }: { player: Pick<PlayerSummary, 'name' | 'ratingGlicko' | 'username'>; showRating?: boolean }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
-      <span aria-hidden className="flex size-10.5 shrink-0 items-center justify-center rounded-full bg-graphite text-sm font-extrabold text-white">
+      <span aria-hidden className="flex size-10.5 shrink-0 items-center justify-center rounded-full bg-graphite text-sm font-extrabold text-ink">
         {initialsOf(player.name)}
       </span>
       <span className="min-w-0">

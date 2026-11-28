@@ -1,10 +1,9 @@
 import { CalendarClock, Swords, Trophy } from 'lucide-react';
 import type { ReactNode } from 'react';
 
+import { PageBanner } from '@/components/common/page-banner';
 import type { Tournament } from '@/services/tournaments.service';
 import { FORMAT_LABELS } from '@/utils/match-status';
-
-const GOLD = '#FFD278';
 
 export function tournamentStatusLabel(tournament: Pick<Tournament, 'status' | 'directElimination'>) {
   if (tournament.status === 'FINISHED') return 'Finalizado';
@@ -21,16 +20,29 @@ export function formatTournamentDate(startDate?: string | null) {
 export function TournamentBanner({ tournament, children }: { tournament: Tournament; children?: ReactNode }) {
   const date = formatTournamentDate(tournament.startDate);
   return (
-    <div className="relative flex min-h-40 flex-col justify-center gap-1 overflow-hidden rounded-2xl border border-[#71313B] p-5">
-      <img src="/illustrations/torneo-copa-banner.webp" alt="" className="pointer-events-none absolute inset-y-0 right-0 h-full w-auto max-w-none select-none" style={{ maskImage: 'linear-gradient(to right, transparent 0%, #000 30%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 30%)' }} onError={(event) => { event.currentTarget.style.display = 'none'; }} />
-      <div className="relative flex flex-col gap-1">
-        <p className="inline-flex items-center gap-1 text-sm font-bold text-primary"><Trophy className="size-4" /> {tournamentStatusLabel(tournament)}</p>
-        <h1 className="text-2xl font-extrabold sm:text-3xl">{tournament.name}</h1>
-        {date && <p className="inline-flex items-center gap-1 text-sm text-muted"><CalendarClock className="size-4 text-accent" /> {date}</p>}
-        <p className="inline-flex items-center gap-1 text-sm text-muted"><Swords className="size-4 text-accent" /> {FORMAT_LABELS[tournament.matchFormat]}</p>
-        {tournament.winner && <p className="mt-1 inline-flex items-center gap-1 font-bold" style={{ color: GOLD }}><Trophy className="size-4" /> Campeón: {tournament.winner.name}</p>}
-        {children}
+    <PageBanner
+      title={tournament.name}
+      eyebrow={tournamentStatusLabel(tournament)}
+      Icon={Trophy}
+      tone="gold"
+      prominent
+    >
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-white/75">
+        {date && (
+          <span className="inline-flex items-center gap-1.5">
+            <CalendarClock aria-hidden className="size-4" /> {date}
+          </span>
+        )}
+        <span className="inline-flex items-center gap-1.5">
+          <Swords aria-hidden className="size-4" /> {FORMAT_LABELS[tournament.matchFormat]}
+        </span>
       </div>
-    </div>
+      {tournament.winner && (
+        <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[14px] font-bold text-white">
+          <Trophy aria-hidden className="size-4" /> Campeón: {tournament.winner.name}
+        </p>
+      )}
+      {children}
+    </PageBanner>
   );
 }

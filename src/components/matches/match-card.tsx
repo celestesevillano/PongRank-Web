@@ -8,11 +8,11 @@ import type { MatchResponse } from '@/types/api';
 import { FORMAT_LABELS, matchPerspective, matchPlace, matchTime } from '@/utils/match-status';
 
 const TONES = {
-  win: 'text-[#93E6B0] border-[#347452] bg-[#12251D]',
-  loss: 'text-[#FF9EA5] border-[#763840] bg-[#24171D]',
-  waiting: 'text-gold border-[#675026] bg-[#241D16]',
-  pending: 'text-[#9CEBF4] border-[#387584] bg-[#14262D]',
-  neutral: 'text-white border-line bg-surface',
+  win: 'text-[#0E8A5F] border-[#B4E2CC] bg-[#E2F5EC]',
+  loss: 'text-[#C8403F] border-[#F3C0BF] bg-[#FDECEB]',
+  waiting: 'text-gold border-[#E3CD9A] bg-[#FBF2DE]',
+  pending: 'text-[#0A7490] border-[#A8DFEB] bg-[#E0F4F9]',
+  neutral: 'text-ink border-line bg-surface',
 } as const;
 
 function describe(match: MatchResponse, playerId: number) {
@@ -56,12 +56,12 @@ export function MatchCard({ match, playerId }: { match: MatchResponse; playerId:
       className={`flex flex-col gap-1.5 rounded-[13px] border p-3 transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-accent ${TONES[tone]}`}
     >
       <span className={`self-start rounded-md border px-2 py-0.5 text-[11px] font-bold ${TONES[tone]}`}>{title}</span>
-      <div className="flex items-center justify-between gap-2 text-white">
+      <div className="flex items-center justify-between gap-2 text-ink">
         {opponent ? (
           <PlayerIdentity player={opponent} showRating={!final} />
         ) : (
           <div className="flex items-center gap-2.5">
-            <span aria-hidden className="flex size-10.5 items-center justify-center rounded-full bg-[#382A16]">
+            <span aria-hidden className="flex size-10.5 items-center justify-center rounded-full bg-[#F5E6C6]">
               <UserRound className="size-5 text-gold" />
             </span>
             <span className="font-bold">Partida abierta</span>

@@ -9,7 +9,7 @@ const ITEMS: { to: string; title: string; text: string; Icon: LucideIcon }[] = [
 export default function ProfileSettingsPage() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
-      <Link to="/profile" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-white"><ChevronLeft className="size-4" /> Volver</Link>
+      <Link to="/profile" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink"><ChevronLeft className="size-4" /> Volver</Link>
       <h1 className="text-3xl font-extrabold md:text-4xl">Configuración</h1>
       <div className="flex flex-col gap-3">
         {ITEMS.map(({ to, title, text, Icon }) => (

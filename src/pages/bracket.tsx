@@ -7,7 +7,7 @@ import { useSession } from '@/context/session';
 import { useFetch } from '@/hooks/use-fetch';
 import { tournamentsService, type Fixture } from '@/services/tournaments.service';
 
-const GOLD = '#FFD278';
+const GOLD = '#B58224';
 
 export default function BracketPage() {
   const { id } = useParams();
@@ -17,7 +17,7 @@ export default function BracketPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
-      <Link to="/matches/tournaments" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-white"><ChevronLeft className="size-4" /> Volver</Link>
+      <Link to="/matches/tournaments" className="inline-flex items-center gap-1 text-sm font-bold text-muted hover:text-ink"><ChevronLeft className="size-4" /> Volver</Link>
       <ScreenState {...detail} onRetry={detail.refetch} isEmpty={() => false}>
         {({ tournament, participants, matches }) => {
           const fixtures = matches.filter((m) => m.stage === 'KNOCKOUT');
@@ -44,9 +44,9 @@ export default function BracketPage() {
                       {[...halfRounds].reverse().map((round, index) => <p key={`r${round}`} className="w-66 text-center text-xs font-bold" style={{ color: GOLD }}>{roundName(rounds, halfRounds.length - 1 - index, fixtures)}</p>)}
                     </div>
                     <div className="flex items-center">
-                      {leftNode && <><Tree node={leftNode} fixtures={fixtures} /><span className="h-px w-6 bg-[#715426]" /></>}
+                      {leftNode && <><Tree node={leftNode} fixtures={fixtures} /><span className="h-px w-6 bg-[#E3CD9A]" /></>}
                       <Bout fixture={root} isFinal />
-                      {rightNode && <><span className="h-px w-6 bg-[#715426]" /><Tree node={rightNode} fixtures={fixtures} mirror /></>}
+                      {rightNode && <><span className="h-px w-6 bg-[#E3CD9A]" /><Tree node={rightNode} fixtures={fixtures} mirror /></>}
                     </div>
                   </div>
                 </div>
@@ -82,8 +82,8 @@ function Tree({ node, fixtures, mirror = false }: { node: Fixture; fixtures: Fix
           {children.map((child, index) => (
             <div key={child.id} className={`relative py-2 ${mirror ? 'pl-6' : 'pr-6'}`}>
               <Tree node={child} fixtures={fixtures} mirror={mirror} />
-              <span className={`absolute top-1/2 ${side} h-px w-6 bg-[#715426]`} />
-              {children.length > 1 && <span className={`absolute ${side} w-px bg-[#715426] ${index === 0 ? 'top-1/2 bottom-0' : 'top-0 bottom-1/2'}`} />}
+              <span className={`absolute top-1/2 ${side} h-px w-6 bg-[#E3CD9A]`} />
+              {children.length > 1 && <span className={`absolute ${side} w-px bg-[#E3CD9A] ${index === 0 ? 'top-1/2 bottom-0' : 'top-0 bottom-1/2'}`} />}
             </div>
           ))}
         </div>
@@ -96,9 +96,9 @@ function Tree({ node, fixtures, mirror = false }: { node: Fixture; fixtures: Fix
 function Bout({ fixture, isFinal }: { fixture: Fixture; isFinal: boolean }) {
   const done = fixture.status === 'COMPLETED' || fixture.status === 'WALKOVER';
   const body = (
-    <div className={`w-60 shrink-0 rounded-xl border bg-[#1A1408] p-3 ${isFinal ? 'border-[#FFD278]' : 'border-[#715426]'} ${fixture.matchId ? 'transition hover:border-[#FFD278]' : ''}`}>
+    <div className={`w-60 shrink-0 rounded-xl border bg-[#FBF2DE] p-3 ${isFinal ? 'border-[#B58224]' : 'border-[#E3CD9A]'} ${fixture.matchId ? 'transition hover:border-[#B58224]' : ''}`}>
       <Slot name={fixture.player1?.name} sets={done ? fixture.setsPlayer1 : null} won={!!fixture.winner && fixture.winner.id === fixture.player1?.id} />
-      <div className="my-1 h-px bg-[#715426]" />
+      <div className="my-1 h-px bg-[#E3CD9A]" />
       <Slot name={fixture.player2?.name} sets={done ? fixture.setsPlayer2 : null} won={!!fixture.winner && fixture.winner.id === fixture.player2?.id} />
       {fixture.status === 'WALKOVER' && <p className="mt-1 text-center text-[11px] font-bold text-muted">Walkover</p>}
     </div>
@@ -108,7 +108,7 @@ function Bout({ fixture, isFinal }: { fixture: Fixture; isFinal: boolean }) {
 
 function Slot({ name, sets, won }: { name?: string; sets?: number | null; won: boolean }) {
   return (
-    <p className={`flex items-center justify-between gap-2 text-sm ${won ? 'font-extrabold text-[#FFD278]' : 'font-bold'}`}>
+    <p className={`flex items-center justify-between gap-2 text-sm ${won ? 'font-extrabold text-[#B58224]' : 'font-bold'}`}>
       <span className="truncate">{name ?? 'Por definir'}</span>
       {sets != null && <span className="tabular-nums">{sets}</span>}
     </p>
