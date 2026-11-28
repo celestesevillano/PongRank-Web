@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 
 import { ConfirmDialog } from '@/components/common/confirm-dialog';
+import { PageBanner } from '@/components/common/page-banner';
 import { ScreenState } from '@/components/common/screen-state';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -25,9 +26,9 @@ const SEGMENTS: { value: Segment; label: string }[] = [
 ];
 
 const BANNERS = {
-  communities: { title: 'Mis comunidades', art: '/illustrations/pongrank-comunidades-banner.webp', bg: '#0B2229', border: '#28616C', accent: '#22D3EE' },
-  clubs: { title: 'Mis clubes', art: '/illustrations/pongrank-clubes-social-equipo.webp', bg: '#000', border: '#715426', accent: '#FFD278' },
-  pongmigos: { title: 'Mis Pongmigos', art: '/illustrations/pongrank-pongmigos-social-rojo.webp', bg: '#000', border: '#71333C', accent: '#E8262F' },
+  communities: { title: 'Mis comunidades', Icon: Users, tone: 'brand' },
+  clubs: { title: 'Mis clubes', Icon: Shield, tone: 'gold' },
+  pongmigos: { title: 'Mis Pongmigos', Icon: UserPlus, tone: 'accent' },
 } as const;
 
 export default function SocialPage() {
@@ -40,7 +41,7 @@ export default function SocialPage() {
 
       <Link to="/social/explore" className="relative">
         <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-muted" />
-        <span className="flex min-h-11 w-full items-center rounded-xl border border-line bg-black py-2.5 pr-3 pl-10 text-muted">Buscar en Social</span>
+        <span className="flex min-h-11 w-full items-center rounded-xl border border-line bg-card py-2.5 pr-3 pl-10 text-muted">Buscar en Social</span>
       </Link>
 
       <div role="tablist" className="flex w-full rounded-xl bg-surface p-1">
@@ -53,7 +54,7 @@ export default function SocialPage() {
               type="button"
               aria-selected={selected}
               onClick={() => setSegment(item.value)}
-              className={`min-h-11 flex-1 rounded-lg text-sm font-bold ${selected ? 'bg-black text-white' : 'text-muted hover:text-white'}`}
+              className={`min-h-11 flex-1 rounded-lg text-sm font-bold ${selected ? 'bg-card text-ink' : 'text-muted hover:text-ink'}`}
             >
               {item.label}
             </button>
@@ -71,14 +72,9 @@ export default function SocialPage() {
 function Banner({ kind, subtitle }: { kind: keyof typeof BANNERS; subtitle?: string }) {
   const banner = BANNERS[kind];
   return (
-    <div className="relative flex h-36 items-center overflow-hidden rounded-2xl border border-line md:h-40">
-      <img src={banner.art} alt="" className="absolute inset-0 size-full object-cover object-right" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
-      <div className="relative z-10 flex h-full max-w-[55%] flex-col justify-center gap-1 p-5">
-        <h2 className="text-lg font-extrabold md:text-xl">{banner.title}</h2>
-        {subtitle && <p className="text-sm font-semibold" style={{ color: banner.accent }}>{subtitle}</p>}
-      </div>
-    </div>
+    <PageBanner title={banner.title} Icon={banner.Icon} tone={banner.tone}>
+      {subtitle && <p className="text-[14px] text-white/75">{subtitle}</p>}
+    </PageBanner>
   );
 }
 
@@ -122,8 +118,8 @@ function CommunitiesSegment({ query }: { query: string }) {
         {() => (
           <div className="flex flex-col gap-3">
             {filtered.map((community) => (
-              <Link key={community.id} to={`/social/community/${community.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:bg-white/5">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#12323A] text-sm font-black text-accent">{community.name.slice(0, 2).toUpperCase()}</span>
+              <Link key={community.id} to={`/social/community/${community.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:bg-sunken">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#D3EDF4] text-sm font-black text-accent">{community.name.slice(0, 2).toUpperCase()}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-bold">{community.name}</span>
                   <span className="block text-xs text-muted">{community.memberCount} {community.memberCount === 1 ? 'miembro' : 'miembros'} · {COMMUNITY_TYPE_LABELS[community.communityType] ?? 'Comunidad'}</span>
@@ -175,7 +171,7 @@ function ClubsSegment() {
       <button type="button" onClick={() => setShowRequests((v) => !v)} className="flex min-h-11 items-center gap-3 rounded-xl border border-line bg-surface px-4 text-left">
         <Send className="size-5 text-accent" />
         <span className="flex-1 font-bold">Solicitudes enviadas</span>
-        {pendingRequests.length > 0 && <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white">{pendingRequests.length}</span>}
+        {pendingRequests.length > 0 && <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-ink">{pendingRequests.length}</span>}
         <ChevronRight className="size-4 text-muted" />
       </button>
       {showRequests && (
@@ -190,12 +186,12 @@ function ClubsSegment() {
         {(list) => (
           <div className="flex flex-col gap-3">
             {list.map((club) => (
-              <Link key={club.id} to={`/social/club/${club.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:bg-white/5">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#3A1218] text-sm font-black text-brand">{club.name.slice(0, 2).toUpperCase()}</span>
+              <Link key={club.id} to={`/social/club/${club.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:bg-sunken">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#FBDCDA] text-sm font-black text-brand">{club.name.slice(0, 2).toUpperCase()}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-bold">{club.name}</span>
                   <span className="block truncate text-xs text-muted">{club.address}</span>
-                  <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-[#24616A] px-2 py-0.5 text-[11px] font-bold text-accent"><Shield className="size-3" /> Administrador</span>
+                  <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-[#A8DFEB] px-2 py-0.5 text-[11px] font-bold text-accent"><Shield className="size-3" /> Administrador</span>
                 </span>
                 <ChevronRight className="size-4 text-muted" />
               </Link>
@@ -236,7 +232,7 @@ function PongmigosSegment({ query }: { query: string }) {
       <button type="button" onClick={() => setBox(box === 'received' ? 'none' : 'received')} className="flex min-h-11 items-center gap-3 rounded-xl border border-line bg-surface px-4 text-left">
         <UserPlus className="size-5 text-accent" />
         <span className="flex-1 font-bold">Solicitudes recibidas</span>
-        {receivedCount > 0 && <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white">{receivedCount}</span>}
+        {receivedCount > 0 && <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-ink">{receivedCount}</span>}
         <ChevronRight className="size-4 text-muted" />
       </button>
       <button type="button" onClick={() => setBox(box === 'sent' ? 'none' : 'sent')} className="flex min-h-11 items-center gap-3 rounded-xl border border-line bg-surface px-4 text-left">
@@ -361,23 +357,23 @@ function CreateCommunity({ onClose, onCreated }: { onClose: () => void; onCreate
         </div>
         <label className="flex flex-col gap-1 text-sm font-semibold">
           Nombre
-          <input value={name} onChange={(e) => setName(e.target.value)} className="min-h-11 rounded-xl border border-line bg-black px-3 outline-none focus:border-accent" />
+          <input value={name} onChange={(e) => setName(e.target.value)} className="min-h-11 rounded-xl border border-line bg-card px-3 outline-none focus:border-accent" />
         </label>
         <label className="flex flex-col gap-1 text-sm font-semibold">
           Descripción
-          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className="rounded-xl border border-line bg-black px-3 py-2 outline-none focus:border-accent" />
+          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className="rounded-xl border border-line bg-card px-3 py-2 outline-none focus:border-accent" />
         </label>
         <div className="flex flex-wrap gap-2">
           {CREATABLE_COMMUNITY_TYPES.map((option) => (
-            <button key={option} type="button" onClick={() => setType(option)} className={`min-h-9 rounded-full px-3 text-sm font-bold ${type === option ? 'bg-primary text-white' : 'border border-line text-muted'}`}>
+            <button key={option} type="button" onClick={() => setType(option)} className={`min-h-9 rounded-full px-3 text-sm font-bold ${type === option ? 'bg-primary text-ink' : 'border border-line text-muted'}`}>
               {COMMUNITY_TYPE_LABELS[option]}
             </button>
           ))}
         </div>
         {type === 'OTHER' && (
-          <input value={customLabel} onChange={(e) => setCustomLabel(e.target.value)} placeholder="Etiqueta personalizada" className="min-h-11 rounded-xl border border-line bg-black px-3 outline-none focus:border-accent" />
+          <input value={customLabel} onChange={(e) => setCustomLabel(e.target.value)} placeholder="Etiqueta personalizada" className="min-h-11 rounded-xl border border-line bg-card px-3 outline-none focus:border-accent" />
         )}
-        {error && <p className="text-sm text-brand">{error}</p>}
+        {error && <p className="text-sm font-medium text-loss">{error}</p>}
         <Button type="submit" loading={loading} disabled={!canSubmit}>Crear</Button>
       </form>
     </div>

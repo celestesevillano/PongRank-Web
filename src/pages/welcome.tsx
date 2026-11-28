@@ -1,174 +1,392 @@
+import {
+  ArrowRight,
+  Bot,
+  ChartNoAxesCombined,
+  Check,
+  MapPin,
+  Shield,
+  ShieldCheck,
+  Trophy,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Bot, ChartNoAxesCombined, Check, Shield, Swords, Trophy, Users, type LucideIcon } from 'lucide-react';
 
+import { Lockup, Wordmark } from '@/components/brand/logo';
 import { ButtonLink } from '@/components/ui/button-link';
-import { BrandImages } from '@/lib/brand';
-import { PAID_PLANS, PLAN_ART, PLAN_LABEL, planBenefits } from '@/lib/plans';
+import { PAID_PLANS, PLAN_LABEL, planBenefits } from '@/lib/plans';
 import { paths } from '@/routes/paths';
 import type { MembershipPlan } from '@/types/api';
 import './welcome.css';
 
-const FEATURES: { Icon: LucideIcon; title: string; text: string }[] = [
-  { Icon: Trophy, title: 'Ranking real', text: 'Tu rating sube o baja con cada partida confirmada.' },
-  { Icon: Users, title: 'Comunidades y clubes', text: 'Juega con tu universidad, tu club o tus Pongmigos.' },
-  { Icon: Swords, title: 'Partidas en 4 pasos', text: 'Crea, encuentra rival, juega y confirma el resultado.' },
+const STEPS: { n: string; title: string; text: string }[] = [
+  { n: '01', title: 'Entra a tu comunidad', text: 'Tu universidad, tu club o el parque donde juegas. El ranking que importa es el de tu mesa.' },
+  { n: '02', title: 'Encuentra rival parejo', text: 'Partidas abiertas cerca de ti, ordenadas por cercanía de nivel. No por quién publicó primero.' },
+  { n: '03', title: 'Juega y lleva el marcador', text: 'El marcador va en los dos teléfonos a la vez. Punto que suma uno, lo ve el otro.' },
+  { n: '04', title: 'Los dos confirman', text: 'Hasta que tu rival no confirma el resultado, no toca el ranking de nadie.' },
 ];
 
-const PLAN_CARDS: { plan: MembershipPlan; price: string; recommended?: boolean }[] = [
-  { plan: 'FREEMIUM', price: 'Gratis' },
-  ...PAID_PLANS.map(({ plan, price, recommended }) => ({ plan, price: `${price} al mes`, recommended })),
+const PLAN_CARDS: { plan: MembershipPlan; price: string; note: string; recommended?: boolean }[] = [
+  { plan: 'FREEMIUM', price: 'Gratis', note: 'Para empezar a jugar' },
+  ...PAID_PLANS.map(({ plan, price, recommended, description }) => ({
+    plan: plan as MembershipPlan,
+    price,
+    note: description,
+    recommended,
+  })),
 ];
-
-/** Halo de luz difuminado: solo rojo de marca o celeste de acento, siempre localizado. */
-function Halo({ color, className }: { color: 'red' | 'cyan'; className: string }) {
-  const tone = color === 'red' ? 'rgba(232,38,47,0.35)' : 'rgba(34,211,238,0.22)';
-  return (
-    <span
-      aria-hidden
-      className={`pointer-events-none absolute -z-10 rounded-full blur-3xl ${className}`}
-      style={{ background: `radial-gradient(closest-side, ${tone}, transparent)` }}
-    />
-  );
-}
 
 export default function WelcomePage() {
   return (
-    <div className="isolate min-h-screen overflow-x-hidden bg-black text-white">
-      <header className="sticky top-0 z-20 border-b border-line bg-black/85 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
-          <img src={BrandImages.wordmark} alt="PongRank" className="h-6" />
-          <nav aria-label="Secciones" className="hidden items-center gap-6 text-sm font-bold text-muted md:flex">
-            <a href="#planes" className="hover:text-white">Planes</a>
-            <a href="#coach" className="hover:text-white">Coach</a>
-            <a href="#clubes" className="hover:text-white">Clubes y torneos</a>
+    <div className="min-h-screen bg-canvas text-ink">
+      <header className="sticky top-0 z-20 border-b border-line bg-canvas/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <Lockup size={21} />
+          <nav
+            aria-label="Secciones"
+            className="hidden items-center gap-7 text-[14px] font-medium text-muted md:flex"
+          >
+            <a href="#como" className="transition hover:text-ink">Cómo funciona</a>
+            <a href="#confianza" className="transition hover:text-ink">Resultados</a>
+            <a href="#coach" className="transition hover:text-ink">Coach</a>
+            <a href="#planes" className="transition hover:text-ink">Planes</a>
           </nav>
-          <div className="flex items-center gap-2">
-            <Link to={paths.login} className="inline-flex min-h-11 items-center px-3 text-sm font-bold text-muted hover:text-white">Iniciar sesión</Link>
+          <div className="flex items-center gap-1">
+            <Link
+              to={paths.login}
+              className="inline-flex min-h-11 items-center rounded-md px-3 text-[14px] font-semibold text-muted transition hover:bg-sunken hover:text-ink"
+            >
+              Entrar
+            </Link>
             <ButtonLink to={paths.register}>Crear cuenta</ButtonLink>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-7xl flex-col gap-28 px-5 py-16 sm:px-8 sm:py-24">
-        {/* Hero */}
-        <section className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <Halo color="red" className="-top-24 -left-24 size-[28rem]" />
-          <Halo color="cyan" className="right-0 -bottom-24 size-96" />
-          <div className="rise flex max-w-xl flex-col items-start gap-5">
-            <span className="rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-sm font-extrabold tracking-wider text-accent uppercase">Tenis de mesa competitivo</span>
-            <h1 className="text-4xl leading-[1.1] font-black italic sm:text-5xl lg:text-6xl">El ranking de tenis de mesa de tu comunidad</h1>
-            <p className="text-lg text-muted">PongRank une partidas, ranking y Pongmigos en un solo lugar. Juega, confirma el resultado y mira cómo cambia tu rating.</p>
-          </div>
-          <div className="flex justify-center">
-            <img src="/illustrations/landing/landing-hero.webp" alt="Pongi y Ranky jugando una partida de tenis de mesa" className="float w-full max-w-xl drop-shadow-[0_0_60px_rgba(232,38,47,0.3)]" />
+      <main>
+        {/* ───────── Portada ───────── */}
+        <section className="table-lines border-b border-line">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+            <div className="stagger flex max-w-xl flex-col items-start">
+              <span className="inline-flex items-center gap-2 rounded-full border border-accent-line bg-accent-soft px-3 py-1 text-[12px] font-bold tracking-[0.08em] text-accent-strong uppercase">
+                <MapPin aria-hidden className="size-3.5" />
+                Tenis de mesa amateur
+              </span>
+
+              <h1 className="mt-5 text-[40px] leading-[1.04] font-extrabold tracking-[-0.03em] sm:text-[54px]">
+                Tu nivel real,
+                <br />
+                <span className="text-brand">partida a partida</span>
+              </h1>
+
+              <p className="mt-5 text-[17px] leading-relaxed text-muted">
+                Juegas todas las semanas y no sabes cuánto has mejorado. PongRank registra
+                cada partida, la confirman los dos jugadores y tu rating se mueve solo cuando
+                el resultado es cierto.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-2.5">
+                <ButtonLink to={paths.register} className="px-6">
+                  Empezar gratis
+                  <ArrowRight aria-hidden className="size-4" />
+                </ButtonLink>
+                <ButtonLink to={paths.login} variant="secondary">
+                  Ya tengo cuenta
+                </ButtonLink>
+              </div>
+
+              <p className="mt-4 flex items-center gap-1.5 text-[13px] text-faint">
+                <ShieldCheck aria-hidden className="size-4 text-win" />
+                Sin tarjeta. El plan gratuito no caduca.
+              </p>
+            </div>
+
+            {/* La foto, con el marcador encima: lo que la app hace, no un adorno */}
+            <div className="relative">
+              <figure className="overflow-hidden rounded-xl border border-line bg-card shadow-lift">
+                <img
+                  src="/photos/hero-mesa.webp"
+                  alt="Una mesa de tenis de mesa montada en una sala de techo alto"
+                  width={1920}
+                  height={1080}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </figure>
+
+              <div className="absolute -bottom-5 left-4 flex items-stretch gap-px overflow-hidden rounded-lg border border-line bg-card shadow-lift sm:left-6">
+                <div className="px-4 py-2.5">
+                  <p className="text-[11px] font-semibold text-muted">Andrea</p>
+                  <p className="tnum text-[26px] leading-none font-extrabold text-ink">11</p>
+                </div>
+                <div aria-hidden className="table-net w-px self-stretch" />
+                <div className="px-4 py-2.5">
+                  <p className="text-[11px] font-semibold text-muted">Celeste</p>
+                  <p className="tnum text-[26px] leading-none font-extrabold text-faint">9</p>
+                </div>
+                <div className="flex items-center gap-1.5 border-l border-line px-3.5">
+                  <span aria-hidden className="live-dot ball-mark size-2 rounded-full bg-ball" />
+                  <span className="text-[11px] font-bold tracking-wide text-muted uppercase">
+                    En vivo
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Qué es */}
-        <section className="rise grid gap-4 md:grid-cols-3">
-          {FEATURES.map(({ Icon, title, text }) => (
-            <article key={title} className="lift rounded-2xl border border-line bg-surface p-6">
-              <Icon className="mb-4 size-8 text-accent" strokeWidth={1.75} aria-hidden />
-              <h2 className="text-lg font-extrabold">{title}</h2>
-              <p className="mt-1 text-muted">{text}</p>
-            </article>
-          ))}
+        {/* ───────── Cómo funciona ───────── */}
+        <section id="como" className="scroll-mt-20 border-b border-line bg-card">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+            <div className="max-w-2xl">
+              <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
+                Cómo funciona
+              </p>
+              <h2 className="mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
+                Cuatro pasos, y la partida queda registrada
+              </h2>
+            </div>
+
+            <ol className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+              {STEPS.map(({ n, title, text }) => (
+                <li key={n} className="relative border-t-2 border-line pt-4">
+                  <span className="tnum absolute -top-px left-0 h-0.5 w-10 bg-brand" aria-hidden />
+                  <p className="tnum text-[13px] font-bold text-brand">{n}</p>
+                  <h3 className="mt-1.5 text-[17px] font-bold">{title}</h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
-        {/* Comunidad */}
-        <section className="relative grid items-center gap-10 lg:grid-cols-2">
-          <Halo color="cyan" className="top-0 left-0 size-96" />
-          <div className="flex justify-center">
-            <img src="/illustrations/landing/landing-comunidades.webp" alt="Cuatro amigos revisando el ranking de su grupo junto a una mesa" className="float w-full max-w-xs" loading="lazy" />
-          </div>
-          <div className="flex flex-col items-start gap-4">
-            <h2 className="text-3xl font-black sm:text-4xl">Encuentra con quién jugar</h2>
-            <p className="text-muted">Únete a comunidades y clubes, agrega Pongmigos y mira tu posición en el ranking de tu grupo. PongRank te conecta con jugadores reales de tenis de mesa.</p>
+        {/* ───────── Doble confirmación: el argumento central ───────── */}
+        <section id="confianza" className="scroll-mt-20 border-b border-line">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
+            <figure className="overflow-hidden rounded-xl border border-line shadow-card">
+              <img
+                src="/photos/detalle-paleta.webp"
+                alt="Una paleta negra y una pelota blanca sobre la superficie azul de la mesa"
+                width={1000}
+                height={1000}
+                loading="lazy"
+                className="aspect-square w-full object-cover"
+              />
+            </figure>
+
+            <div>
+              <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
+                Resultados que nadie puede inflar
+              </p>
+              <h2 className="mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
+                Un ranking solo vale lo que valen sus resultados
+              </h2>
+              <p className="mt-4 text-[16px] leading-relaxed text-muted">
+                Cualquiera puede decir que ganó. Por eso en PongRank un resultado no existe
+                hasta que el rival lo confirma: uno reporta el marcador set por set y el otro
+                lo acepta o lo disputa. Solo entonces se recalcula el rating.
+              </p>
+
+              <dl className="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                {[
+                  { t: 'Doble confirmación', d: 'Si el rival no confirma, la partida no cuenta para nadie.' },
+                  { t: 'Disputa con motivo', d: 'Si no están de acuerdo, queda registrado y se revisa.' },
+                  { t: 'Rating Glicko-2', d: 'Mide tu nivel y además cuánta certeza hay sobre él.' },
+                  { t: 'Historial completo', d: 'Cada partida confirmada queda, con su cambio de rating.' },
+                ].map(({ t, d }) => (
+                  <div key={t} className="flex gap-2.5">
+                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-win" strokeWidth={3} />
+                    <div>
+                      <dt className="text-[15px] font-bold">{t}</dt>
+                      <dd className="mt-0.5 text-[14px] leading-relaxed text-muted">{d}</dd>
+                    </div>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </section>
 
-        {/* Planes */}
-        <section id="planes" className="relative flex scroll-mt-24 flex-col gap-10">
-          <Halo color="red" className="top-1/3 left-1/2 size-[32rem] -translate-x-1/2" />
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-black sm:text-4xl">Elige tu plan</h2>
-            <p className="mt-3 text-muted">Los espacios son un solo cupo: cada comunidad o club, creado o al que te unes, usa 1 espacio.</p>
+        {/* ───────── Comunidades ───────── */}
+        <section className="border-b border-line bg-card">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16">
+            <div className="order-2 lg:order-1">
+              <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
+                Comunidades y clubes
+              </p>
+              <h2 className="mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
+                El ranking de tu mesa, no el del mundo
+              </h2>
+              <p className="mt-4 text-[16px] leading-relaxed text-muted">
+                No compites contra jugadores de otro continente. Compites contra la gente con
+                la que de verdad puedes jugar el martes: tu facultad, tu club, tu parque.
+                Cada comunidad lleva su propio ranking.
+              </p>
+
+              <ul className="mt-6 flex flex-col gap-3">
+                {[
+                  { Icon: Trophy, t: 'Ranking interno por comunidad' },
+                  { Icon: Shield, t: 'Clubes con socios y torneos con cuadro' },
+                  { Icon: MapPin, t: 'Partidas abiertas cerca de ti' },
+                ].map(({ Icon, t }) => (
+                  <li key={t} className="flex items-center gap-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-md border border-brand-line bg-brand-soft">
+                      <Icon aria-hidden className="size-4 text-brand-strong" />
+                    </span>
+                    <span className="text-[15px] font-medium">{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <figure className="order-1 overflow-hidden rounded-xl border border-line shadow-card lg:order-2">
+              <img
+                src="/photos/comunidad.webp"
+                alt="Dos personas jugando tenis de mesa en una mesa azul al aire libre"
+                width={1200}
+                height={900}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </figure>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PLAN_CARDS.map(({ plan, price, recommended }) => {
-              const art = plan === 'FREEMIUM' ? undefined : PLAN_ART[plan as keyof typeof PLAN_ART];
-              return (
+        </section>
+
+        {/* ───────── Coach: la banda oscura que corta el ritmo ───────── */}
+        <section id="coach" className="table-felt scroll-mt-20 text-white">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[12px] font-bold tracking-[0.08em] uppercase">
+                <Bot aria-hidden className="size-3.5" />
+                Planes Pro y Enterprise
+              </p>
+              <h2 className="mt-5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
+                Coach Pongi te mira jugar
+              </h2>
+              <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-white/80">
+                Apoyas el teléfono, te pones delante y la cámara reconoce 33 puntos de tu
+                cuerpo. Mide la flexión de tus rodillas, tu equilibrio y la velocidad de tu
+                golpe, y te corrige mientras entrenas.
+              </p>
+
+              <ul className="mt-7 flex flex-col gap-3 text-[15px]">
+                {[
+                  { Icon: Bot, t: 'Corrección hablada, en el momento' },
+                  { Icon: ChartNoAxesCombined, t: 'Cada sesión queda en tu historial' },
+                  { Icon: ShieldCheck, t: 'El video no sale de tu teléfono' },
+                ].map(({ Icon, t }) => (
+                  <li key={t} className="flex items-center gap-3">
+                    <Icon aria-hidden className="size-4 shrink-0 text-white/70" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-6 text-[13px] text-white/60">Disponible en la app móvil.</p>
+            </div>
+
+            <figure className="overflow-hidden rounded-xl shadow-overlay ring-1 ring-white/15">
+              <img
+                src="/photos/accion.webp"
+                alt="Un jugador golpeando la pelota junto a la mesa"
+                width={1200}
+                height={900}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </figure>
+          </div>
+        </section>
+
+        {/* ───────── Planes ───────── */}
+        <section id="planes" className="scroll-mt-20 border-b border-line">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+            <div className="max-w-2xl">
+              <p className="text-[12px] font-bold tracking-[0.1em] text-accent-strong uppercase">
+                Planes
+              </p>
+              <h2 className="mt-2.5 text-[30px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[38px]">
+                Empieza gratis y sube solo si lo necesitas
+              </h2>
+              <p className="mt-3 text-[15px] text-muted">
+                Un «espacio» es un cupo: cada comunidad o club al que te unes, o que creas,
+                ocupa uno.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {PLAN_CARDS.map(({ plan, price, note, recommended }) => (
                 <article
                   key={plan}
-                  className={`lift flex flex-col gap-4 rounded-2xl border bg-surface p-5 ${recommended ? 'border-brand shadow-[0_0_40px_rgba(232,38,47,0.18)]' : 'border-line'}`}
+                  className={`lift relative flex flex-col rounded-lg border bg-card p-5 ${
+                    recommended
+                      ? 'border-brand shadow-lift ring-1 ring-brand/20'
+                      : 'border-line shadow-card'
+                  }`}
                 >
-                  {art ? (
-                    <img src={art.image} alt="" className="aspect-[3/2] w-full rounded-xl object-cover" loading="lazy" />
-                  ) : (
-                    <div className="flex aspect-[3/2] w-full items-center justify-center rounded-xl border border-line bg-black">
-                      <img src="/illustrations/landing/landing-plan-free.webp" alt="" className="size-full rounded-xl object-cover" loading="lazy" />
-                    </div>
+                  {recommended && (
+                    <span className="absolute -top-2.5 left-5 rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white">
+                      Recomendado
+                    </span>
                   )}
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-xl font-black">{PLAN_LABEL[plan]}</h3>
-                      {recommended && <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold">Recomendado</span>}
-                    </div>
-                    <p className="mt-1 text-2xl font-black">{price}</p>
-                  </div>
-                  <ul className="flex flex-col gap-2 text-sm text-muted">
+
+                  <h3 className="text-[18px] font-bold">{PLAN_LABEL[plan]}</h3>
+                  <p className="tnum mt-1 text-[26px] leading-none font-extrabold">
+                    {price}
+                    {plan !== 'FREEMIUM' && (
+                      <span className="text-[13px] font-semibold text-faint"> /mes</span>
+                    )}
+                  </p>
+                  <p className="mt-1.5 text-[13px] text-muted">{note}</p>
+
+                  <ul className="mt-5 flex flex-col gap-2.5 border-t border-line pt-5 text-[14px]">
                     {planBenefits(plan).map(({ title }) => (
                       <li key={title} className="flex items-start gap-2">
-                        <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
-                        <span>{title}</span>
+                        <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-win" strokeWidth={3} />
+                        <span className="text-muted">{title}</span>
                       </li>
                     ))}
                   </ul>
                 </article>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Coach (Pro) */}
-        <section id="coach" className="relative isolate grid scroll-mt-24 items-center gap-10 overflow-hidden rounded-3xl border border-line bg-surface p-8 sm:p-12 lg:grid-cols-2">
-          <Halo color="cyan" className="top-0 right-0 size-96" />
-          <div className="flex flex-col items-start gap-4">
-            <span className="flex items-center gap-2 text-sm font-bold text-accent"><Bot className="size-4" aria-hidden />Plan Pro</span>
-            <h2 className="text-3xl font-black sm:text-4xl">Coach Pongi analiza tu postura</h2>
-            <p className="text-muted">Con la cámara de tu celular, Pongi revisa tu postura y movimiento mientras entrenas y te dice qué mejorar. Disponible en la app móvil para Pro y Enterprise.</p>
-            <ul className="flex flex-col gap-2 text-muted">
-              <li className="flex items-center gap-2"><ChartNoAxesCombined className="size-4 text-accent" aria-hidden />Estadísticas de tu progreso</li>
-              <li className="flex items-center gap-2"><Bot className="size-4 text-accent" aria-hidden />Sesiones guardadas en tu historial</li>
-            </ul>
-          </div>
-          <div className="flex justify-center">
-            <img src="/illustrations/landing/landing-coach.webp" alt="" className="float max-h-56 w-auto object-contain" loading="lazy" />
-          </div>
-        </section>
+        {/* ───────── Cierre ───────── */}
+        <section className="relative isolate overflow-hidden">
+          <img
+            src="/photos/mesa-azul.webp"
+            alt=""
+            width={1400}
+            height={900}
+            loading="lazy"
+            className="absolute inset-0 -z-10 size-full object-cover"
+          />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[#0a4474]/88" />
 
-        {/* Clubes y torneos (Enterprise) */}
-        <section id="clubes" className="relative grid scroll-mt-24 items-center gap-10 lg:grid-cols-2">
-          <Halo color="red" className="bottom-0 left-0 size-96" />
-          <div className="order-2 flex justify-center lg:order-1">
-            <img src="/illustrations/landing/landing-torneos.webp" alt="" className="float max-h-60 w-auto object-contain" loading="lazy" />
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-5 py-20 text-center text-white sm:py-24">
+            <h2 className="text-[32px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[42px]">
+              La próxima partida que juegues puede quedar registrada
+            </h2>
+            <p className="max-w-xl text-[16px] text-white/80">
+              Crea tu cuenta, únete a tu comunidad y reta a alguien de tu nivel esta semana.
+            </p>
+            <ButtonLink
+              to={paths.register}
+              variant="secondary"
+              className="border-transparent bg-white px-7 text-brand-strong hover:bg-white/90"
+            >
+              Crear mi cuenta
+              <ArrowRight aria-hidden className="size-4" />
+            </ButtonLink>
           </div>
-          <div className="order-1 flex flex-col items-start gap-4 lg:order-2">
-            <span className="flex items-center gap-2 text-sm font-bold text-brand"><Shield className="size-4" aria-hidden />Plan Enterprise</span>
-            <h2 className="text-3xl font-black sm:text-4xl">Tu club y tus torneos</h2>
-            <p className="text-muted">Registra tu club, administra a tus socios y organiza torneos con cuadro de eliminación. Tu club propio cuenta como 1 de tus 6 espacios.</p>
-          </div>
-        </section>
-
-        {/* Cierre */}
-        <section className="relative isolate flex flex-col items-center gap-5 overflow-hidden rounded-3xl border border-line bg-surface px-6 py-14 text-center">
-          <Halo color="red" className="top-0 left-1/2 size-80 -translate-x-1/2 -translate-y-1/3" />
-          <h2 className="text-3xl font-black">¿Listo para subir en el ranking?</h2>
-          <ButtonLink to={paths.register}>Empezar gratis</ButtonLink>
         </section>
       </main>
 
-      <footer className="border-t border-line py-8 text-center text-sm text-faint">PongRank · Proyecto UTEC CS 2031</footer>
+      <footer className="border-t border-line bg-card">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-8 text-[13px] text-muted sm:flex-row sm:px-8">
+          <Wordmark size={17} />
+          <p>Proyecto del curso CS 2031 · Desarrollo Basado en Plataformas · UTEC</p>
+        </div>
+      </footer>
     </div>
   );
 }

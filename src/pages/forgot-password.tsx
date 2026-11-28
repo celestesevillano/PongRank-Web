@@ -43,7 +43,7 @@ export default function ForgotPasswordPage() {
             <MailCheck aria-hidden className="size-7 text-accent" />
           </span>
           <p className="text-[15px] text-muted">
-            Si <strong className="text-white">{sentTo}</strong> tiene una cuenta, te enviamos un enlace para crear una contraseña nueva. Puede tardar unos minutos y llegar a spam.
+            Si <strong className="text-ink">{sentTo}</strong> tiene una cuenta, te enviamos un enlace para crear una contraseña nueva. Puede tardar unos minutos y llegar a spam.
           </p>
           <ButtonLink to={paths.login} className="w-full">
             Volver a iniciar sesión
@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
           error={touched && email ? emailError : null}
         />
         {error && (
-          <p role="alert" className="text-center text-[15px] text-brand">
+          <p role="alert" className="text-center text-[15px] font-medium text-loss">
             {error}
           </p>
         )}

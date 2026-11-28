@@ -30,20 +30,20 @@ export default function AdminPage() {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
       <header>
-        <h1 className="text-[34px] font-black italic">Administración</h1>
-        <p className="text-sm text-[#C2C4CA]">Revisa las solicitudes de clubes y jugadores federados</p>
+        <h1 className="text-[34px] font-extrabold tracking-[-0.025em]">Administración</h1>
+        <p className="text-sm text-[#55697C]">Revisa las solicitudes de clubes y jugadores federados</p>
       </header>
 
       <div className="grid gap-2 sm:grid-cols-2">
-        <button type="button" onClick={() => setTab('clubs')} className="rounded-2xl border border-[#24616A] bg-[#081A20] p-4 text-left">
-          <Building2 className="size-5 text-[#22D3EE]" />
+        <button type="button" onClick={() => setTab('clubs')} className="rounded-2xl border border-[#A8DFEB] bg-[#E0F4F9] p-4 text-left">
+          <Building2 className="size-5 text-[#0E8FAE]" />
           <p className="mt-2 text-4xl font-black tabular-nums">{clubs.data?.totalElements ?? '—'}</p>
-          <p className="text-sm text-[#C2C4CA]">Clubes pendientes</p>
+          <p className="text-sm text-[#55697C]">Clubes pendientes</p>
         </button>
-        <button type="button" onClick={() => setTab('federated')} className="rounded-2xl border border-[#927035] bg-[#161613] p-4 text-left">
-          <BadgeCheck className="size-5 text-[#FFD278]" />
+        <button type="button" onClick={() => setTab('federated')} className="rounded-2xl border border-[#E3CD9A] bg-[#FBF2DE] p-4 text-left">
+          <BadgeCheck className="size-5 text-[#B58224]" />
           <p className="mt-2 text-4xl font-black tabular-nums">{federated.data?.totalElements ?? '—'}</p>
-          <p className="text-sm text-[#C2C4CA]">Federados pendientes</p>
+          <p className="text-sm text-[#55697C]">Federados pendientes</p>
         </button>
       </div>
 
@@ -217,7 +217,7 @@ function FederatedTab({ page }: { page: ReturnType<typeof usePaginated<AdminFede
         {selected && (
           <div className="flex flex-col gap-3">
             <p className="text-sm text-muted">Categoría {selected.review.category}</p>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar en el ranking oficial" className="min-h-11 rounded-xl border border-line bg-black px-3 outline-none focus:border-accent" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar en el ranking oficial" className="min-h-11 rounded-xl border border-line bg-card px-3 outline-none focus:border-accent" />
             <div className="flex max-h-48 flex-col gap-2 overflow-auto">
               {(ranking.data?.content ?? []).map((row) => (
                 <button key={row.id} type="button" onClick={() => setEntry(row)} className={`rounded-xl border px-3 py-2 text-left text-sm ${entry?.id === row.id ? 'border-accent' : 'border-line'}`}>
@@ -246,8 +246,8 @@ function ReasonField({ value, onChange }: { value: string; onChange: (value: str
   return (
     <label className="flex flex-col gap-1 text-sm font-semibold">
       Motivo
-      <textarea value={value} onChange={(e) => onChange(e.target.value)} rows={4} maxLength={500} className="rounded-xl border border-line bg-black px-3 py-2 outline-none focus:border-accent" />
-      <span className={`text-xs ${invalid ? 'text-brand' : 'text-muted'}`}>{value.length}/500{!value.trim() && ' · Obligatorio'}</span>
+      <textarea value={value} onChange={(e) => onChange(e.target.value)} rows={4} maxLength={500} className="rounded-xl border border-line bg-card px-3 py-2 outline-none focus:border-accent" />
+      <span className={`text-xs ${invalid ? "text-loss" : 'text-muted'}`}>{value.length}/500{!value.trim() && ' · Obligatorio'}</span>
     </label>
   );
 }

@@ -67,7 +67,7 @@ export default function MatchesPage() {
   return (
     <div className="flex flex-col gap-4">
       <MatchBanner title="Partidas" prominent>
-        <p className="text-[13px] text-[#EBC4CB]">Tu actividad en la mesa</p>
+        <p className="text-[14px] text-white/75">Tu actividad en la mesa</p>
       </MatchBanner>
       <Tabs<Tab> tabs={TABS} active={tab} onChange={(value) => setSearchParams(value === 'active' ? {} : { tab: value })} />
       {tab === 'active' && <ActiveMatches playerId={playerId} />}

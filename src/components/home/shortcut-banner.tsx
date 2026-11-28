@@ -1,53 +1,58 @@
 import { ChevronRight, LockKeyhole, type LucideIcon } from 'lucide-react';
 
-import { CardLighting } from '@/components/common/card-lighting';
-
-const CYAN = '#22D3EE';
-const RED = '#E8262F';
-
 type ShortcutBannerProps = {
   title: string;
   subtitle: string;
   locked: boolean;
   Icon: LucideIcon;
-  artwork: string;
+  /** Se mantiene por compatibilidad; ya no se dibuja ninguna ilustración. */
+  artwork?: string;
   coach?: boolean;
   onClick?: () => void;
 };
 
-export function ShortcutBanner({ title, subtitle, locked, Icon, artwork, coach = false, onClick }: ShortcutBannerProps) {
-  const accentText = coach ? 'text-[#FF8990]' : 'text-accent';
+/* Antes cada acceso traía un render 3D de fondo y su propia paleta.
+   Ahora los dos comparten la tarjeta del sistema y se distinguen
+   por el icono y una barra de acento. */
+export function ShortcutBanner({
+  title,
+  subtitle,
+  locked,
+  Icon,
+  coach = false,
+  onClick,
+}: ShortcutBannerProps) {
+  const tone = coach
+    ? { tick: 'before:bg-accent', chip: 'bg-accent-soft text-accent-strong' }
+    : { tick: 'before:bg-brand', chip: 'bg-brand-soft text-brand-strong' };
 
   return (
     <div
       aria-label={locked ? `${title}: ${subtitle}` : title}
-      className={`relative flex min-h-26 min-w-0 flex-1 flex-col gap-2 overflow-hidden rounded-2xl border p-4 text-left ${onClick ? 'cursor-pointer transition hover:brightness-125 active:opacity-75' : ''} ${coach ? 'border-[#71333C] bg-[#241419]' : 'border-[#24616A] bg-[#081A20]'}`}
+      className={`relative flex min-w-0 flex-1 flex-col justify-between gap-3 overflow-hidden rounded-lg border border-line bg-card p-4 shadow-card before:absolute before:inset-y-0 before:left-0 before:w-[3px] ${tone.tick} ${
+        onClick
+          ? 'cursor-pointer transition hover:border-line-strong hover:shadow-lift active:translate-y-px'
+          : ''
+      }`}
       onClick={onClick}
       role={onClick ? 'button' : undefined}
     >
-      <CardLighting color={coach ? RED : CYAN} />
-      <img
-        src={artwork}
-        alt=""
-        className={`pointer-events-none absolute object-contain ${coach ? 'right-0.5 -bottom-1 aspect-square w-[58%] max-w-29' : 'top-0.5 -right-1 size-26 opacity-85'}`}
-      />
-      <span className="relative flex items-center gap-2">
-        <span className={`rounded-lg p-2 ${coach ? 'bg-[#472129]' : 'bg-[#10333C]'}`}>
-          <Icon aria-hidden className={`size-5 ${accentText}`} />
+      <span className="flex items-center justify-between">
+        <span className={`grid size-9 place-items-center rounded-md ${tone.chip}`}>
+          <Icon aria-hidden className="size-[18px]" />
         </span>
-        {!locked && <ChevronRight aria-hidden className={`size-4 ${accentText}`} />}
+        {!locked && <ChevronRight aria-hidden className="size-4 text-faint" />}
       </span>
-      <span className="relative flex flex-col gap-0.5">
-        <span className="text-[15px] font-extrabold">{title}</span>
-        {locked && !coach ? (
-          <span
-            className="flex items-center gap-1 self-start rounded-lg border border-[#24616A] bg-[#081A20] px-2 py-1 text-xs font-bold text-[#A5F3FC]"
-          >
-            <LockKeyhole aria-hidden className="size-3.5 text-accent" />
+
+      <span className="flex flex-col gap-1">
+        <span className="text-[16px] font-bold text-ink">{title}</span>
+        {locked ? (
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-line bg-sunken px-2.5 py-1 text-[12px] font-semibold text-muted">
+            <LockKeyhole aria-hidden className="size-3.5" />
             {subtitle}
           </span>
         ) : (
-          <span className={`text-[13px] text-[#B8BDC3] ${coach ? 'max-w-[60%]' : ''}`}>{subtitle}</span>
+          <span className="text-[13px] text-muted">{subtitle}</span>
         )}
       </span>
     </div>

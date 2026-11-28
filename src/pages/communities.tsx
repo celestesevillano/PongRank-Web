@@ -69,7 +69,7 @@ export default function CommunitiesPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Nombre de la comunidad"
-          className="rounded-xl border border-line bg-black px-3 py-2.5 outline-none focus:border-brand"
+          className="rounded-xl border border-line bg-card px-3 py-2.5 outline-none focus:border-brand"
         />
       </div>
 

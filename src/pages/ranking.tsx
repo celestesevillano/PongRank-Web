@@ -9,7 +9,7 @@ import { useFetch } from '@/hooks/use-fetch';
 import { usePaginated } from '@/hooks/use-paginated';
 import { communitiesService } from '@/services/communities.service';
 
-const MEDALS = ['#FFD278', '#C9CED6', '#D9955B'];
+const MEDALS = ['#B58224', '#7C8A99', '#A66A37'];
 const podium = <T extends { position: number }>(entries: T[]) => entries.filter(({ position }) => position >= 1 && position <= 3);
 
 export default function RankingPage() {
@@ -38,7 +38,7 @@ export default function RankingPage() {
               role="tab"
               aria-selected={community.id === communityId}
               onClick={() => ranking.update({ community: String(community.id), page: '0' })}
-              className={`min-h-10 rounded-full border px-4 text-sm font-bold ${community.id === communityId ? 'border-brand bg-brand text-white' : 'border-line bg-surface text-muted hover:text-white'}`}
+              className={`min-h-10 rounded-full border px-4 text-sm font-bold ${community.id === communityId ? 'border-brand bg-brand text-ink' : 'border-line bg-surface text-muted hover:text-ink'}`}
             >
               {community.name}
             </button>

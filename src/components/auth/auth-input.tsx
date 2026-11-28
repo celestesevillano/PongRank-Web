@@ -20,9 +20,13 @@ export function AuthInput({ label, icon: Icon, error, hint, type = 'text', class
         {label}
       </label>
       <div
-        className={`flex min-h-13 items-center gap-3 rounded-xl border bg-surface px-4 transition focus-within:border-accent ${error ? 'border-brand' : 'border-line'} ${className}`}
+        className={`flex min-h-12 items-center gap-3 rounded-md border bg-card px-3.5 transition focus-within:ring-[3px] ${
+          error
+            ? 'border-loss focus-within:border-loss focus-within:ring-loss/15'
+            : 'border-line hover:border-line-strong focus-within:border-brand focus-within:ring-brand/15'
+        } ${className}`}
       >
-        {Icon && <Icon aria-hidden className="size-5 shrink-0 text-muted" />}
+        {Icon && <Icon aria-hidden className="size-[18px] shrink-0 text-faint" />}
         <input
           {...rest}
           id={id}
@@ -30,21 +34,21 @@ export function AuthInput({ label, icon: Icon, error, hint, type = 'text', class
           placeholder={rest.placeholder ?? label}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className="min-w-0 flex-1 bg-transparent py-3 text-[16px] text-white outline-none placeholder:text-muted"
+          className="min-w-0 flex-1 bg-transparent py-3 text-[15px] text-ink outline-none placeholder:text-faint"
         />
         {isPassword && (
           <button
             type="button"
             onClick={() => setRevealed((value) => !value)}
             aria-label={revealed ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-            className="-mr-2 rounded-lg p-2 text-muted transition hover:text-white"
+            className="-mr-2 rounded-lg p-2 text-muted transition hover:text-ink"
           >
             {revealed ? <EyeOff aria-hidden className="size-5" /> : <Eye aria-hidden className="size-5" />}
           </button>
         )}
       </div>
       {error ? (
-        <p id={`${id}-error`} className="text-[13px] text-brand">
+        <p id={`${id}-error`} className="text-[13px] font-medium text-loss">
           {error}
         </p>
       ) : (
