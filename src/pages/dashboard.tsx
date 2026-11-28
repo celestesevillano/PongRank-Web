@@ -156,20 +156,20 @@ function ActivityTile({ match, playerId }: { match: MatchResponse; playerId: num
   return (
     <Link
       to={paths.matchDetail(match.id)}
-      className={`flex min-h-12 items-center gap-2 rounded-[14px] border px-4 py-2 transition hover:brightness-125 ${won ? 'border-[#D7E2EE] bg-[#E9EFF6]' : 'border-[#F3C0BF] bg-[#FDECEB]'}`}
+      className={`flex min-h-12 items-center gap-2 rounded-[14px] border px-4 py-2 transition hover:brightness-125 ${won ? 'border-line bg-sunken' : 'border-loss-line bg-loss-soft'}`}
     >
-      <span className={`rounded-lg p-2 ${won ? 'bg-[#D3EDF4]' : 'bg-[#FBDCDA]'}`}>
-        <Icon aria-hidden className={`size-4.5 ${won ? 'text-accent' : 'text-[#C8403F]'}`} />
+      <span className={`rounded-lg p-2 ${won ? 'bg-accent-line' : 'bg-loss-line'}`}>
+        <Icon aria-hidden className={`size-4.5 ${won ? 'text-accent' : 'text-loss'}`} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className={`block text-[15px] font-extrabold ${won ? 'text-accent' : 'text-[#C8403F]'}`}>{won ? 'Victoria' : 'Derrota'}</span>
-        <span className="block truncate text-[13px] text-[#55697C]">
+        <span className={`block text-[15px] font-extrabold ${won ? 'text-accent' : 'text-loss'}`}>{won ? 'Victoria' : 'Derrota'}</span>
+        <span className="block truncate text-[13px] text-muted">
           {rival?.name ?? 'Rival'}
           {match.scoreSummary ? ` · ${match.scoreSummary}` : ''}
         </span>
       </span>
       {points !== null && (
-        <span className={`shrink-0 font-extrabold tabular-nums ${points < 0 ? 'text-[#C8403F]' : 'text-accent'}`}>
+        <span className={`shrink-0 font-extrabold tabular-nums ${points < 0 ? 'text-loss' : 'text-accent'}`}>
           {points > 0 ? '+' : ''}
           {points} pts
         </span>

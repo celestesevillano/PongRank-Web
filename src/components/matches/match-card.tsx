@@ -8,10 +8,10 @@ import type { MatchResponse } from '@/types/api';
 import { FORMAT_LABELS, matchPerspective, matchPlace, matchTime } from '@/utils/match-status';
 
 const TONES = {
-  win: 'text-[#0E8A5F] border-[#B4E2CC] bg-[#E2F5EC]',
-  loss: 'text-[#C8403F] border-[#F3C0BF] bg-[#FDECEB]',
-  waiting: 'text-gold border-[#E3CD9A] bg-[#FBF2DE]',
-  pending: 'text-[#0A7490] border-[#A8DFEB] bg-[#E0F4F9]',
+  win: 'text-win border-win-line bg-win-soft',
+  loss: 'text-loss border-loss-line bg-loss-soft',
+  waiting: 'text-gold border-gold-line bg-gold-soft',
+  pending: 'text-accent-strong border-accent-line bg-accent-soft',
   neutral: 'text-ink border-line bg-surface',
 } as const;
 
@@ -53,21 +53,30 @@ export function MatchCard({ match, playerId }: { match: MatchResponse; playerId:
   return (
     <Link
       to={paths.matchDetail(match.id)}
-      className={`flex flex-col gap-1.5 rounded-[13px] border p-3 transition hover:brightness-125 focus-visible:outline-2 focus-visible:outline-accent ${TONES[tone]}`}
+      /* Esta tarjeta si lleva a algun sitio, asi que si se eleva. El
+         brillo anterior no se notaba sobre fondo claro. */
+      className={`lift flex flex-col gap-1.5 rounded-lg border p-3 focus-visible:outline-2 focus-visible:outline-accent ${TONES[tone]}`}
     >
       <span className={`self-start rounded-md border px-2 py-0.5 text-[11px] font-bold ${TONES[tone]}`}>{title}</span>
-      <div className="flex items-center justify-between gap-2 text-ink">
+      {/* Con envoltura: el backend puede mandar el marcador largo
+          («3-2 (11-8, 9-11, ...)») y antes se montaba encima del nombre
+          del rival en pantalla estrecha. Ahora baja a su propia linea. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-ink">
         {opponent ? (
           <PlayerIdentity player={opponent} showRating={!final} />
         ) : (
           <div className="flex items-center gap-2.5">
-            <span aria-hidden className="flex size-10.5 items-center justify-center rounded-full bg-[#F5E6C6]">
+            <span aria-hidden className="flex size-10.5 items-center justify-center rounded-full bg-gold-line">
               <UserRound className="size-5 text-gold" />
             </span>
             <span className="font-bold">Partida abierta</span>
           </div>
         )}
-        {score && <span className="shrink-0 text-[21px] font-extrabold tabular-nums">{score}</span>}
+        {score && (
+          <span className="text-[19px] font-extrabold break-words tabular-nums sm:text-[21px]">
+            {score}
+          </span>
+        )}
       </div>
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs text-muted">{FORMAT_LABELS[match.format]}</span>

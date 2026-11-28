@@ -9,7 +9,7 @@ import { useFetch } from '@/hooks/use-fetch';
 import { usePaginated } from '@/hooks/use-paginated';
 import { communitiesService } from '@/services/communities.service';
 
-const MEDALS = ['#B58224', '#7C8A99', '#A66A37'];
+const MEDALS = ['#8F661A', '#66717F', '#96602F'];
 const podium = <T extends { position: number }>(entries: T[]) => entries.filter(({ position }) => position >= 1 && position <= 3);
 
 export default function RankingPage() {

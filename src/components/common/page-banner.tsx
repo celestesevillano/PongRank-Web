@@ -19,11 +19,11 @@ type PageBannerProps = {
 const TONES: Record<Tone, { band: string; chip: string }> = {
   brand: { band: 'table-felt', chip: 'text-white/75' },
   gold: {
-    band: 'bg-[linear-gradient(160deg,#9a6f1f_0%,#7a561a_58%,#5e4214_100%)]',
+    band: 'bg-[linear-gradient(162deg,#9c7224_0%,#7c5a1b_56%,#5d4314_100%)]',
     chip: 'text-white/75',
   },
   accent: {
-    band: 'bg-[linear-gradient(160deg,#0f91ae_0%,#0a7490_58%,#075d74_100%)]',
+    band: 'bg-[linear-gradient(162deg,#3f6fa8_0%,#31527f_56%,#263f61_100%)]',
     chip: 'text-white/75',
   },
 };
@@ -44,7 +44,7 @@ export function PageBanner({
         prominent ? 'py-7 sm:py-9' : 'py-5 sm:py-6'
       }`}
     >
-      <span aria-hidden className="table-lines table-drift absolute inset-0 opacity-45" />
+      <span aria-hidden className="table-lines table-drift absolute inset-0 opacity-60" />
       {/* La misma marca roja del emblema, para que cada seccion la lleve */}
       <span aria-hidden className="absolute top-0 left-0 h-[3px] w-16 bg-rubber" />
 

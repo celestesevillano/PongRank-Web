@@ -2,17 +2,18 @@
    Lo compartido con el resto de la app vive en index.css: aqui queda
    solo lo que existe una vez, en esta pagina. */
 
-/* La barra de avance de lectura, en el rojo del caucho.
-   Se mueve con el desplazamiento del documento, sin JavaScript. Donde el
-   navegador no entiende las animaciones ligadas al scroll, no se dibuja. */
+/* Barra de avance de lectura, 2 px en el rojo del caucho.
+   Va atada al desplazamiento del documento, sin JavaScript y sin bucle:
+   ni se repite ni late. Donde el navegador no entiende las animaciones
+   ligadas al scroll, no se dibuja. */
 .scroll-rail {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 40;
-  height: 3px;
+  height: 2px;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(90deg, var(--color-rubber), var(--color-ball) 55%, var(--color-brand));
+  background: var(--color-rubber);
   animation: scroll-rail linear;
   animation-timeline: scroll(root);
 }
@@ -27,36 +28,32 @@
   }
 }
 
-/* Entrada escalonada del titular: cada hijo arranca 70 ms tras el anterior */
+/* Entrada del titular: 12 px y 460 ms, en cascada de 60 ms.
+   El ultimo elemento arranca a los 240 ms, asi que los botones estan
+   disponibles enseguida: la animacion no se interpone en la lectura. */
 .stagger > * {
-  animation: rise-in 560ms cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+  animation: rise-in 460ms cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
 }
 
-.stagger > *:nth-child(1) { animation-delay: 60ms; }
-.stagger > *:nth-child(2) { animation-delay: 130ms; }
-.stagger > *:nth-child(3) { animation-delay: 200ms; }
-.stagger > *:nth-child(4) { animation-delay: 270ms; }
-.stagger > *:nth-child(5) { animation-delay: 340ms; }
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
 
-/* La fotografia de portada se asienta: entra algo mas grande y se acomoda */
+/* La fotografia se asienta: entra un punto mas grande y se acomoda */
 .hero-photo {
-  animation: hero-photo 1500ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  animation: hero-photo 560ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
 
 @keyframes hero-photo {
-  from { opacity: 0.35; transform: scale(1.07); }
+  from { opacity: 0; transform: scale(1.03); }
 }
 
-/* El marcador llega despues de la foto, deslizandose desde abajo */
+/* El marcador de ejemplo llega despues de la fotografia */
 .score-chip {
-  animation: rise-in 640ms cubic-bezier(0.2, 0.8, 0.25, 1) 560ms backwards;
-}
-
-/* La pelota del marcador, con su sombra sobre la mesa */
-.ball-mark {
-  box-shadow:
-    0 0 0 4px rgb(242 112 15 / 0.16),
-    0 2px 6px rgb(12 29 43 / 0.25);
+  animation: rise-in 460ms cubic-bezier(0.2, 0.8, 0.25, 1) 220ms backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,7 +11,7 @@ import { useFetch } from '@/hooks/use-fetch';
 import { communitiesService } from '@/services/communities.service';
 import { COMMUNITY_TYPE_LABELS } from '@/utils/community-types';
 
-const MEDALS = ['#B58224', '#7C8A99', '#A66A37'];
+const MEDALS = ['#8F661A', '#66717F', '#96602F'];
 
 export default function CommunityDetailPage() {
   const { id } = useParams();
@@ -48,13 +48,13 @@ export default function CommunityDetailPage() {
             <Card className="overflow-hidden p-0">
               <div className="relative">
                 <img src="/illustrations/pongrank-comunidad-portada.webp" alt="" className="h-36 w-full object-cover" />
-                <span className="absolute bottom-3 left-3 flex size-10 items-center justify-center rounded-lg bg-[#D3EDF4] text-sm font-black">{data.name.slice(0, 2).toUpperCase()}</span>
+                <span className="absolute bottom-3 left-3 flex size-10 items-center justify-center rounded-lg bg-accent-line text-sm font-black">{data.name.slice(0, 2).toUpperCase()}</span>
               </div>
               <div className="flex flex-col gap-1 p-4">
                 <h1 className="text-2xl font-extrabold">{data.name}</h1>
                 <p className="text-sm text-muted">{data.memberCount} {data.memberCount === 1 ? 'miembro' : 'miembros'} · {COMMUNITY_TYPE_LABELS[data.communityType] ?? data.communityType}</p>
-                {isAdmin ? <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-[#A8DFEB] px-2 py-0.5 text-xs font-bold text-accent"><Shield className="size-3.5" /> Administrador</span>
-                  : isMember && <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-[#B4E2CC] px-2 py-0.5 text-xs font-bold text-[#0E8A5F]"><Users className="size-3.5" /> Eres miembro</span>}
+                {isAdmin ? <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-accent-line px-2 py-0.5 text-xs font-bold text-accent"><Shield className="size-3.5" /> Administrador</span>
+                  : isMember && <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-win-line px-2 py-0.5 text-xs font-bold text-win"><Users className="size-3.5" /> Eres miembro</span>}
               </div>
             </Card>
 
@@ -63,7 +63,7 @@ export default function CommunityDetailPage() {
               <p className="mt-1 text-muted">{data.description || 'Sin descripción.'}</p>
             </section>
 
-            <Card className="border-[#E3CD9A]">
+            <Card className="border-gold-line">
               <h2 className="mb-3 flex items-center gap-2 font-extrabold"><Trophy className="size-5 text-gold" /> Top 3 de la comunidad</h2>
               {top.length === 0 ? <p className="text-sm text-muted">Aún no hay ranking.</p> : top.map((entry, index) => (
                 <div key={entry.playerId} className="flex items-center gap-3 py-2">

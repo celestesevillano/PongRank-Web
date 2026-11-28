@@ -53,7 +53,7 @@ export default function ProfilePage() {
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
         <button type="button" onClick={() => setShowPlan(false)} className="self-start text-sm font-bold text-muted hover:text-ink">← Volver</button>
         <h1 className="text-3xl font-extrabold">Mi plan</h1>
-        <div className="relative overflow-hidden rounded-2xl border border-[#E3CD9A] bg-[#FBF2DE] p-6">
+        <div className="relative overflow-hidden rounded-2xl border border-gold-line bg-gold-soft p-6">
           <img src="/illustrations/pongrank-plan-pro.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-full w-1/3 object-contain opacity-80" />
           <p className="text-xs font-bold text-gold">PLAN ACTUAL</p>
           <p className="text-2xl font-extrabold">{plan?.plan === 'ENTERPRISE' ? 'Enterprise' : plan?.plan === 'PRO' ? 'Pro' : 'Gratis'}</p>

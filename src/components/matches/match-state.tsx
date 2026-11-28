@@ -27,9 +27,9 @@ type MatchStateProps = {
 const TONES: Record<Tone, string> = {
   brand: 'border-brand-line bg-brand-soft text-brand-strong',
   accent: 'border-accent-line bg-accent-soft text-accent-strong',
-  gold: 'border-[#E3CD9A] bg-gold-soft text-gold',
-  win: 'border-[#B4E2CC] bg-win-soft text-win',
-  loss: 'border-[#F3C0BF] bg-loss-soft text-loss',
+  gold: 'border-gold-line bg-gold-soft text-gold',
+  win: 'border-win-line bg-win-soft text-win',
+  loss: 'border-loss-line bg-loss-soft text-loss',
   muted: 'border-line bg-sunken text-muted',
 };
 

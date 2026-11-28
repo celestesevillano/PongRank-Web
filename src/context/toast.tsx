@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type PropsWithChildren } from 'react';
 
 type ToastKind = 'success' | 'error' | 'info';
-type Toast = { id: number; kind: ToastKind; message: string };
+type Toast = { id: number; kind: ToastKind; message: string; leaving: boolean };
 
 type ToastContextValue = { show: (message: string, kind?: ToastKind) => void };
 
@@ -18,9 +18,19 @@ const KIND_STYLES: Record<ToastKind, string> = {
 export function ToastProvider({ children }: PropsWithChildren) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
+  /* El aviso sale antes de desaparecer: se marca como saliente 300 ms
+     antes de quitarlo del arbol, que es lo que dura su animacion de
+     salida. Sin esto el nodo se va de golpe y no hay nada que animar. */
   const show = useCallback((message: string, kind: ToastKind = 'info') => {
     const id = Date.now() + Math.random();
-    setToasts((current) => [...current, { id, kind, message }]);
+    setToasts((current) => [...current, { id, kind, message, leaving: false }]);
+    setTimeout(
+      () =>
+        setToasts((current) =>
+          current.map((toast) => (toast.id === id ? { ...toast, leaving: true } : toast)),
+        ),
+      3700,
+    );
     setTimeout(() => setToasts((current) => current.filter((toast) => toast.id !== id)), 4000);
   }, []);
 
@@ -34,7 +44,9 @@ export function ToastProvider({ children }: PropsWithChildren) {
           <div
             key={toast.id}
             role={toast.kind === 'error' ? 'alert' : undefined}
-            className={`fade-in relative overflow-hidden rounded-lg border bg-card py-3 pr-4 pl-4 text-[14px] font-medium text-ink shadow-overlay before:absolute before:inset-y-0 before:left-0 before:w-[3px] ${KIND_STYLES[toast.kind]}`}
+            className={`relative overflow-hidden rounded-lg border bg-card py-3 pr-4 pl-4 text-[14px] font-medium text-ink shadow-overlay before:absolute before:inset-y-0 before:left-0 before:w-[3px] ${
+              toast.leaving ? 'toast-out' : 'toast-in'
+            } ${KIND_STYLES[toast.kind]}`}
           >
             {toast.message}
           </div>

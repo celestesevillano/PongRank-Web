@@ -21,7 +21,7 @@ const TONES = {
 
 export function StatCard({ label, value, unit, delta, icon: Icon, tone = 'ink' }: StatCardProps) {
   return (
-    <div className="lift relative rounded-lg border border-line bg-card px-4 py-3.5 shadow-card">
+    <div className="relative rounded-lg border border-line bg-card px-4 py-3.5 shadow-card">
       <div className="flex items-center gap-1.5">
         {Icon && <Icon aria-hidden className="size-3.5 text-faint" />}
         <p className="text-[11px] font-bold tracking-[0.07em] text-muted uppercase">{label}</p>
